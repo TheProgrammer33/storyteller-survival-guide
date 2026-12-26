@@ -1,0 +1,26 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.label {
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.inline .label {
+  font-size: var(--text-body);
+  color: var(--ink);
+}
+
+.hint {
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}

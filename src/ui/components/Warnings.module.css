@@ -1,0 +1,11 @@
+.warnings {
+  margin: 0;
+  padding: 8px 12px;
+  list-style: none;
+  border-left: 3px solid var(--accent-text);
+  background: var(--card);
+  font-size: var(--text-small);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

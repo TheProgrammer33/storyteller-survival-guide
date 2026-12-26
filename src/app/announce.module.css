@@ -1,0 +1,19 @@
+.toast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--button);
+  color: var(--on-button);
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  font-size: var(--text-body);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+  z-index: 60;
+}
+
+.visible {
+  opacity: 1;
+}

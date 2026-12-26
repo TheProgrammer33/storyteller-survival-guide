@@ -1,0 +1,169 @@
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 100%;
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: -12px;
+}
+
+.modeSwitch {
+  display: inline-flex;
+  margin-right: auto;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.modeSwitch button {
+  min-height: 36px;
+  padding: 0 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: var(--text-small);
+}
+
+.modeSwitch button[aria-checked='true'] {
+  background: var(--button);
+  color: var(--on-button);
+}
+
+.timer {
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.timerTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.timerLabel {
+  font-family: var(--font-heading);
+  font-size: 22px;
+}
+
+.clock {
+  font-family: var(--font-title);
+  font-size: 64px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.clockLow {
+  color: var(--accent-text);
+}
+
+.timerButtons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.panel {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.panel > h3 {
+  font-size: 24px;
+}
+
+.block {
+  font-size: var(--text-body);
+}
+
+.nominations {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.draft {
+  border: 2px solid var(--accent-text);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  align-items: flex-start;
+}
+
+.finding {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reasons {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 16px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  width: 100%;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.small {
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.gossipList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.gossipList li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+
+.endDay {
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  background: var(--card);
+}
+
+.jot {
+  margin-top: auto;
+  padding-top: 12px;
+  width: 100%;
+}

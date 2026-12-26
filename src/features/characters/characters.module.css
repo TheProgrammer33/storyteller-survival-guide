@@ -1,0 +1,156 @@
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+}
+
+.title {
+  font-family: var(--font-title);
+  font-size: 44px;
+  line-height: 1;
+}
+
+.filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filters input {
+  flex: 1 1 100%;
+}
+
+.count {
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0 4px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  /* Rows keep their own height; a short list stays at the top instead of spreading out. */
+  align-content: start;
+  gap: 4px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 48px;
+  padding: 2px 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.card:hover,
+.card[aria-current='true'] {
+  border-color: var(--ink);
+  background: var(--card);
+}
+
+.cardName {
+  flex: 1;
+  font-size: 16px;
+}
+
+.star {
+  color: var(--accent-text);
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail h3 {
+  margin-top: 8px;
+  font-size: 22px;
+}
+
+.header {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.name {
+  font-family: var(--font-title);
+  font-size: 42px;
+  color: var(--accent-text);
+  line-height: 1;
+}
+
+.heading {
+  font-family: var(--font-title);
+  font-size: 32px;
+}
+
+.ability {
+  font-size: 22px;
+}
+
+.flavor {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.small {
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.plain {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.house {
+  border: 1px dashed var(--ink);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.badge {
+  font-size: var(--text-small);
+  border: 1px solid var(--accent-text);
+  color: var(--accent-text);
+  border-radius: 999px;
+  padding: 0 8px;
+}
+
+.link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent-text);
+  text-decoration: underline;
+  font: inherit;
+  cursor: pointer;
+  min-height: 32px;
+}

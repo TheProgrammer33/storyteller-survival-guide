@@ -1,0 +1,58 @@
+.button {
+  min-height: var(--button-height);
+  padding: 0 var(--space-5);
+  border-radius: var(--radius);
+  border: 2px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+  white-space: nowrap;
+}
+
+.button:hover:not(:disabled) {
+  filter: brightness(0.97);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.primary {
+  background: var(--button);
+  border-color: var(--button);
+  color: var(--on-button);
+  font-weight: 700;
+}
+
+.danger {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.quiet {
+  border-color: transparent;
+  background: transparent;
+  text-decoration: underline;
+  padding: 0 var(--space-2);
+}
+
+.small {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  font-size: var(--text-small);
+}
+
+.large {
+  min-height: 56px;
+  font-size: var(--text-large);
+}

@@ -1,0 +1,84 @@
+.centerTitle {
+  font-size: var(--text-title);
+  line-height: 1.05;
+}
+
+.centerSub {
+  color: var(--ink-soft);
+  font-size: var(--text-body);
+}
+
+.emptyCircle {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  border: 1px dashed var(--rule);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  max-height: 100%;
+  margin: 0 auto;
+  padding: 48px;
+}
+
+.footer {
+  color: var(--ink-soft);
+  padding-left: 150px;
+  min-height: 28px;
+}
+
+.start {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: flex-start;
+  padding-top: 24px;
+}
+
+.work {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 24px;
+}
+
+.heading {
+  font-size: 34px;
+}
+
+.nightBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.games {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.gameTab {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  border-radius: var(--radius) var(--radius) 0 0;
+  cursor: pointer;
+}
+
+.gameTabCurrent {
+  background: var(--card);
+  border-color: var(--ink);
+  font-weight: 700;
+}
+
+.hint {
+  color: var(--ink-soft);
+}

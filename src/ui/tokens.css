@@ -1,0 +1,85 @@
+/* Design tokens: every color, font and spacing value (spec section 6). Adjust the look here. */
+:root {
+  --desk: #2c1f1a;
+  --page: #efe2c4;
+  --card: #f8efd9;
+  --ink: #2b1d14;
+  --ink-soft: #6a5238;
+  --rule: #c4ad7f;
+  --field-border: #8a7048;
+  --accent-text: #7a1c22;
+  --accent-fill: #7b1d23;
+  --on-accent: #fff3db;
+  --good: #27507a;
+  --button: #2a1c13;
+  --on-button: #fff3db;
+  --ribbon: #594329;
+  --on-ribbon: #fff3db;
+  --shadow: rgb(0 0 0 / 35%);
+  --focus: #1f5fa8;
+  --highlight: #c48a12;
+  --right-line: #2e6b2f;
+  --right-fill: #d9ead0;
+  --wrong-line: #a3262c;
+  --wrong-fill: #f4d7d2;
+
+  --font-title: 'IM Fell English', 'Iowan Old Style', Georgia, serif;
+  --font-heading: 'IM Fell English SC', 'IM Fell English', Georgia, serif;
+  --font-body: 'Alegreya', 'Iowan Old Style', Georgia, serif;
+
+  --text-small: 15px;
+  --text-body: 18px;
+  --text-large: 22px;
+  --text-title: 44px;
+  --text-huge: 64px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --radius: 4px;
+  --radius-page: 8px;
+  --button-height: 48px;
+  --ribbon-width: 116px;
+  --ribbon-height: 64px;
+  --ribbon-current-height: 80px;
+  --ribbon-gap: 14px;
+  --transition: 120ms ease;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --desk: #110c09;
+  --page: #231a15;
+  --card: #30241d;
+  --ink: #f0e2c2;
+  --ink-soft: #bfa987;
+  --rule: #54412f;
+  --field-border: #8a7048;
+  --accent-text: #f09a8c;
+  --accent-fill: #8e2a30;
+  --on-accent: #fff3dc;
+  --good: #8fb9e6;
+  --button: #e6cf98;
+  --on-button: #231a15;
+  --ribbon: #bfa987;
+  --on-ribbon: #231a15;
+  --shadow: rgb(0 0 0 / 60%);
+  --focus: #9cc8ff;
+  --highlight: #f2c14e;
+  --right-line: #8fd18f;
+  --right-fill: #1f3a23;
+  --wrong-line: #f09a8c;
+  --wrong-fill: #4a2321;
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition: 0ms;
+  }
+}

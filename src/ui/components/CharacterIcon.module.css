@@ -1,0 +1,17 @@
+.icon {
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.blank {
+  display: inline-block;
+  border-radius: 50%;
+  border: 1px dashed var(--rule);
+  flex-shrink: 0;
+}
+
+@media print {
+  .icon {
+    filter: grayscale(1) contrast(1.2);
+  }
+}

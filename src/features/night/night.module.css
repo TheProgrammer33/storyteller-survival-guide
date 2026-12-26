@@ -1,0 +1,322 @@
+.right {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  gap: 4px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: -12px;
+}
+
+.viewSwitch {
+  display: inline-flex;
+  margin-right: auto;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.viewSwitch button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: var(--text-small);
+}
+
+.viewSwitch button[aria-checked='true'] {
+  background: var(--button);
+  color: var(--on-button);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rowButton {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.rowButton:hover .rowTitle {
+  text-decoration: underline;
+}
+
+.rowDone .rowButton {
+  color: var(--ink-soft);
+}
+
+.rowGrey .rowButton {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.tick {
+  width: 24px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.rowTitle {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rowResult {
+  margin-left: auto;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 55%;
+}
+
+.move {
+  display: none;
+  align-items: center;
+}
+
+.row:hover .move,
+.row:focus-within .move {
+  display: inline-flex;
+}
+
+.move button {
+  min-width: 32px;
+  min-height: 32px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+
+.card {
+  border: 2px solid var(--accent-text);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 14px 20px 16px;
+  margin: 2px -20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+}
+
+.cardLarge {
+  margin: 4px 0;
+  font-size: 22px;
+}
+
+.cardTitle {
+  font-size: var(--text-title);
+  color: var(--accent-text);
+  line-height: 1.1;
+}
+
+.cardLarge .cardTitle {
+  font-size: var(--text-huge);
+}
+
+.wake {
+  font-size: 20px;
+}
+
+.instruction {
+  font-size: var(--text-body);
+}
+
+.greyNote {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.stateLines {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+
+.finding {
+  font-size: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reasons {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 16px;
+}
+
+.findingActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.input {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inline {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.yesNo {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.yesNo legend {
+  float: left;
+  margin-right: 8px;
+}
+
+.info {
+  border-top: 1px solid var(--rule);
+  padding-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.falseNote {
+  font-size: 16px;
+  color: var(--accent-text);
+}
+
+.shownField {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 16px;
+}
+
+.shownField input {
+  flex: 1;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.done {
+  margin-left: auto;
+}
+
+.reminder {
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.reminder summary {
+  cursor: pointer;
+  min-height: 28px;
+}
+
+.small {
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.linkButton {
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+  color: var(--ink);
+  padding: 0;
+  font-size: inherit;
+}
+
+.single {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.singleNav {
+  display: flex;
+  justify-content: space-between;
+}
+
+.jot {
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.addStep {
+  display: flex;
+  gap: 6px;
+}
+
+.dawnList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.story {
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.storyText {
+  font-size: 22px;
+  font-style: italic;
+}
+
+.standing {
+  margin: 0;
+  padding: 6px 10px 6px 28px;
+  border-left: 3px solid var(--accent-text);
+  font-size: 16px;
+  font-style: italic;
+}

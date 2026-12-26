@@ -1,0 +1,51 @@
+# Checks, tests and deploys the site to GitHub Pages on every push to main.
+# Pages must be set to "GitHub Actions" in the repository settings (Settings → Pages → Source).
+# private/ is never in the repository, so tests that need the owner's starter data skip themselves here.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Type check, lint, unit tests, quiz bank and privacy check
+        run: npm run check
+      - name: Build
+        run: npx vite build
+      - name: Nothing private in the build
+        run: npm run check-private
+      - name: Screen tests in Chrome
+        run: npx playwright test
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

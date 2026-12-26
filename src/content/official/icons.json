@@ -1,0 +1,761 @@
+{
+ "apprentice": {
+  "plain": "icons/bmr/apprentice.webp",
+  "evil": "icons/bmr/apprentice_e.webp",
+  "good": "icons/bmr/apprentice_g.webp"
+ },
+ "assassin": {
+  "evil": "icons/bmr/assassin_e.webp",
+  "good": "icons/bmr/assassin_g.webp"
+ },
+ "bishop": {
+  "plain": "icons/bmr/bishop.webp",
+  "evil": "icons/bmr/bishop_e.webp",
+  "good": "icons/bmr/bishop_g.webp"
+ },
+ "chambermaid": {
+  "evil": "icons/bmr/chambermaid_e.webp",
+  "good": "icons/bmr/chambermaid_g.webp"
+ },
+ "courtier": {
+  "evil": "icons/bmr/courtier_e.webp",
+  "good": "icons/bmr/courtier_g.webp"
+ },
+ "devilsadvocate": {
+  "evil": "icons/bmr/devilsadvocate_e.webp",
+  "good": "icons/bmr/devilsadvocate_g.webp"
+ },
+ "exorcist": {
+  "evil": "icons/bmr/exorcist_e.webp",
+  "good": "icons/bmr/exorcist_g.webp"
+ },
+ "fool": {
+  "evil": "icons/bmr/fool_e.webp",
+  "good": "icons/bmr/fool_g.webp"
+ },
+ "gambler": {
+  "evil": "icons/bmr/gambler_e.webp",
+  "good": "icons/bmr/gambler_g.webp"
+ },
+ "godfather": {
+  "evil": "icons/bmr/godfather_e.webp",
+  "good": "icons/bmr/godfather_g.webp"
+ },
+ "goon": {
+  "evil": "icons/bmr/goon_e.webp",
+  "good": "icons/bmr/goon_g.webp"
+ },
+ "gossip": {
+  "evil": "icons/bmr/gossip_e.webp",
+  "good": "icons/bmr/gossip_g.webp"
+ },
+ "grandmother": {
+  "evil": "icons/bmr/grandmother_e.webp",
+  "good": "icons/bmr/grandmother_g.webp"
+ },
+ "innkeeper": {
+  "evil": "icons/bmr/innkeeper_e.webp",
+  "good": "icons/bmr/innkeeper_g.webp"
+ },
+ "judge": {
+  "plain": "icons/bmr/judge.webp",
+  "evil": "icons/bmr/judge_e.webp",
+  "good": "icons/bmr/judge_g.webp"
+ },
+ "lunatic": {
+  "evil": "icons/bmr/lunatic_e.webp",
+  "good": "icons/bmr/lunatic_g.webp"
+ },
+ "mastermind": {
+  "evil": "icons/bmr/mastermind_e.webp",
+  "good": "icons/bmr/mastermind_g.webp"
+ },
+ "matron": {
+  "plain": "icons/bmr/matron.webp",
+  "evil": "icons/bmr/matron_e.webp",
+  "good": "icons/bmr/matron_g.webp"
+ },
+ "minstrel": {
+  "evil": "icons/bmr/minstrel_e.webp",
+  "good": "icons/bmr/minstrel_g.webp"
+ },
+ "moonchild": {
+  "evil": "icons/bmr/moonchild_e.webp",
+  "good": "icons/bmr/moonchild_g.webp"
+ },
+ "pacifist": {
+  "evil": "icons/bmr/pacifist_e.webp",
+  "good": "icons/bmr/pacifist_g.webp"
+ },
+ "po": {
+  "evil": "icons/bmr/po_e.webp",
+  "good": "icons/bmr/po_g.webp"
+ },
+ "professor": {
+  "evil": "icons/bmr/professor_e.webp",
+  "good": "icons/bmr/professor_g.webp"
+ },
+ "pukka": {
+  "evil": "icons/bmr/pukka_e.webp",
+  "good": "icons/bmr/pukka_g.webp"
+ },
+ "sailor": {
+  "evil": "icons/bmr/sailor_e.webp",
+  "good": "icons/bmr/sailor_g.webp"
+ },
+ "shabaloth": {
+  "evil": "icons/bmr/shabaloth_e.webp",
+  "good": "icons/bmr/shabaloth_g.webp"
+ },
+ "tealady": {
+  "evil": "icons/bmr/tealady_e.webp",
+  "good": "icons/bmr/tealady_g.webp"
+ },
+ "tinker": {
+  "evil": "icons/bmr/tinker_e.webp",
+  "good": "icons/bmr/tinker_g.webp"
+ },
+ "voudon": {
+  "plain": "icons/bmr/voudon.webp",
+  "evil": "icons/bmr/voudon_e.webp",
+  "good": "icons/bmr/voudon_g.webp"
+ },
+ "zombuul": {
+  "evil": "icons/bmr/zombuul_e.webp",
+  "good": "icons/bmr/zombuul_g.webp"
+ },
+ "acrobat": {
+  "evil": "icons/carousel/acrobat_e.webp",
+  "good": "icons/carousel/acrobat_g.webp"
+ },
+ "alchemist": {
+  "evil": "icons/carousel/alchemist_e.webp",
+  "good": "icons/carousel/alchemist_g.webp"
+ },
+ "alhadikhia": {
+  "evil": "icons/carousel/alhadikhia_e.webp",
+  "good": "icons/carousel/alhadikhia_g.webp"
+ },
+ "alsaahir": {
+  "evil": "icons/carousel/alsaahir_e.webp",
+  "good": "icons/carousel/alsaahir_g.webp"
+ },
+ "amnesiac": {
+  "evil": "icons/carousel/amnesiac_e.webp",
+  "good": "icons/carousel/amnesiac_g.webp"
+ },
+ "atheist": {
+  "evil": "icons/carousel/atheist_e.webp",
+  "good": "icons/carousel/atheist_g.webp"
+ },
+ "balloonist": {
+  "evil": "icons/carousel/balloonist_e.webp",
+  "good": "icons/carousel/balloonist_g.webp"
+ },
+ "banshee": {
+  "evil": "icons/carousel/banshee_e.webp",
+  "good": "icons/carousel/banshee_g.webp"
+ },
+ "boffin": {
+  "evil": "icons/carousel/boffin_e.webp",
+  "good": "icons/carousel/boffin_g.webp"
+ },
+ "boomdandy": {
+  "evil": "icons/carousel/boomdandy_e.webp",
+  "good": "icons/carousel/boomdandy_g.webp"
+ },
+ "bountyhunter": {
+  "evil": "icons/carousel/bountyhunter_e.webp",
+  "good": "icons/carousel/bountyhunter_g.webp"
+ },
+ "cacklejack": {
+  "plain": "icons/carousel/cacklejack.webp",
+  "evil": "icons/carousel/cacklejack_e.webp",
+  "good": "icons/carousel/cacklejack_g.webp"
+ },
+ "cannibal": {
+  "evil": "icons/carousel/cannibal_e.webp",
+  "good": "icons/carousel/cannibal_g.webp"
+ },
+ "choirboy": {
+  "evil": "icons/carousel/choirboy_e.webp",
+  "good": "icons/carousel/choirboy_g.webp"
+ },
+ "cultleader": {
+  "evil": "icons/carousel/cultleader_e.webp",
+  "good": "icons/carousel/cultleader_g.webp"
+ },
+ "damsel": {
+  "evil": "icons/carousel/damsel_e.webp",
+  "good": "icons/carousel/damsel_g.webp"
+ },
+ "deusexfiasco": {
+  "plain": "icons/carousel/deusexfiasco.webp"
+ },
+ "engineer": {
+  "evil": "icons/carousel/engineer_e.webp",
+  "good": "icons/carousel/engineer_g.webp"
+ },
+ "farmer": {
+  "evil": "icons/carousel/farmer_e.webp",
+  "good": "icons/carousel/farmer_g.webp"
+ },
+ "fearmonger": {
+  "evil": "icons/carousel/fearmonger_e.webp",
+  "good": "icons/carousel/fearmonger_g.webp"
+ },
+ "ferryman": {
+  "plain": "icons/carousel/ferryman.webp"
+ },
+ "fisherman": {
+  "evil": "icons/carousel/fisherman_e.webp",
+  "good": "icons/carousel/fisherman_g.webp"
+ },
+ "gangster": {
+  "plain": "icons/carousel/gangster.webp",
+  "evil": "icons/carousel/gangster_e.webp",
+  "good": "icons/carousel/gangster_g.webp"
+ },
+ "general": {
+  "evil": "icons/carousel/general_e.webp",
+  "good": "icons/carousel/general_g.webp"
+ },
+ "gnome": {
+  "plain": "icons/carousel/gnome.webp",
+  "evil": "icons/carousel/gnome_e.webp",
+  "good": "icons/carousel/gnome_g.webp"
+ },
+ "goblin": {
+  "evil": "icons/carousel/goblin_e.webp",
+  "good": "icons/carousel/goblin_g.webp"
+ },
+ "golem": {
+  "evil": "icons/carousel/golem_e.webp",
+  "good": "icons/carousel/golem_g.webp"
+ },
+ "harpy": {
+  "evil": "icons/carousel/harpy_e.webp",
+  "good": "icons/carousel/harpy_g.webp"
+ },
+ "hatter": {
+  "evil": "icons/carousel/hatter_e.webp",
+  "good": "icons/carousel/hatter_g.webp"
+ },
+ "heretic": {
+  "evil": "icons/carousel/heretic_e.webp",
+  "good": "icons/carousel/heretic_g.webp"
+ },
+ "hermit": {
+  "evil": "icons/carousel/hermit_e.webp",
+  "good": "icons/carousel/hermit_g.webp"
+ },
+ "highpriestess": {
+  "evil": "icons/carousel/highpriestess_e.webp",
+  "good": "icons/carousel/highpriestess_g.webp"
+ },
+ "huntsman": {
+  "evil": "icons/carousel/huntsman_e.webp",
+  "good": "icons/carousel/huntsman_g.webp"
+ },
+ "kazali": {
+  "evil": "icons/carousel/kazali_e.webp",
+  "good": "icons/carousel/kazali_g.webp"
+ },
+ "king": {
+  "evil": "icons/carousel/king_e.webp",
+  "good": "icons/carousel/king_g.webp"
+ },
+ "knight": {
+  "evil": "icons/carousel/knight_e.webp",
+  "good": "icons/carousel/knight_g.webp"
+ },
+ "legion": {
+  "evil": "icons/carousel/legion_e.webp",
+  "good": "icons/carousel/legion_g.webp"
+ },
+ "leviathan": {
+  "evil": "icons/carousel/leviathan_e.webp",
+  "good": "icons/carousel/leviathan_g.webp"
+ },
+ "lilmonsta": {
+  "evil": "icons/carousel/lilmonsta_e.webp",
+  "good": "icons/carousel/lilmonsta_g.webp"
+ },
+ "lleech": {
+  "evil": "icons/carousel/lleech_e.webp",
+  "good": "icons/carousel/lleech_g.webp"
+ },
+ "lordoftyphon": {
+  "evil": "icons/carousel/lordoftyphon_e.webp",
+  "good": "icons/carousel/lordoftyphon_g.webp"
+ },
+ "lycanthrope": {
+  "evil": "icons/carousel/lycanthrope_e.webp",
+  "good": "icons/carousel/lycanthrope_g.webp"
+ },
+ "magician": {
+  "evil": "icons/carousel/magician_e.webp",
+  "good": "icons/carousel/magician_g.webp"
+ },
+ "marionette": {
+  "evil": "icons/carousel/marionette_e.webp",
+  "good": "icons/carousel/marionette_g.webp"
+ },
+ "mezepheles": {
+  "evil": "icons/carousel/mezepheles_e.webp",
+  "good": "icons/carousel/mezepheles_g.webp"
+ },
+ "nightwatchman": {
+  "evil": "icons/carousel/nightwatchman_e.webp",
+  "good": "icons/carousel/nightwatchman_g.webp"
+ },
+ "noble": {
+  "evil": "icons/carousel/noble_e.webp",
+  "good": "icons/carousel/noble_g.webp"
+ },
+ "ogre": {
+  "evil": "icons/carousel/ogre_e.webp",
+  "good": "icons/carousel/ogre_g.webp"
+ },
+ "ojo": {
+  "evil": "icons/carousel/ojo_e.webp",
+  "good": "icons/carousel/ojo_g.webp"
+ },
+ "organgrinder": {
+  "evil": "icons/carousel/organgrinder_e.webp",
+  "good": "icons/carousel/organgrinder_g.webp"
+ },
+ "pixie": {
+  "evil": "icons/carousel/pixie_e.webp",
+  "good": "icons/carousel/pixie_g.webp"
+ },
+ "plaguedoctor": {
+  "evil": "icons/carousel/plaguedoctor_e.webp",
+  "good": "icons/carousel/plaguedoctor_g.webp"
+ },
+ "politician": {
+  "evil": "icons/carousel/politician_e.webp",
+  "good": "icons/carousel/politician_g.webp"
+ },
+ "poppygrower": {
+  "evil": "icons/carousel/poppygrower_e.webp",
+  "good": "icons/carousel/poppygrower_g.webp"
+ },
+ "preacher": {
+  "evil": "icons/carousel/preacher_e.webp",
+  "good": "icons/carousel/preacher_g.webp"
+ },
+ "princess": {
+  "evil": "icons/carousel/princess_e.webp",
+  "good": "icons/carousel/princess_g.webp"
+ },
+ "psychopath": {
+  "evil": "icons/carousel/psychopath_e.webp",
+  "good": "icons/carousel/psychopath_g.webp"
+ },
+ "puzzlemaster": {
+  "evil": "icons/carousel/puzzlemaster_e.webp",
+  "good": "icons/carousel/puzzlemaster_g.webp"
+ },
+ "riot": {
+  "evil": "icons/carousel/riot_e.webp",
+  "good": "icons/carousel/riot_g.webp"
+ },
+ "shugenja": {
+  "evil": "icons/carousel/shugenja_e.webp",
+  "good": "icons/carousel/shugenja_g.webp"
+ },
+ "snitch": {
+  "evil": "icons/carousel/snitch_e.webp",
+  "good": "icons/carousel/snitch_g.webp"
+ },
+ "steward": {
+  "evil": "icons/carousel/steward_e.webp",
+  "good": "icons/carousel/steward_g.webp"
+ },
+ "summoner": {
+  "evil": "icons/carousel/summoner_e.webp",
+  "good": "icons/carousel/summoner_g.webp"
+ },
+ "villageidiot": {
+  "evil": "icons/carousel/villageidiot_e.webp",
+  "good": "icons/carousel/villageidiot_g.webp"
+ },
+ "vizier": {
+  "evil": "icons/carousel/vizier_e.webp",
+  "good": "icons/carousel/vizier_g.webp"
+ },
+ "widow": {
+  "evil": "icons/carousel/widow_e.webp",
+  "good": "icons/carousel/widow_g.webp"
+ },
+ "wizard": {
+  "evil": "icons/carousel/wizard_e.webp",
+  "good": "icons/carousel/wizard_g.webp"
+ },
+ "wraith": {
+  "evil": "icons/carousel/wraith_e.webp",
+  "good": "icons/carousel/wraith_g.webp"
+ },
+ "xaan": {
+  "evil": "icons/carousel/xaan_e.webp",
+  "good": "icons/carousel/xaan_g.webp"
+ },
+ "yaggababble": {
+  "evil": "icons/carousel/yaggababble_e.webp",
+  "good": "icons/carousel/yaggababble_g.webp"
+ },
+ "zealot": {
+  "evil": "icons/carousel/zealot_e.webp",
+  "good": "icons/carousel/zealot_g.webp"
+ },
+ "angel": {
+  "plain": "icons/fabled/angel.webp"
+ },
+ "buddhist": {
+  "plain": "icons/fabled/buddhist.webp"
+ },
+ "djinn": {
+  "plain": "icons/fabled/djinn.webp"
+ },
+ "doomsayer": {
+  "plain": "icons/fabled/doomsayer.webp"
+ },
+ "duchess": {
+  "plain": "icons/fabled/duchess.webp"
+ },
+ "fibbin": {
+  "plain": "icons/fabled/fibbin.webp"
+ },
+ "fiddler": {
+  "plain": "icons/fabled/fiddler.webp"
+ },
+ "hellslibrarian": {
+  "plain": "icons/fabled/hellslibrarian.webp"
+ },
+ "revolutionary": {
+  "plain": "icons/fabled/revolutionary.webp"
+ },
+ "sentinel": {
+  "plain": "icons/fabled/sentinel.webp"
+ },
+ "spiritofivory": {
+  "plain": "icons/fabled/spiritofivory.webp"
+ },
+ "toymaker": {
+  "plain": "icons/fabled/toymaker.webp"
+ },
+ "custom": {
+  "plain": "icons/generic/custom.webp",
+  "evil": "icons/generic/custom_e.webp",
+  "good": "icons/generic/custom_g.webp"
+ },
+ "demon": {
+  "plain": "icons/generic/demon.webp",
+  "evil": "icons/generic/demon_e.webp",
+  "good": "icons/generic/demon_g.webp"
+ },
+ "evil": {
+  "plain": "icons/generic/evil.webp"
+ },
+ "fabled": {
+  "plain": "icons/generic/fabled.webp"
+ },
+ "good": {
+  "plain": "icons/generic/good.webp"
+ },
+ "loric": {
+  "plain": "icons/generic/loric.webp"
+ },
+ "minion": {
+  "plain": "icons/generic/minion.webp",
+  "evil": "icons/generic/minion_e.webp",
+  "good": "icons/generic/minion_g.webp"
+ },
+ "outsider": {
+  "plain": "icons/generic/outsider.webp",
+  "evil": "icons/generic/outsider_e.webp",
+  "good": "icons/generic/outsider_g.webp"
+ },
+ "townsfolk": {
+  "plain": "icons/generic/townsfolk.webp",
+  "evil": "icons/generic/townsfolk_e.webp",
+  "good": "icons/generic/townsfolk_g.webp"
+ },
+ "traveller": {
+  "plain": "icons/generic/traveller.webp",
+  "evil": "icons/generic/traveller_e.webp",
+  "good": "icons/generic/traveller_g.webp"
+ },
+ "bigwig": {
+  "plain": "icons/loric/bigwig.webp"
+ },
+ "bootlegger": {
+  "plain": "icons/loric/bootlegger.webp"
+ },
+ "gardener": {
+  "plain": "icons/loric/gardener.webp"
+ },
+ "godofug": {
+  "plain": "icons/loric/godofug.webp"
+ },
+ "hindu": {
+  "plain": "icons/loric/hindu.webp"
+ },
+ "knaves": {
+  "plain": "icons/loric/knaves.webp"
+ },
+ "pope": {
+  "plain": "icons/loric/pope.webp"
+ },
+ "stormcatcher": {
+  "plain": "icons/loric/stormcatcher.webp"
+ },
+ "tor": {
+  "plain": "icons/loric/tor.webp"
+ },
+ "ventriloquist": {
+  "plain": "icons/loric/ventriloquist.webp"
+ },
+ "zenomancer": {
+  "plain": "icons/loric/zenomancer.webp"
+ },
+ "artist": {
+  "evil": "icons/snv/artist_e.webp",
+  "good": "icons/snv/artist_g.webp"
+ },
+ "barber": {
+  "evil": "icons/snv/barber_e.webp",
+  "good": "icons/snv/barber_g.webp"
+ },
+ "barista": {
+  "plain": "icons/snv/barista.webp",
+  "evil": "icons/snv/barista_e.webp",
+  "good": "icons/snv/barista_g.webp"
+ },
+ "bonecollector": {
+  "plain": "icons/snv/bonecollector.webp",
+  "evil": "icons/snv/bonecollector_e.webp",
+  "good": "icons/snv/bonecollector_g.webp"
+ },
+ "butcher": {
+  "plain": "icons/snv/butcher.webp",
+  "evil": "icons/snv/butcher_e.webp",
+  "good": "icons/snv/butcher_g.webp"
+ },
+ "cerenovus": {
+  "evil": "icons/snv/cerenovus_e.webp",
+  "good": "icons/snv/cerenovus_g.webp"
+ },
+ "clockmaker": {
+  "evil": "icons/snv/clockmaker_e.webp",
+  "good": "icons/snv/clockmaker_g.webp"
+ },
+ "deviant": {
+  "plain": "icons/snv/deviant.webp",
+  "evil": "icons/snv/deviant_e.webp",
+  "good": "icons/snv/deviant_g.webp"
+ },
+ "dreamer": {
+  "evil": "icons/snv/dreamer_e.webp",
+  "good": "icons/snv/dreamer_g.webp"
+ },
+ "eviltwin": {
+  "evil": "icons/snv/eviltwin_e.webp",
+  "good": "icons/snv/eviltwin_g.webp"
+ },
+ "fanggu": {
+  "evil": "icons/snv/fanggu_e.webp",
+  "good": "icons/snv/fanggu_g.webp"
+ },
+ "flowergirl": {
+  "evil": "icons/snv/flowergirl_e.webp",
+  "good": "icons/snv/flowergirl_g.webp"
+ },
+ "harlot": {
+  "plain": "icons/snv/harlot.webp",
+  "evil": "icons/snv/harlot_e.webp",
+  "good": "icons/snv/harlot_g.webp"
+ },
+ "juggler": {
+  "evil": "icons/snv/juggler_e.webp",
+  "good": "icons/snv/juggler_g.webp"
+ },
+ "klutz": {
+  "evil": "icons/snv/klutz_e.webp",
+  "good": "icons/snv/klutz_g.webp"
+ },
+ "mathematician": {
+  "evil": "icons/snv/mathematician_e.webp",
+  "good": "icons/snv/mathematician_g.webp"
+ },
+ "mutant": {
+  "evil": "icons/snv/mutant_e.webp",
+  "good": "icons/snv/mutant_g.webp"
+ },
+ "nodashii": {
+  "evil": "icons/snv/nodashii_e.webp",
+  "good": "icons/snv/nodashii_g.webp"
+ },
+ "oracle": {
+  "evil": "icons/snv/oracle_e.webp",
+  "good": "icons/snv/oracle_g.webp"
+ },
+ "philosopher": {
+  "evil": "icons/snv/philosopher_e.webp",
+  "good": "icons/snv/philosopher_g.webp"
+ },
+ "pithag": {
+  "evil": "icons/snv/pithag_e.webp",
+  "good": "icons/snv/pithag_g.webp"
+ },
+ "sage": {
+  "evil": "icons/snv/sage_e.webp",
+  "good": "icons/snv/sage_g.webp"
+ },
+ "savant": {
+  "evil": "icons/snv/savant_e.webp",
+  "good": "icons/snv/savant_g.webp"
+ },
+ "seamstress": {
+  "evil": "icons/snv/seamstress_e.webp",
+  "good": "icons/snv/seamstress_g.webp"
+ },
+ "snakecharmer": {
+  "evil": "icons/snv/snakecharmer_e.webp",
+  "good": "icons/snv/snakecharmer_g.webp"
+ },
+ "sweetheart": {
+  "evil": "icons/snv/sweetheart_e.webp",
+  "good": "icons/snv/sweetheart_g.webp"
+ },
+ "towncrier": {
+  "evil": "icons/snv/towncrier_e.webp",
+  "good": "icons/snv/towncrier_g.webp"
+ },
+ "vigormortis": {
+  "evil": "icons/snv/vigormortis_e.webp",
+  "good": "icons/snv/vigormortis_g.webp"
+ },
+ "vortox": {
+  "evil": "icons/snv/vortox_e.webp",
+  "good": "icons/snv/vortox_g.webp"
+ },
+ "witch": {
+  "evil": "icons/snv/witch_e.webp",
+  "good": "icons/snv/witch_g.webp"
+ },
+ "baron": {
+  "evil": "icons/tb/baron_e.webp",
+  "good": "icons/tb/baron_g.webp"
+ },
+ "beggar": {
+  "plain": "icons/tb/beggar.webp",
+  "evil": "icons/tb/beggar_e.webp",
+  "good": "icons/tb/beggar_g.webp"
+ },
+ "bureaucrat": {
+  "plain": "icons/tb/bureaucrat.webp",
+  "evil": "icons/tb/bureaucrat_e.webp",
+  "good": "icons/tb/bureaucrat_g.webp"
+ },
+ "butler": {
+  "evil": "icons/tb/butler_e.webp",
+  "good": "icons/tb/butler_g.webp"
+ },
+ "chef": {
+  "evil": "icons/tb/chef_e.webp",
+  "good": "icons/tb/chef_g.webp"
+ },
+ "drunk": {
+  "evil": "icons/tb/drunk_e.webp",
+  "good": "icons/tb/drunk_g.webp"
+ },
+ "empath": {
+  "evil": "icons/tb/empath_e.webp",
+  "good": "icons/tb/empath_g.webp"
+ },
+ "fortuneteller": {
+  "evil": "icons/tb/fortuneteller_e.webp",
+  "good": "icons/tb/fortuneteller_g.webp"
+ },
+ "gunslinger": {
+  "plain": "icons/tb/gunslinger.webp",
+  "evil": "icons/tb/gunslinger_e.webp",
+  "good": "icons/tb/gunslinger_g.webp"
+ },
+ "imp": {
+  "evil": "icons/tb/imp_e.webp",
+  "good": "icons/tb/imp_g.webp"
+ },
+ "investigator": {
+  "evil": "icons/tb/investigator_e.webp",
+  "good": "icons/tb/investigator_g.webp"
+ },
+ "librarian": {
+  "evil": "icons/tb/librarian_e.webp",
+  "good": "icons/tb/librarian_g.webp"
+ },
+ "mayor": {
+  "evil": "icons/tb/mayor_e.webp",
+  "good": "icons/tb/mayor_g.webp"
+ },
+ "monk": {
+  "evil": "icons/tb/monk_e.webp",
+  "good": "icons/tb/monk_g.webp"
+ },
+ "poisoner": {
+  "evil": "icons/tb/poisoner_e.webp",
+  "good": "icons/tb/poisoner_g.webp"
+ },
+ "ravenkeeper": {
+  "evil": "icons/tb/ravenkeeper_e.webp",
+  "good": "icons/tb/ravenkeeper_g.webp"
+ },
+ "recluse": {
+  "evil": "icons/tb/recluse_e.webp",
+  "good": "icons/tb/recluse_g.webp"
+ },
+ "saint": {
+  "evil": "icons/tb/saint_e.webp",
+  "good": "icons/tb/saint_g.webp"
+ },
+ "scapegoat": {
+  "plain": "icons/tb/scapegoat.webp",
+  "evil": "icons/tb/scapegoat_e.webp",
+  "good": "icons/tb/scapegoat_g.webp"
+ },
+ "scarletwoman": {
+  "evil": "icons/tb/scarletwoman_e.webp",
+  "good": "icons/tb/scarletwoman_g.webp"
+ },
+ "slayer": {
+  "evil": "icons/tb/slayer_e.webp",
+  "good": "icons/tb/slayer_g.webp"
+ },
+ "soldier": {
+  "evil": "icons/tb/soldier_e.webp",
+  "good": "icons/tb/soldier_g.webp"
+ },
+ "spy": {
+  "evil": "icons/tb/spy_e.webp",
+  "good": "icons/tb/spy_g.webp"
+ },
+ "thief": {
+  "plain": "icons/tb/thief.webp",
+  "evil": "icons/tb/thief_e.webp",
+  "good": "icons/tb/thief_g.webp"
+ },
+ "undertaker": {
+  "evil": "icons/tb/undertaker_e.webp",
+  "good": "icons/tb/undertaker_g.webp"
+ },
+ "virgin": {
+  "evil": "icons/tb/virgin_e.webp",
+  "good": "icons/tb/virgin_g.webp"
+ },
+ "washerwoman": {
+  "evil": "icons/tb/washerwoman_e.webp",
+  "good": "icons/tb/washerwoman_g.webp"
+ }
+}

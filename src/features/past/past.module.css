@@ -1,0 +1,176 @@
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.title {
+  font-family: var(--font-title);
+  font-size: 44px;
+  line-height: 1;
+}
+
+.views {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.views a {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+  font-size: 20px;
+}
+
+.views a:hover,
+.views a[aria-current='page'] {
+  background: var(--card);
+  outline: 1px solid var(--ink);
+}
+
+.empty {
+  border: 1px dashed var(--ink);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+}
+
+.small {
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail h3 {
+  font-size: 22px;
+  margin-top: 6px;
+}
+
+.heading {
+  font-family: var(--font-title);
+  font-size: 36px;
+  color: var(--accent-text);
+}
+
+.night {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 6px;
+}
+
+.games {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.games a {
+  color: var(--accent-text);
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.replayLeft {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.phase {
+  font-family: var(--font-title);
+  font-size: 34px;
+  line-height: 1.05;
+}
+
+.scrubber {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  /* Leaves room for the settings and close-the-book buttons in the corner. */
+  padding: 6px 0 0 150px;
+  min-height: 52px;
+}
+
+.scrubber input {
+  flex: 1;
+}
+
+.events {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 17px;
+}
+
+.eventButton {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.eventButton[aria-current='true'] {
+  background: var(--card);
+  outline: 2px solid var(--accent-text);
+}
+
+.table {
+  border-collapse: collapse;
+  font-size: 16px;
+  width: 100%;
+}
+
+.table th,
+.table td {
+  border-bottom: 1px solid var(--rule);
+  padding: 4px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  font-family: var(--font-heading);
+  font-weight: normal;
+}
+
+.moments {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.random {
+  margin: 0;
+  padding: 10px 16px;
+  border-left: 4px solid var(--accent-text);
+  font-size: 22px;
+  font-style: italic;
+}
+
+.linkButton {
+  background: none;
+  border: none;
+  color: var(--accent-text);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
