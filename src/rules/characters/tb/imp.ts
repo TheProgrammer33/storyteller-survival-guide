@@ -19,12 +19,19 @@ export const impModule: CharacterModule = {
           key,
           title: 'The Imp killed itself',
           text: living.length ? 'A living Minion becomes the Imp. Choose who.' : 'There is no living Minion, so the Imp simply dies.',
-          reasons: scarlet ? [`${scarlet.name} is the Scarlet Woman and becomes the Imp if 5 or more were alive.`] : ['The new Imp does not act tonight.'],
+          reasons: [
+            ...(scarlet ? [`${scarlet.name} is the Scarlet Woman and becomes the Imp if 5 or more were alive.`] : []),
+            ...(living.length ? ['Put the old Imp to sleep. Wake the new Imp: show the YOU ARE token, then the Imp token. They do not choose anyone tonight.'] : []),
+          ],
           tone: 'warning',
           actions: [
             ...living.map((minion) => ({
               label: `${minion.name} becomes the Imp`,
-              events: [{ type: 'character' as const, seat: minion.seat, characterId: 'imp' }, { type: 'acknowledge' as const, key }],
+              events: [
+                { type: 'character' as const, seat: minion.seat, characterId: 'imp' },
+                ...(state.phase.kind === 'night' ? [{ type: 'flag' as const, seat: minion.seat, key: 'becameDemonOnNight', value: state.phase.number }] : []),
+                { type: 'acknowledge' as const, key },
+              ],
               tone: (minion === scarlet ? 'primary' : 'normal') as 'primary' | 'normal',
             })),
             { label: 'Not now', events: [{ type: 'acknowledge' as const, key }] },

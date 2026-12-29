@@ -6,8 +6,7 @@ export const gossipModule: CharacterModule = {
   id: 'gossip',
   night: {
     wakeCheck: () => ({ wakes: false, reason: '' }),
-    instruction: () => "Was today's public statement true? If so, choose a player to die. Do not wake the Gossip.",
-    input: () => ({ kind: 'players', count: 1, minimum: 0, allowSelf: true, livingOnly: true, prompt: 'If it was true, select the player who dies.', yesNoPrompt: 'Was it true?' }),
+    input: () => ({ kind: 'players', count: 1, minimum: 0, allowSelf: true, livingOnly: true, prompt: 'Your choice: if it was true, click the player who dies.', yesNoPrompt: 'Was it true?' }),
     findings: (context) => {
       const target = context.choice.players?.[0];
       if (context.choice.yesNo === false) return [{ key: 'gossip', headline: 'The statement was false: nobody dies from the Gossip.', reasons: [], actions: [], tone: 'info' }];

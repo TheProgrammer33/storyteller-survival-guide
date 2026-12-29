@@ -8,8 +8,7 @@ import { joinNames } from '../../../utils/text';
 export const empathModule: CharacterModule = {
   id: 'empath',
   night: {
-    instruction: () => 'Show how many of their 2 alive neighbors are evil.',
-    input: () => ({ kind: 'number', prompt: 'Number shown' }),
+    input: () => ({ kind: 'number', prompt: 'You show the number' }),
     trueAnswer: (context) => {
       if (!context.actor) return null;
       const around = neighbors(context.state, context.actor.seat, true);

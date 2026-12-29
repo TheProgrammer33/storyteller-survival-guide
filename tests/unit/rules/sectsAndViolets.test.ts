@@ -1,5 +1,6 @@
 // Sects & Violets rules from spec section 11.
 import { describe, expect, it } from 'vitest';
+import { dawnSummary } from '../../../src/rules/night/dawn';
 import { guideStep } from '../../../src/rules/night/guide';
 import { pendingPrompts } from '../../../src/rules/reactions/prompts';
 import { abilityFails } from '../../../src/rules/status/impairment';
@@ -51,6 +52,30 @@ describe('Sects & Violets', () => {
     expect(game.state.players[3]?.characterId).toBe('fanggu');
     expect(game.state.players[3]?.alignment).toBe('evil');
     expect(game.state.players[2]?.alive).toBe(false);
+  });
+
+  it('Fang Gu: after the jump the new Fang Gu is woken to learn it, does not kill, and the Outsider is not a Dawn death', () => {
+    const game = new TestGame('snv', withDemon('fanggu')).nextPhase().nextPhase().nextPhase();
+    const jump = guideStep(game.state, game.step('fanggu', 'Cat'), { players: [3] }).findings.find((finding) => finding.key === 'fanggu:jump');
+    game.apply(...(jump?.actions[0]?.events ?? []));
+    const afterJump = guideStep(game.state, game.step('fanggu', 'Cat'), { players: [3] });
+    expect(afterJump.findings.map((finding) => finding.key)).toEqual(['fanggu:jumped']);
+    expect(afterJump.findings[0]?.reasons.join(' ')).toContain('YOU ARE');
+    game.act('fanggu', ['Dan'], {}, 'Cat');
+    const newFangGu = game.step('fanggu', 'Dan');
+    expect(newFangGu.wakes).toBe(false);
+    expect(newFangGu.greyedReason).toContain('tomorrow night');
+    expect(dawnSummary(game.state, 2).map((death) => death.name)).toEqual(['Cat']);
+    game.nextPhase().nextPhase();
+    expect(game.step('fanggu', 'Dan').wakes).toBe(true);
+  });
+
+  it('warns when a second Demon chooses on the same night', () => {
+    const twoDemons = withDemon('fanggu').map((seat) => (seat.name === 'Flo' ? { ...seat, characterId: 'vortox' } : seat));
+    const game = new TestGame('snv', twoDemons).nextPhase().nextPhase().nextPhase().act('fanggu', ['Ann'], {}, 'Cat');
+    const second = guideStep(game.state, game.step('vortox'), { players: [1] });
+    expect(second.findings[0]?.headline).toBe('Another Demon has already chosen tonight.');
+    expect(second.findings[0]?.reasons[0]).toContain('Cat (Fang Gu) chose Ann');
   });
 
   it('Vortox: Townsfolk information must be false, and evil wins on a day with no execution', () => {

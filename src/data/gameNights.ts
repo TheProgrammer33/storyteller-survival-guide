@@ -1,10 +1,10 @@
 // Game nights and new games: create, copy and update (spec section 7).
 import { todayDate } from '../utils/time';
 import { repositories } from './repositories';
-import type { Game, GameNight, Player } from './schemas/game';
-import type { CharacterSet } from './schemas/content';
+import type { Game, GameNight } from './schemas/game';
 import { readSetting, writeSetting } from './settingsStore';
-import { saveSeats, setCurrentGame } from './gameSession';
+import { setCurrentGame } from './gameSession';
+import { saveSeats } from './seatWrites';
 
 /** The owner's checklist for "Before people arrive": the edited template, or the imported checklist. */
 export async function checklistTemplate(): Promise<string[]> {
@@ -61,19 +61,41 @@ export async function updateGame(gameId: string, changes: Partial<Game>): Promis
   await repositories.games.update(gameId, changes);
 }
 
-/** Copies seats (names only, no characters) from another game, such as game 1 of the night. */
+/** True while a game can be taken off the night: it hasn't started. */
+export function canRemoveGame(game: Game): boolean {
+  return game.status === 'setup' && game.startedAt === null;
+}
+
+/** Numbers a night's games 1, 2, 3 in order, so a removed game leaves no gap. */
+async function renumberGames(nightId: string): Promise<void> {
+  const games = (await repositories.games.where('nightId', nightId))
+    .sort((first, second) => first.number - second.number || first.createdAt.localeCompare(second.createdAt));
+  for (const [index, game] of games.entries()) {
+    if (game.number !== index + 1) await repositories.games.update(game.id, { number: index + 1 });
+  }
+}
+
+/** Takes a game that hasn't started off its night (a soft delete), and picks the game before it. */
+export async function removeGame(game: Game): Promise<void> {
+  if (!canRemoveGame(game)) return;
+  await repositories.games.remove(game.id);
+  await renumberGames(game.nightId);
+  const remaining = await gamesOfNight(game.nightId);
+  const before = remaining.filter((other) => other.number < game.number).at(-1) ?? remaining[0];
+  await setCurrentGame(before?.id ?? null);
+}
+
+/** The game just before this one on the same night, to copy seats from. */
+export function previousGame(game: Game, gamesTonight: Game[]): Game | undefined {
+  return gamesTonight.filter((other) => other.number < game.number).at(-1);
+}
+
+/** Copies seats (names only, no characters) from another game, such as the night's previous game. */
 export async function copySeatsFrom(fromGameId: string, toGameId: string): Promise<void> {
   const seats = (await repositories.seats.where('gameId', fromGameId)).sort((first, second) => first.index - second.index);
   await saveSeats(toGameId, seats.map((seat, index) => ({
     index, playerId: seat.playerId, name: seat.name, characterId: null, believedId: null, isTraveller: seat.isTraveller, travellerAlignment: null,
   })));
-}
-
-/** Finds or creates a Player record for a typed name, so names can be picked later. */
-export async function playerForName(name: string): Promise<Player> {
-  const trimmed = name.trim();
-  const existing = (await repositories.players.list()).find((player) => player.name.toLowerCase() === trimmed.toLowerCase());
-  return existing ?? repositories.players.create({ name: trimmed });
 }
 
 /** Characters used in the most recent finished games, with how many games ago (1 = last game). */
@@ -87,32 +109,4 @@ export async function recentlyUsedCharacters(beforeGameId: string, gameCount: nu
     for (const character of game.characters) used[character.characterId] ??= index + 1;
   });
   return used;
-}
-
-/** Loads a character set into a game in setup. */
-export async function loadSetIntoGame(set: CharacterSet, gameId: string): Promise<void> {
-  await updateGame(gameId, {
-    scriptId: set.scriptId,
-    playerCount: set.playerCount,
-    characters: set.characters.map((character) => ({ ...character })),
-    demonBluffs: set.demonBluffs,
-    fabled: set.fabled,
-    fromSetKey: set.id,
-  });
-}
-
-/** Saves the current game's characters as a new character set. */
-export async function saveGameAsSet(game: Game, title: string): Promise<CharacterSet> {
-  return repositories.characterSets.create({
-    title,
-    scriptId: game.scriptId,
-    playerCount: game.playerCount,
-    characters: game.characters,
-    demonBluffs: game.demonBluffs,
-    fabled: game.fabled,
-    notes: '',
-    playedCount: 0,
-    isIdea: false,
-    needsReview: [],
-  });
 }

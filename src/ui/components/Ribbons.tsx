@@ -12,7 +12,7 @@ export function Ribbons({ current }: { current: TabId }) {
           href={routeHash(tab.id)}
           className={[styles.ribbon, tab.id === current ? styles.current : ''].join(' ')}
           aria-current={tab.id === current ? 'page' : undefined}
-          aria-keyshortcuts={String(index + 1)}
+          aria-keyshortcuts={String((index + 1) % 10)}
         >
           <span>{tab.label}</span>
         </a>

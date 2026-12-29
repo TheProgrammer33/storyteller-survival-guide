@@ -13,7 +13,7 @@ export interface ShortcutHandlers {
 }
 
 export const shortcutList: { keys: string; action: string }[] = [
-  { keys: '1 to 9', action: 'Switch ribbon' },
+  { keys: '1 to 9, 0', action: 'Switch ribbon' },
   { keys: 'N', action: 'Jot it down' },
   { keys: 'Enter', action: 'Finish the current step' },
   { keys: 'Backspace', action: 'Previous step' },
@@ -71,9 +71,9 @@ export function useShortcuts(handlers: ShortcutHandlers): void {
         return;
       }
       if (dialogOpen()) return;
-      if (/^[1-9]$/.test(event.key) && current.onTab) {
+      if (/^[0-9]$/.test(event.key) && current.onTab) {
         event.preventDefault();
-        current.onTab(Number(event.key) - 1);
+        current.onTab(event.key === '0' ? 9 : Number(event.key) - 1);
       } else if ((event.key === 'n' || event.key === 'N') && current.onJot) {
         event.preventDefault();
         current.onJot();

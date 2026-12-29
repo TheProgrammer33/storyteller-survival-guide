@@ -13,13 +13,12 @@ export function firstNightPairModule(characterId: string, team: Team, allowsZero
   return {
     id: characterId,
     night: {
-      instruction: () => `Show the character token, then point to 2 players.`,
       input: () => ({
         kind: 'players-and-character',
         count: 2,
         allowSelf: false,
         livingOnly: false,
-        prompt: allowsZero ? 'Select the 2 players and the character shown, or leave empty for zero.' : 'Select the 2 players and the character shown.',
+        prompt: allowsZero ? 'Your choice: click the 2 players you point to and the character you show, or leave it empty to show zero.' : 'Your choice: click the 2 players you point to and the character you show.',
       }),
       trueAnswer: (context: StepContext) => {
         const details = setupDetailsFor(context.state, characterId);

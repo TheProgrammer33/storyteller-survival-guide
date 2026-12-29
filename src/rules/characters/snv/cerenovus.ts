@@ -6,8 +6,7 @@ import type { CharacterModule } from '../types';
 export const cerenovusModule: CharacterModule = {
   id: 'cerenovus',
   night: {
-    instruction: () => 'Select the player and the good character, then wake that player to show it.',
-    input: () => ({ kind: 'players-and-character', count: 1, allowSelf: true, livingOnly: false, prompt: 'Select the player, then the good character.', goodOnly: true }),
+    input: () => ({ kind: 'players-and-character', count: 1, allowSelf: true, livingOnly: false, prompt: 'Their choice: click the player they point to, then the good character they choose.', goodOnly: true }),
     resolve: (context) => {
       const target = context.choice.players?.[0];
       const characterId = context.choice.characterId;

@@ -1,8 +1,9 @@
-// Reading and writing one game: its record, seats and event log, turned into engine setup and events.
+// One game: reading its record, seats and event log, and appending events, as engine setup and events.
 import { eventFromRecord, eventToRecord, type EngineEvent } from '../rules/events';
 import type { GameSetup } from '../rules/state/gameSetup';
 import { nowIso } from '../utils/time';
 import { newId } from '../utils/ids';
+import { countSetPlayed } from './characterSets';
 import { getDatabase } from './database';
 import { repositories } from './repositories';
 import type { Game, GameEventRecord, GameNight, Seat } from './schemas/game';
@@ -70,7 +71,7 @@ export function engineEvents(records: readonly GameEventRecord[]): EngineEvent[]
 export async function appendEvents(gameId: string, events: readonly EngineEvent[]): Promise<void> {
   if (events.length === 0) return;
   const database = getDatabase();
-  await database.transaction('rw', database.gameEvents, database.games, database.settings, async () => {
+  await database.transaction('rw', [database.gameEvents, database.games, database.characterSets, database.settings], async () => {
     const all = await database.gameEvents.where('gameId').equals(gameId).toArray();
     let sequence = all.reduce((highest, record) => Math.max(highest, record.sequence), 0);
     const batchId = newId();
@@ -87,6 +88,7 @@ export async function appendEvents(gameId: string, events: readonly EngineEvent[
       if (status !== game.status || startedAt !== game.startedAt || endedAt !== game.endedAt) {
         await repositories.games.put({ ...game, status: game.status === 'setup' && startedAt ? 'playing' : status, startedAt, endedAt });
       }
+      if (!game.startedAt && startedAt) await countSetPlayed(game);
     }
   });
 }
@@ -123,40 +125,4 @@ export async function currentGameId(): Promise<string | null> {
 
 export async function setCurrentGame(gameId: string | null): Promise<void> {
   await writeSetting('currentGameId', gameId);
-}
-
-/** Saves the seats of a game, replacing what was there. */
-type SeatFields = Omit<Seat, 'id' | 'createdAt' | 'updatedAt' | 'deletedAt' | 'schemaVersion' | 'gameId'>;
-
-// Seat writes run one at a time, so quick clicks (adding players fast) never work from an out-of-date list.
-let seatQueue: Promise<unknown> = Promise.resolve();
-function queueSeatWrite<T>(work: () => Promise<T>): Promise<T> {
-  const next = seatQueue.then(work, work);
-  seatQueue = next.catch(() => undefined);
-  return next;
-}
-
-/** Adds a seat after the last one, reading the saved seats first. */
-export function appendSeat(gameId: string, seat: Omit<SeatFields, 'index'>): Promise<void> {
-  return queueSeatWrite(async () => {
-    const existing = await repositories.seats.where('gameId', gameId);
-    const index = existing.reduce((highest, old) => Math.max(highest, old.index + 1), 0);
-    await repositories.seats.create({ ...seat, index, gameId });
-  });
-}
-
-export function saveSeats(gameId: string, seats: SeatFields[]): Promise<void> {
-  return queueSeatWrite(() => writeSeats(gameId, seats));
-}
-
-async function writeSeats(gameId: string, seats: SeatFields[]): Promise<void> {
-  const existing = await repositories.seats.where('gameId', gameId);
-  const byIndex = new Map(existing.map((seat) => [seat.index, seat]));
-  for (const seat of seats) {
-    const old = byIndex.get(seat.index);
-    if (old) await repositories.seats.put({ ...old, ...seat, gameId, deletedAt: null });
-    else await repositories.seats.create({ ...seat, gameId });
-    byIndex.delete(seat.index);
-  }
-  for (const leftover of byIndex.values()) await repositories.seats.purge(leftover.id);
 }

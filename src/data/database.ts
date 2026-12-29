@@ -1,6 +1,7 @@
 // The IndexedDB database (Dexie). Only files in src/data/ may import this.
 import Dexie, { type Table } from 'dexie';
 import { siteInfo } from '../config/site';
+import { migrateRecord } from './migrations';
 import type { Game, GameEventRecord, GameNight, Player, Seat } from './schemas/game';
 import type { Note } from './schemas/notes';
 import type {
@@ -49,6 +50,10 @@ export class StorytellerDatabase extends Dexie {
       audioTracks: 'id, slot, updatedAt',
       settings: 'id, key, updatedAt',
     });
+    // Version 2: character sets gain setup numbers. Stored sets are brought up to date in place.
+    this.version(2).stores({}).upgrade((transaction) => transaction.table('characterSets').toCollection().modify((record: Record<string, unknown>) => {
+      Object.assign(record, migrateRecord(record, 'characterSets'));
+    }));
   }
 }
 

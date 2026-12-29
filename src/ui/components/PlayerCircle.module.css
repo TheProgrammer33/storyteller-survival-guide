@@ -98,7 +98,8 @@ button.seat:disabled {
 
 .dead {
   border-style: dashed;
-  background: transparent;
+  /* The page colour, not transparent, so the ring line doesn't show through a dead player's token. */
+  background: var(--page);
 }
 
 .dead .name,

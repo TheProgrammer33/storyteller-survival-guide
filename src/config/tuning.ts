@@ -2,7 +2,6 @@
 
 export const tuning = {
   dayTimerSeconds: 6 * 60,
-  talkTimerSeconds: 2 * 60,
   soundFadeSeconds: 2,
   loopCrossfadeSeconds: 1.5,
   backupsToKeep: 30,

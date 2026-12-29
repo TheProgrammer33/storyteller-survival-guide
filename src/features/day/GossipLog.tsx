@@ -1,16 +1,17 @@
-// Gossip log: a statement for any player in seconds: select a seat, type, Enter (spec section 9).
+// Gossip log: a player's public statement in seconds: choose who said it, type, Enter (spec section 9).
 import { useState } from 'react';
 import { repositories } from '../../data/repositories';
 import { useLive } from '../../data/useLive';
 import type { GameState } from '../../rules/types';
 import styles from './day.module.css';
 
-export function GossipLog({ gameId, nightId, state, day, seat, clearSeat }: { gameId: string; nightId: string; state: GameState; day: number; seat: number | null; clearSeat(): void }) {
+export function GossipLog({ gameId, nightId, state, day }: { gameId: string; nightId: string; state: GameState; day: number }) {
   const [text, setText] = useState('');
+  const [seat, setSeat] = useState('');
   const notes = useLive(async () => (await repositories.notes.where('gameId', gameId)).filter((note) => note.type === 'gossip'), [gameId]) ?? [];
   const byDay = new Map<number | null, typeof notes>();
   for (const note of notes) byDay.set(note.gossipDay, [...(byDay.get(note.gossipDay) ?? []), note]);
-  const speaker = state.players.find((player) => player.seat === seat);
+  const speaker = state.players.find((player) => String(player.seat) === seat);
 
   const save = async () => {
     if (!text.trim() || !speaker) return;
@@ -19,14 +20,22 @@ export function GossipLog({ gameId, nightId, state, day, seat, clearSeat }: { ga
       reminderTrigger: null, reminderDone: false, gossipDay: day, gossipTruth: 'unknown', favorite: false, imported: false,
     });
     setText('');
-    clearSeat();
+    setSeat('');
   };
 
   return (
     <section className={styles.panel} aria-label="Gossip log">
       <h3>Gossip log</h3>
+      <p className={styles.small}>
+        A record of public statements, such as a player claiming to be the Gossip. Players often bluff it, so log anyone's
+        claim here. Mark each one true or false once you know. If the real Gossip is in play, their night step asks whether
+        today's statement was true.
+      </p>
       <div className={styles.row}>
-        <span>{speaker ? <strong>{speaker.name}:</strong> : 'Select a seat in the circle, then type.'}</span>
+        <select value={seat} onChange={(event) => setSeat(event.target.value)} aria-label="Who said it">
+          <option value="">Who said it?</option>
+          {state.players.map((player) => <option key={player.seat} value={player.seat}>{player.name}</option>)}
+        </select>
         <input
           type="text"
           value={text}

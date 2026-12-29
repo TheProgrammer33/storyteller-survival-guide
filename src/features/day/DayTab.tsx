@@ -31,9 +31,7 @@ export default function DayTab(_props: { detail: string[] }) {
   const sound = useSound();
   const announce = useAnnounce();
   const [nomination, setNomination] = useState<NominationDraft | null>(null);
-  const [gossipSeat, setGossipSeat] = useState<number | null>(null);
   const [panelSeat, setPanelSeat] = useState<number | null>(null);
-  const [mode, setMode] = useState<'panel' | 'gossip'>('panel');
   const state = game.state;
   const prompts = useMemo(() => (state ? pendingPrompts(state) : []), [state]);
 
@@ -62,21 +60,16 @@ export default function DayTab(_props: { detail: string[] }) {
       }
       return;
     }
-    if (mode === 'gossip') setGossipSeat(seat);
-    else setPanelSeat(seat);
+    setPanelSeat(seat);
   };
 
   const selectLabel = nomination
     ? nomination.stage === 'nominator' ? 'Choose the nominator' : nomination.stage === 'nominee' ? 'Choose the nominee' : 'Toggle a vote'
-    : mode === 'gossip' ? 'Choose who made the statement' : 'Open the player panel';
+    : 'Open the player panel';
 
   const right = (
     <div className={styles.right}>
       <div className={styles.toolbar}>
-        <div role="radiogroup" aria-label="Selecting a seat" className={styles.modeSwitch}>
-          <button type="button" role="radio" aria-checked={mode === 'panel'} onClick={() => setMode('panel')}>Seat opens player</button>
-          <button type="button" role="radio" aria-checked={mode === 'gossip'} onClick={() => setMode('gossip')}>Seat starts gossip</button>
-        </div>
         <Button size="small" tone="quiet" onClick={() => void game.undo().then((count) => announce(count ? 'Undone.' : 'Nothing to undo.'))}>Undo</Button>
         <EndGameButton state={state} game={bundle.game} dispatch={game.dispatch} />
       </div>
@@ -85,10 +78,10 @@ export default function DayTab(_props: { detail: string[] }) {
       <DueReminders place="day" />
       <NominationPanel state={state} day={day} draft={nomination} setDraft={setNomination} dispatch={game.dispatch} />
       <DayAbilities state={state} day={day} dispatch={game.dispatch} />
-      <GossipLog gameId={bundle.game.id} nightId={bundle.game.nightId} state={state} day={day} seat={gossipSeat} clearSeat={() => setGossipSeat(null)} />
+      <GossipLog gameId={bundle.game.id} nightId={bundle.game.nightId} state={state} day={day} />
       <Penalties state={state} day={day} gameId={bundle.game.id} nightId={bundle.game.nightId} dispatch={game.dispatch} />
       <EndOfDay state={state} day={day} dispatch={game.dispatch} onNight={() => {
-        timer.reset('day');
+        timer.reset();
         void sound.startLoop('night');
         window.location.hash = routeHash('night');
       }} />
@@ -101,7 +94,7 @@ export default function DayTab(_props: { detail: string[] }) {
       <BookPages
         leftLabel="Player circle"
         rightLabel="Today"
-        left={<GameLeftPage onSelect={selectSeat} selectLabel={selectLabel} activeSeats={nomination ? [nomination.nominator, nomination.nominee].filter((seat): seat is number => seat !== null) : []} selectedSeats={nomination ? nomination.voters : gossipSeat !== null ? [gossipSeat] : []} />}
+        left={<GameLeftPage onSelect={selectSeat} selectLabel={selectLabel} activeSeats={nomination ? [nomination.nominator, nomination.nominee].filter((seat): seat is number => seat !== null) : []} selectedSeats={nomination ? nomination.voters : []} />}
         right={right}
       />
       <PlayerPanel seat={panelSeat} onClose={() => setPanelSeat(null)} />

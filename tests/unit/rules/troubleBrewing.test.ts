@@ -39,6 +39,16 @@ describe('Trouble Brewing', () => {
     expect(titles).toContain('The Imp killed itself');
   });
 
+  it('a Minion who becomes the Imp at night is not woken to kill again that night', () => {
+    const game = nightTwo().act('imp', ['Dan']);
+    const finding = guideStep(game.state, game.step('imp')).findings[0];
+    game.apply(...(finding?.actions[0]?.events ?? []));
+    const starPass = pendingPrompts(game.state).find((prompt) => prompt.title === 'The Imp killed itself');
+    game.apply(...(starPass?.actions.find((action) => action.label === 'Ben becomes the Imp')?.events ?? []));
+    expect(game.state.players[1]?.characterId).toBe('imp');
+    expect(game.step('imp', 'Ben').wakes).toBe(false);
+  });
+
   it('Scarlet Woman becomes the Demon with 5 or more alive', () => {
     const game = nightTwo().apply({ type: 'death', seat: 3, cause: 'execution' });
     const prompt = pendingPrompts(game.state).find((entry) => entry.key.startsWith('scarletwoman'));

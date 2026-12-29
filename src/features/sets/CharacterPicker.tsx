@@ -1,4 +1,4 @@
-// Choose characters: a grid grouped by type with icon, name, and ability on hover or focus (spec section 7, step 2).
+// Choose characters: a grid grouped by type with icon, name, and ability on hover or focus (spec section 7, Character sets).
 import { useMemo, useState } from 'react';
 import { allRoles, findRole, teamLabels } from '../../official/roles';
 import type { CountedTeam } from '../../rules/setup/counts';

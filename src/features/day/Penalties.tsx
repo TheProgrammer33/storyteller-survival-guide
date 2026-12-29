@@ -17,7 +17,12 @@ export function Penalties({ state, day, gameId, nightId, dispatch }: { state: Ga
   const [chosen, setChosen] = useState('');
   const [until, setUntil] = useState<'dusk' | 'next-dusk' | 'never'>('dusk');
   if (!state.fabled.includes('hellslibrarian') && !open) {
-    return <section className={styles.panel}><Button size="small" tone="quiet" onClick={() => setOpen(true)}>Penalties</Button></section>;
+    return (
+      <section className={styles.panel}>
+        <Button size="small" tone="quiet" onClick={() => setOpen(true)}>Penalties</Button>
+        <span className={styles.small}> For the Hell's Librarian: a penalty for talking when you've asked for quiet.</span>
+      </section>
+    );
   }
   const apply = async () => {
     const player = state.players.find((candidate) => candidate.seat === Number(seat));
@@ -34,6 +39,11 @@ export function Penalties({ state, day, gameId, nightId, dispatch }: { state: Ga
   return (
     <section className={styles.panel} aria-label="Penalties">
       <h3>Penalties</h3>
+      <p className={styles.small}>
+        For the Hell's Librarian Fabled: "Something bad might happen to whoever talks when the Storyteller has asked for
+        silence." When someone talks after you've asked for quiet, give them a penalty from your list. It's noted on their
+        seat, and a reminder tells you when it ends.
+      </p>
       {!penalties.length && <p className={styles.small}>No penalties yet. Import your starter data in Settings to load the Hell's Librarian list.</p>}
       <div className={styles.row}>
         <select value={seat} onChange={(event) => setSeat(event.target.value)} aria-label="Player">

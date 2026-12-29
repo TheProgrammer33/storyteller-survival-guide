@@ -2,7 +2,7 @@
 import { z } from 'zod';
 
 /** Current schema version of every record. Bump it and add a migration in data/migrations.ts when a shape changes. */
-export const recordSchemaVersion = 1;
+export const recordSchemaVersion = 2;
 
 export const baseRecordShape = {
   id: z.string().min(1),

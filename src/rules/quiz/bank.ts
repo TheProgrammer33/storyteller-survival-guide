@@ -7,7 +7,8 @@ import experimentalJson from '../../content/quiz/experimental.json';
 import { z } from 'zod';
 import { allRoles } from '../../official/roles';
 import { wikiUrl } from '../../official/wiki';
-import { jinxQuestions, nightOrderQuestions } from './generated';
+import { jinxQuestions } from './generated';
+import { fitBoard } from './fitBoard';
 
 /** One written question as it is stored in the JSON files. */
 export const writtenQuestionSchema = z.object({
@@ -37,7 +38,7 @@ export const bankFileSchema = z.object({
 
 export type QuizSet = 'tb' | 'bmr' | 'snv' | 'experimental' | 'generated';
 export type QuizLevel = 'easy' | 'hard';
-export type QuizKind = 'written' | 'jinx' | 'night-order';
+export type QuizKind = 'written' | 'jinx';
 
 /** A question ready to ask. Text may hold {0}-style seat references, filled in with names when shown. */
 export interface QuizQuestion {
@@ -84,14 +85,20 @@ let cache: QuizQuestion[] | null = null;
 
 /** Every question, written and generated. */
 export function allQuestions(): QuizQuestion[] {
-  cache ??= [...written(), ...jinxQuestions(), ...nightOrderQuestions()];
+  cache ??= [...written(), ...jinxQuestions()];
   return cache;
 }
 
-/** Questions at the chosen levels whose characters are all on the chosen list (spec section 13). */
+/**
+ * Questions at the chosen levels whose characters are all on the chosen list, with every board seat from the list too
+ * (spec section 13).
+ */
 export function questionsFor(characterIds: readonly string[], levels: readonly QuizLevel[] = ['easy', 'hard']): QuizQuestion[] {
   const allowed = new Set(characterIds);
-  return allQuestions().filter((question) => levels.includes(question.level) && question.characters.every((id) => allowed.has(id)));
+  return allQuestions()
+    .filter((question) => levels.includes(question.level) && question.characters.every((id) => allowed.has(id)))
+    .map((question) => fitBoard(question, characterIds))
+    .filter((question): question is QuizQuestion => question !== null);
 }
 
 /** Every character id in the official data, for "all characters". */

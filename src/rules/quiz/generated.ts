@@ -1,7 +1,5 @@
-// Board questions built from the official data: one for each jinx, and first-night order between two players
-// (spec section 13, Question bank).
+// Board questions built from the official data: one hard question for each jinx (spec section 13, Question bank).
 import { allJinxes } from '../../official/jinxes';
-import { nightOrder } from '../../official/nightOrder';
 import { findRole, roleName } from '../../official/roles';
 import { wikiPageUrl, wikiUrl } from '../../official/wiki';
 import type { QuizQuestion } from './bank';
@@ -62,32 +60,4 @@ export function jinxQuestions(): QuizQuestion[] {
       sources: [wikiUrl(jinx.firstId), wikiUrl(jinx.secondId), wikiPageUrl('Djinn')], basis: 'stated',
     };
   });
-}
-
-/** Easy questions on first-night order between two players from the same edition. */
-export function nightOrderQuestions(): QuizQuestion[] {
-  const order = nightOrder(true);
-  const questions: QuizQuestion[] = [];
-  for (const edition of ['tb', 'bmr', 'snv', 'carousel']) {
-    const ids = order.filter((characterId) => findRole(characterId)?.edition === edition && findRole(characterId)?.firstNightReminder && seatTeams.has(findRole(characterId)?.team ?? ''));
-    for (let index = 0; index + 3 < ids.length; index += 3) {
-      const first = ids[index];
-      const second = ids[index + 3];
-      if (!first || !second) continue;
-      const id = `gen-night-${first}-${second}`;
-      const pair = hashText(id) % 2 ? [first, second] : [second, first];
-      const { board, seatOf } = boardWith(id, pair);
-      const firstSeat = seatOf.get(first) ?? 0;
-      const secondSeat = seatOf.get(second) ?? 0;
-      const { options, correct } = arrange(id, `{${firstSeat}}`, [`{${secondSeat}}`]);
-      questions.push({
-        id, set: 'generated', level: 'easy', kind: 'night-order', characters: pair, board,
-        prompt: `It is the first night. Who do you wake first: ${who(pair[0] ?? first, seatOf)} or ${who(pair[1] ?? second, seatOf)}?`,
-        options, correct, highlight: [firstSeat],
-        explanation: `The official night order puts the ${roleName(first)} before the ${roleName(second)} on the first night.`,
-        sources: [wikiUrl(first), wikiUrl(second)], basis: 'stated',
-      });
-    }
-  }
-  return questions;
 }

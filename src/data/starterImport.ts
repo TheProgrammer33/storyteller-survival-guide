@@ -118,7 +118,7 @@ export function planStarterImport(file: StarterFile): ImportPlan {
     const key = `starter:set:${setup.id}`;
     return {
       ...base(key), needsReview: setup.needsReview ?? [], importKey: key, title: setup.title, scriptId: starterScriptId(setup.script),
-      playerCount: setup.playerCount, characters, demonBluffs: demonBluffs(characters), fabled: setup.fabledOrLoric ?? [],
+      playerCount: setup.playerCount, characters, demonBluffs: demonBluffs(characters), fabled: setup.fabledOrLoric ?? [], setupNumbers: {},
       notes: setup.note ?? '', playedCount: setup.played ? 1 : 0, isIdea: false,
     };
   });
@@ -126,7 +126,7 @@ export function planStarterImport(file: StarterFile): ImportPlan {
     const key = `starter:idea:${index}`;
     sets.push({
       ...base(key), needsReview: [], importKey: key, title: `Idea: ${idea.characters.length} chosen characters`, scriptId: starterScriptId(idea.script),
-      playerCount: idea.playerCount, characters: idea.characters.map((id) => ({ characterId: id })), demonBluffs: [], fabled: [],
+      playerCount: idea.playerCount, characters: idea.characters.map((id) => ({ characterId: id })), demonBluffs: [], fabled: [], setupNumbers: {},
       notes: idea.note ?? 'A partial idea: the rest still needs choosing.', playedCount: 0, isIdea: true,
     });
   });

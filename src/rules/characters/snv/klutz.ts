@@ -7,7 +7,7 @@ export const klutzModule: CharacterModule = {
   id: 'klutz',
   dayAction: {
     label: 'Klutz choice',
-    input: { kind: 'players', count: 1, allowSelf: false, livingOnly: true, prompt: 'Select the player the Klutz chooses.' },
+    input: { kind: 'players', count: 1, allowSelf: false, livingOnly: true, prompt: 'Their choice: click the player the Klutz chooses.' },
     describe: (state, actor, choice) => {
       const target = playerAt(state, choice.players?.[0] ?? -1);
       if (!target) return { result: '', findings: [] };

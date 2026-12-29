@@ -10,7 +10,6 @@ import type { CharacterModule } from '../types';
 export const grandmotherModule: CharacterModule = {
   id: 'grandmother',
   night: {
-    instruction: () => 'Point to the grandchild and show their character token.',
     input: () => null,
     trueAnswer: (context) => {
       const seat = setupDetailsFor(context.state, 'grandmother')?.grandchildSeat;

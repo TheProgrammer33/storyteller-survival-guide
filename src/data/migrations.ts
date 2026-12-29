@@ -5,11 +5,19 @@ import type { TableName } from './database';
 type RawRecord = Record<string, unknown>;
 type Migration = (record: RawRecord, table: TableName) => RawRecord;
 
+/** Version 2: character sets carry their setup numbers (extra Village Idiots, the Xaan's X), as games do. */
+function addSetupNumbersToSets(record: RawRecord, table: TableName): RawRecord {
+  if (table !== 'characterSets' || record.setupNumbers) return record;
+  return { ...record, setupNumbers: {} };
+}
+
 /**
- * migrations[n] turns a version-n record into a version-(n+1) record. There are none yet: version 1 is the first.
+ * migrations[n] turns a version-n record into a version-(n+1) record.
  * When a shape changes, bump recordSchemaVersion and add the step here, with a test in tests/unit/data.
  */
-export const migrations: Record<number, Migration> = {};
+export const migrations: Record<number, Migration> = {
+  1: addSetupNumbersToSets,
+};
 
 /** Brings one stored or imported record up to the current schema version. */
 export function migrateRecord(record: RawRecord, table: TableName): RawRecord {

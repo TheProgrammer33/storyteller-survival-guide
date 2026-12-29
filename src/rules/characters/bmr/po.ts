@@ -16,11 +16,11 @@ export const poModule: CharacterModule = {
   id: 'po',
   night: {
     ...single,
-    instruction: (context) => (chargedUp(context) ? 'Their last choice was no one: select 3 players they kill.' : 'Select the player they kill, or no one.'),
+    instruction: (context) => (chargedUp(context) ? 'Their last choice was no one, so tonight they choose 3 players.' : ''),
     input: (context) =>
       chargedUp(context)
-        ? { kind: 'players', count: 3, allowSelf: true, livingOnly: false, prompt: 'Select the 3 players they kill.' }
-        : { kind: 'players', count: 1, minimum: 0, allowSelf: true, livingOnly: false, prompt: 'Select the player they kill, or leave empty for no one.' },
+        ? { kind: 'players', count: 3, allowSelf: true, livingOnly: false, prompt: 'Their choice: click the 3 players they kill.' }
+        : { kind: 'players', count: 1, minimum: 0, allowSelf: true, livingOnly: false, prompt: 'Their choice: click the player they kill, or leave it empty if they chose no one.' },
     findings: (context) => (chargedUp(context) ? triple.findings!(context) : single.findings!(context)),
     result: (context) => ((context.choice.players ?? []).length === 0 ? 'No one' : single.result!(context)),
   },

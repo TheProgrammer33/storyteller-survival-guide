@@ -7,8 +7,7 @@ import type { CharacterModule } from '../types';
 export const courtierModule: CharacterModule = {
   id: 'courtier',
   night: {
-    instruction: () => 'Ask if they use their ability. If so, choose the character they make drunk.',
-    input: () => ({ kind: 'character', prompt: 'Character chosen (leave empty if not used tonight)' }),
+    input: () => ({ kind: 'character', prompt: "Their choice: the character (leave it empty if they don't use their ability)" }),
     findings: (context) => {
       const characterId = context.choice.characterId;
       if (!characterId) return [];

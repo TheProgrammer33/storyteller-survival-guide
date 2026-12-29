@@ -116,6 +116,12 @@ describe('backup', () => {
 
   it('refuses records from a newer version', () => {
     expect(() => migrateRecord({ id: 'x', schemaVersion: 99 }, 'notes')).toThrow(/newer version/);
-    expect(migrateRecord({ id: 'x', schemaVersion: 1 }, 'notes')).toEqual({ id: 'x', schemaVersion: 1 });
+    expect(migrateRecord({ id: 'x', schemaVersion: 2 }, 'notes')).toEqual({ id: 'x', schemaVersion: 2 });
+  });
+
+  it('gives version-1 character sets empty setup numbers, and leaves other records alone', () => {
+    expect(migrateRecord({ id: 's', schemaVersion: 1 }, 'characterSets')).toEqual({ id: 's', schemaVersion: 2, setupNumbers: {} });
+    expect(migrateRecord({ id: 's', schemaVersion: 1, setupNumbers: { xaan: 3 } }, 'characterSets')).toEqual({ id: 's', schemaVersion: 2, setupNumbers: { xaan: 3 } });
+    expect(migrateRecord({ id: 'n', schemaVersion: 1 }, 'notes')).toEqual({ id: 'n', schemaVersion: 2 });
   });
 });

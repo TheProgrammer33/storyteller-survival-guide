@@ -11,7 +11,7 @@ How to run a game night with the Storyteller's Survival Guide. This guide is als
    Importing twice adds nothing twice. Past games are not imported: history starts with the first game you record.
 4. Under **Backup**, choose **Choose backup folder** and pick a folder (for example in Google Drive on a Chromebook).
    A dated backup is then written at the end of every game and once on each day you use the site.
-5. Under **Sound**, press **Test** next to each sound. Choose your own files for day, night and the bell if you like.
+5. Under **Sound**, press **Test** next to each sound. Choose your own files for the night and the bell if you like.
 
 To try everything without real players, press **Start a practice game** in Settings. It sets up a 9-player Bad Moon
 Rising game with made-up names, ready on the first night.
@@ -22,21 +22,42 @@ Rising game with made-up names, ready on the first night.
 2. Tick off the **Before people arrive** checklist and pick tonight's opening speech.
 3. Press **+ New game**.
 
+Added a game by mistake? **Remove game** next to **+ New game** takes it off the night, as long as it hasn't started.
+
 ## Setting up a game
 
-Setup is a list of numbered sections. Each shows a tick when it's done.
+Each game uses a **character set**, made beforehand in the **Sets** tab (below). Setup is a list of numbered
+sections. Each shows a tick when it's done.
 
-1. **Script and player count.** Choose the script and how many players, not counting Travellers.
-2. **Choose characters.** Press **Choose characters** and click characters to add them. The counts at the top show
-   how many of each type you need; characters that change the counts (Baron, Godfather and so on) are taken into
-   account. **Load a character set** uses one of your saved sets. Warnings appear for jinxes and odd choices.
-3. **Settle the details.** Answer what the characters need before the game: the Drunk's Townsfolk, the Demon's
-   bluffs (press **Suggest** for ideas), the Washerwoman's shown character, the Lunatic's Demon and so on.
-4. **Fill the holders.** The list of tokens to put in the bag, with notes for tokens that stand in for others.
-5. **Players and seats.** Type each name and press **Add player**, clockwise around the table. Drag rows or use the
-   arrows to fix the order. Names you've used before are suggested.
-6. **Who drew what.** Select a seat, then the token that player drew. The next seat is selected for you.
-7. **After seating.** Anything that depends on seats, such as who the Marionette sits next to.
+1. **Character set.** Pick the set for this game. Setup shows its script, player count, characters, counts, bluffs
+   and other details, and warns about anything the set leaves unanswered. **Edit this set** opens it in the Sets tab;
+   changes there show up here straight away until the game starts.
+2. **Fill the holders.** The list of tokens to put in the bag, with notes for tokens that stand in for others.
+3. **Players and seats.** Type each name and press **Add player**, clockwise around the table. Drag rows or use the
+   arrows to fix the order. Names you've used before are listed alphabetically under the box, without anyone already
+   seated: click one to add them. The **×** next to a name takes it off the list (typing it again brings it back). If
+   two players share a name, add something to tell them apart, such as "Sam B". From game 2 on, **Copy seats from
+   game 1** (or the game before) fills the seats from the previous game.
+4. **Who drew what.** Select a seat, then the token that player drew. The next seat is selected for you. If you pick
+   a different set in step 1, these are cleared, since the tokens have changed.
+5. **After seating.** Anything that depends on seats, such as the Fortune Teller's red herring or who the Marionette
+   sits next to.
+
+## Character sets
+
+The **Sets** tab lists your sets by script. Filter by script, player count or "never played". **New set** adds one;
+click a set to open it. Everything saves as you type; **Save and close** takes you back to the list.
+
+- **Script and players:** the script and how many players, not counting Travellers.
+- **Characters:** press **Choose characters** and click characters to add them. The counts show how many of each type
+  you need; characters that change the counts (Baron, Godfather and so on) are taken into account. Warnings appear for
+  jinxes and odd choices.
+- **Before dealing:** what the characters need before the game: the Demon's bluffs (press **Suggest** for ideas), the
+  Drunk's Townsfolk, the Washerwoman's shown character, the Lunatic's Demon and so on.
+- **Notes**, and **Just an idea for now** for a set that isn't finished.
+- **Duplicate** copies a set to make a variation; **Delete** removes it (a backup can bring it back).
+
+A set's played count goes up each time a game using it starts.
 
 Press **Start the first night**. You can start with details missing; the night tells you what's still open.
 
@@ -44,31 +65,40 @@ Press **Start the first night**. You can start with details missing; the night t
 
 The left page is the player circle. The right page is tonight's steps in the official order.
 
-- The current step is open as a large card. It says who to wake and what to do.
-- When a step asks you to **select players**, click them in the circle.
+- The current step is open as a large card. It says who to wake, then the official reminder text for that character.
+  A bold line underneath appears only when tonight is unusual (for example, the Po charged up).
+- Inputs say whose choice they record. **Their choice:** click who the player pointed to. **Your choice:** you decide,
+  such as who dies to the Gossip or which player is drunk.
 - Information steps show the **true answer**. If false information is allowed (poisoned, drunk, Vortox), the card
   says so and why. Type what you actually showed in **What you showed**, so it's on the record.
 - **Show to player** opens a big card to turn towards the player.
 - **Done** (or Enter) finishes the step. **Skip** skips it. Backspace goes back. Click a finished step to redo it.
 - Greyed steps don't wake anyone, with the reason (dead, already used, not tonight). A player the Demon chose earlier
   in the night is greyed for later steps, because they die before them unless you decide otherwise.
+- A player who becomes the Demon during the night (the Imp killing itself, the Fang Gu jumping to an Outsider) doesn't
+  choose that night: the card tells you to wake them and show their new character instead. If a second Demon chooses
+  on the same night, the card warns you.
 - **Undo** (Ctrl+Z) takes back the last action.
 - **Dawn** lists who dies, with the reasons. Press **Mark … dead**, or **… survives** if you decide otherwise. Read the
   death story, then press **Start the day**.
 
 ## The day
 
-- **Start** the day timer. **+1 minute** and **+2 minutes** add time. The bell rings when it runs out.
+- **Start** the day timer. **+1 minute** and **+2 minutes** add time. The bell rings when it runs out; then
+  **Go to nominations**. There's no day music: the timer is the day's clock.
 - **New nomination:** click the nominator, then the nominee, then each player who votes, in clockwise order. Dead
   players with their ghost vote used can't be selected. **Record the vote.** The site says who is about to die and how
   many votes are needed.
 - Day abilities (Slayer, Juggler, Artist and others) appear as buttons with what they need.
-- **Gossip log:** switch the circle to "Seat starts gossip", click a player and type what they said.
-- **Penalties** lists your house penalties for breaking the rules.
+- **Gossip log:** a record of public statements, such as someone claiming to be the Gossip (players bluff it). Choose
+  **Who said it**, type the statement and press Enter. Mark it true or false later. If the real Gossip is in play,
+  their night step asks whether today's statement was true.
+- **Penalties** is for the Hell's Librarian Fabled: when someone talks after you've asked for quiet, give them a penalty
+  from your list. It's noted on their seat with a reminder for when it ends.
 - **End the day:** check who is executed, then **Execute**, **survives the execution** or **No execution**, then
   **Start the night**.
 
-Click any player (with "Seat opens player" selected) to open their panel: character, ability, effects, and
+Click any player to open their panel: character, ability, effects, and
 corrections such as marking them dead or alive, changing their character or alignment, or adding a tag.
 
 ## Notes
@@ -90,7 +120,11 @@ is written to your backup folder. The game then appears in **Past games**, with 
   make house versions.
 - **Scripts:** the three base scripts and your own. Build a script, import or export the official script JSON, check
   it against the usual shape, and **Print player sheet** (Letter or A4).
-- **Read aloud:** speeches and death stories in large type. Blanks such as [dead] are filled in from the game.
+- **Sets:** your character sets. See "Character sets" above.
+- **Read aloud:** the things you say out loud to the group (welcome and rules, opening nominations, nightfall) and
+  death stories for dawn, in large type for reading standing up. Blanks such as [dead] are filled in from the game.
+  **Queue for tonight** lines texts up at the top. Texts marked "included with the site" are examples; your own come
+  from your starter data. **Delete** asks once more before it removes a text or story.
 - **Quiz:** scenarios on a grimoire, about the characters on your next script, a saved script, chosen characters or
   everything. **Easy** teaches what each character does; **Hard** asks about tricky situations. Every character on the
   board is listed under the question with its ability, and resting the pointer on a seat shows it too. After you answer, the
@@ -101,9 +135,9 @@ is written to your backup folder. The game then appears in **Past games**, with 
 
 ## Sound
 
-Settings, Sound has three slots: day, night and the bell. Choose a file for each, set its volume and press **Test**.
+Settings, Sound has two slots: night and the bell. Choose a file for each, set its volume and press **Test**.
 Your files stay in this browser and are never uploaded. Browsers block sound until you click something; if sound is
-blocked, a **Turn on sound** button appears. Only one of day or night plays at a time, with a fade between them.
+blocked, a **Turn on sound** button appears. The night sound fades out when the day starts.
 
 ## Backup and restore
 
@@ -125,7 +159,7 @@ starts closed.
 
 | Key | Action |
 |---|---|
-| 1 to 9 | Switch ribbon |
+| 1 to 9, then 0 | Switch ribbon |
 | N | Jot it down |
 | Enter | Finish the current step |
 | Backspace | Previous step |

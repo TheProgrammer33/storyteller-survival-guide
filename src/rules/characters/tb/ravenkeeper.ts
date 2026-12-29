@@ -17,8 +17,7 @@ export const ravenkeeperModule: CharacterModule = {
         ? { wakes: true, reason: '' }
         : { wakes: false, reason: `${context.actor.name} did not die tonight. Wake them only if they die before this step.` };
     },
-    instruction: () => 'They died tonight. Select the player they choose, then show that character.',
-    input: () => ({ kind: 'players-and-character', count: 1, allowSelf: true, livingOnly: false, prompt: 'Select the player, then the character shown.' }),
+    input: () => ({ kind: 'players-and-character', count: 1, allowSelf: true, livingOnly: false, prompt: 'Their choice: click the player they point to. Then choose the character you show.' }),
     trueAnswer: (context) => {
       const chosen = playerAt(context.state, context.choice.players?.[0] ?? -1);
       if (!chosen?.characterId) return null;

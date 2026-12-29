@@ -1,8 +1,10 @@
 // Read aloud: speeches, themes and teaching guides in large type, a queue for tonight, blanks filled from the game,
-// and death stories (spec section 13). Everything can be edited, added, hidden and favorited.
+// and death stories (spec section 13). Everything can be edited, added, hidden, favorited and deleted.
 import { useMemo, useState } from 'react';
 import { repositories } from '../../data/repositories';
 import { deathStoryKinds, type DeathStory, type ReadAloudText } from '../../data/schemas/content';
+import { ConfirmDelete } from '../../ui/components/ConfirmDelete';
+import { DeathStories, deathLabels } from './DeathStories';
 import { looseRuleNote, looseRuleSentence } from '../../data/starterImport';
 import { useLive } from '../../data/useLive';
 import { routeHash } from '../../app/useHashRoute';
@@ -19,7 +21,6 @@ import { useGame } from '../game/GameContext';
 import styles from './readAloud.module.css';
 import { none } from '../../utils/empty';
 
-const deathLabels: Record<DeathStory['when'], string> = { none: 'Nobody died', one: 'One died', many: 'Several died', revived: 'Someone came back' };
 const deathCategory = 'Death stories';
 
 export default function ReadAloudTab({ detail }: { detail: string[] }) {
@@ -81,8 +82,20 @@ export default function ReadAloudTab({ detail }: { detail: string[] }) {
     : selected ? <TextView key={selected.id} text={selected} categories={categories} editing={detail[1] === 'edit'} />
       : (
         <div className={styles.detail}>
-          <h2 className={styles.heading}>Choose something to read</h2>
-          <p>Pick a text on the left. It opens in large type for reading while standing. Blanks such as [dead] are filled from the current game.</p>
+          <h2 className={styles.heading}>Things you say out loud</h2>
+          <p>
+            Your speeches and scripts for the group: welcome and rules, opening nominations, nightfall, and death stories
+            for dawn. Pick one on the left and it opens in large type, so you can read it standing up.
+          </p>
+          <ul className={styles.explain}>
+            <li>Blanks such as [dead] are filled in from the current game.</li>
+            <li><strong>Queue for tonight</strong> lines up what you plan to read, at the top of the list.</li>
+            <li>Death stories are offered at Dawn, matched to the night: nobody died, one, several, or someone came back.</li>
+            <li>
+              Texts marked "included with the site" are simple examples written for the site, so the tab isn't empty
+              before you import. Your own texts arrive with your starter data. Edit, hide or delete any of them.
+            </li>
+          </ul>
         </div>
       );
   return <BookPages listOnLeft leftLabel="Texts" rightLabel="Text to read" left={left} right={right} />;
@@ -125,6 +138,11 @@ function TextView({ text, categories, editing }: { text: ReadAloudText; categori
   const missing = blanksIn(text.text).filter((name) => !values[name as keyof BlankValues]);
   const paragraphs = fillBlanks(text.text, values).split(/\n{2,}/);
   const setRoute = (edit: boolean) => { window.location.hash = edit ? routeHash('read', text.id, 'edit') : routeHash('read', text.id); };
+  const remove = async () => {
+    await repositories.readAloud.remove(text.id);
+    announce(`Deleted "${text.title}". A backup can bring it back.`);
+    window.location.hash = routeHash('read');
+  };
 
   if (editing) {
     return (
@@ -140,6 +158,7 @@ function TextView({ text, categories, editing }: { text: ReadAloudText; categori
         <div className={styles.row}>
           <Button tone="primary" onClick={() => void repositories.readAloud.update(text.id, { title, category, text: body }).then(() => setRoute(false))}>Save</Button>
           <Button onClick={() => setRoute(false)}>Cancel</Button>
+          <ConfirmDelete what="this text" onDelete={() => void remove()} />
         </div>
       </div>
     );
@@ -153,6 +172,7 @@ function TextView({ text, categories, editing }: { text: ReadAloudText; categori
         <Button size="small" tone="quiet" aria-pressed={text.favorite} onClick={() => void repositories.readAloud.update(text.id, { favorite: !text.favorite })}>{text.favorite ? '★ Favorite' : '☆ Favorite'}</Button>
         <Button size="small" tone="quiet" onClick={() => setRoute(true)}>Edit</Button>
         <Button size="small" tone="quiet" onClick={() => void repositories.readAloud.update(text.id, { hidden: !text.hidden })}>{text.hidden ? 'Show again' : 'Hide'}</Button>
+        <ConfirmDelete what="this text" onDelete={() => void remove()} />
       </div>
       <h2 className={styles.heading}>{text.title}</h2>
       <p className={styles.small}>{text.category}{text.lastUsedAt ? ` · last read ${timeAgo(text.lastUsedAt)}` : ''}{text.source === 'bundled' ? ' · included with the site' : ''}</p>
@@ -187,39 +207,5 @@ function ReadingParagraph({ text }: { text: string }) {
         return trimmed ? <p key={index}>{trimmed}{note}</p> : null;
       })}
     </>
-  );
-}
-
-function DeathStories({ kind, stories }: { kind: DeathStory['when']; stories: DeathStory[] }) {
-  const [adding, setAdding] = useState('');
-  const sorted = [...stories].sort((first, second) => (first.lastUsedAt ?? '').localeCompare(second.lastUsedAt ?? ''));
-  return (
-    <div className={styles.detail}>
-      <h2 className={styles.heading}>Death stories: {deathLabels[kind].toLowerCase()}</h2>
-      <p className={styles.small}>Least recently used first. Dawn offers these automatically.</p>
-      <ul className={styles.stories}>
-        {sorted.map((story) => <StoryRow key={story.id} story={story} />)}
-      </ul>
-      <Field label="Add a story"><textarea rows={3} value={adding} onChange={(event) => setAdding(event.target.value)} /></Field>
-      <Button size="small" disabled={!adding.trim()} onClick={() => void repositories.deathStories.create({ when: kind, text: adding.trim(), source: 'owner', hidden: false, favorite: false, lastUsedAt: null, needsReview: [] }).then(() => setAdding(''))}>Add</Button>
-    </div>
-  );
-}
-
-function StoryRow({ story }: { story: DeathStory }) {
-  const [editing, setEditing] = useState(false);
-  const [text, setText] = useState(story.text);
-  return (
-    <li>
-      {editing ? <textarea rows={3} value={text} onChange={(event) => setText(event.target.value)} aria-label="Story text" /> : <p className={styles.story}>{story.favorite ? '★ ' : ''}{story.text}</p>}
-      <div className={styles.row}>
-        <span className={styles.small}>{story.lastUsedAt ? `Used ${timeAgo(story.lastUsedAt)}` : 'Never used'}{story.hidden ? ' · hidden' : ''}</span>
-        {editing
-          ? <><Button size="small" tone="primary" onClick={() => void repositories.deathStories.update(story.id, { text }).then(() => setEditing(false))}>Save</Button><Button size="small" onClick={() => setEditing(false)}>Cancel</Button></>
-          : <Button size="small" tone="quiet" onClick={() => setEditing(true)}>Edit</Button>}
-        <Button size="small" tone="quiet" onClick={() => void repositories.deathStories.update(story.id, { favorite: !story.favorite })}>{story.favorite ? 'Unfavorite' : 'Favorite'}</Button>
-        <Button size="small" tone="quiet" onClick={() => void repositories.deathStories.update(story.id, { hidden: !story.hidden })}>{story.hidden ? 'Show again' : 'Hide'}</Button>
-      </div>
-    </li>
   );
 }

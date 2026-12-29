@@ -13,8 +13,7 @@ export const sageModule: CharacterModule = {
       const death = diedDuring(context.state, context.actor.seat, 'night', context.night);
       return death?.cause === 'demon' ? { wakes: true, reason: '' } : { wakes: false, reason: 'The Sage wakes only if the Demon killed them tonight.' };
     },
-    instruction: () => 'The Demon killed them. Point to 2 players, one of whom is the Demon.',
-    input: () => ({ kind: 'players', count: 2, allowSelf: false, livingOnly: false, prompt: 'Select the 2 players shown.' }),
+    input: () => ({ kind: 'players', count: 2, allowSelf: false, livingOnly: false, prompt: 'Your choice: click the 2 players you point to (one of them is the Demon).' }),
     trueAnswer: (context) => infoAnswer(context, `The Demon is ${demons(context.state).map((player) => player.name).join(' or ')}; add any other player.`),
   },
 };

@@ -1,0 +1,108 @@
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.title {
+  font-family: var(--font-title);
+  font-size: 44px;
+  line-height: 1;
+}
+
+.groupTitle {
+  font-size: 20px;
+  margin: 6px 0 2px;
+}
+
+.library {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.libraryItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.libraryItem:hover,
+.libraryItem[aria-current='true'] {
+  border-color: var(--ink);
+  background: var(--card);
+}
+
+.countFilter {
+  width: 120px;
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail h3 {
+  font-size: 22px;
+  margin-top: 10px;
+}
+
+.heading {
+  font-family: var(--font-title);
+  font-size: 38px;
+  color: var(--accent-text);
+}
+
+.nameInput {
+  font-family: var(--font-title);
+  font-size: 32px;
+  color: var(--accent-text);
+}
+
+.notes {
+  width: 100%;
+  font: inherit;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.small {
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+}
+
+.titleRow {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.titleRow .nameInput {
+  flex: 1;
+  min-width: 0;
+}
+
+.closeBar {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}

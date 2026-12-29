@@ -5,8 +5,7 @@ import type { CharacterModule } from '../types';
 export const assassinModule: CharacterModule = {
   id: 'assassin',
   night: {
-    instruction: () => 'Ask if they use their ability. If so, select the player they kill.',
-    input: () => ({ kind: 'players', count: 1, minimum: 0, allowSelf: true, livingOnly: false, prompt: 'Select the player (or none).' }),
+    input: () => ({ kind: 'players', count: 1, minimum: 0, allowSelf: true, livingOnly: false, prompt: "Their choice: click the player they kill, or leave it empty if they don't use their ability." }),
     findings: (context) => {
       const target = context.choice.players?.[0];
       if (target === undefined) return [];

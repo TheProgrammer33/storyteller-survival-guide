@@ -24,7 +24,7 @@ Every question is a scenario on a grimoire.
 | Field | Rule |
 |---|---|
 | `id` | Unique, starting with the set and level (`tb-e-`, `tb-h-`, `bmr-`, `snv-`, `exp-`) |
-| `about` | Every character the question needs. It is only asked when all of them are in the chosen source, and each must be on the board (Fabled excepted) |
+| `about` | Every character the question needs. It is only asked when all of them are in the chosen source, and each must be on the board (Fabled excepted). Other seats from outside the chosen source are swapped for harmless characters at quiz time (`src/rules/quiz/fitBoard.ts`), or the question is skipped |
 | `board` | 5 to 15 seats, clockwise, written as `character` then any of: `!dead`, `!novote` (dead, ghost vote used), `!evil` or `!good` (alignment other than usual), `owner:Reminder` (a reminder token from that character) |
 | `q`, `options`, `why` | `{0}`, `{1}`… stand for the player in that seat. Names come from `names.json` |
 | `options` | 2 to 4, all different |
@@ -39,11 +39,26 @@ Reminder tokens must be one of that character's official reminders (`reminders` 
 Never write a question whose answer is a guess. If the rules leave it open, the right answer is "Storyteller
 decides", or leave the question out.
 
+What each level is for (owner, 2026-12-28):
+
+- **Easy** teaches the basics of how one character works: what they learn, what their ability does, what stops it.
+- **Hard** is a scenario that takes a bit of thought: two or more characters interacting, drunk or poisoned players,
+  or a situation where the Storyteller has to decide. For example: "The Pit-Hag makes a Demon that isn't in play, and
+  the old Demon chooses someone. Who do you say died?" Answer: whoever you decide, because deaths that night are
+  arbitrary.
+- **No night-order questions.** Don't ask who wakes first, or whether a character wakes or kills on the first night:
+  the night sheet and the asterisk on the ability already answer that. Ask about the night only when the ability
+  itself decides it (the Ravenkeeper wakes only if killed at night; the Zombuul doesn't kill if someone died today).
+- Boards in `tb.json`, `bmr.json` and `snv.json` use only that script's characters; the validator checks this.
+- Check the board can't change the answer by accident: a Vortox makes Townsfolk information false, a No Dashii
+  poisons its Townsfolk neighbours, and a Fang Gu turns the first Outsider it kills into the Fang Gu.
+
 `npm run validate-quiz` (also in `npm run check`) fails when:
 
 - an id, prompt or option is repeated, or `answer` is out of range;
 - a character id or reminder token is unknown, a board is the wrong size, or text refers to a seat the board does not
   have;
+- a Trouble Brewing, Bad Moon Rising or Sects & Violets board has a seat from another set;
 - an `about` character is not on the board, or a board has no Demon and nothing explains why;
 - a set has fewer questions than its minimum (tb, bmr and snv 70 with 25 hard; experimental 80 with 15 hard);
 - a Trouble Brewing, Bad Moon Rising or Sects & Violets character has no easy question;
@@ -51,7 +66,7 @@ decides", or leave the question out.
 - the experimental questions cover half or fewer of the experimental characters.
 
 Some questions are generated in `src/rules/quiz/generated.ts` from the official data: one hard question per jinx
-(`gen-jinx-*`) and easy first-night order questions (`gen-night-*`). They update themselves with the official data.
+(`gen-jinx-*`). They update themselves with the official data.
 
 The player names on the boards are in `src/content/quiz/names.json`: the owner's group, first names only. Add or
 change names there; each board takes as many as it needs.

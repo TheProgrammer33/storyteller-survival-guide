@@ -8,8 +8,7 @@ import type { CharacterModule } from '../types';
 export const fortunetellerModule: CharacterModule = {
   id: 'fortuneteller',
   night: {
-    instruction: () => 'Select the 2 players they choose, then nod yes or shake no.',
-    input: () => ({ kind: 'players', count: 2, allowSelf: true, livingOnly: false, prompt: 'Select the 2 players they choose.' }),
+    input: () => ({ kind: 'players', count: 2, allowSelf: true, livingOnly: false, prompt: 'Their choice: click the 2 players they point to.' }),
     trueAnswer: (context) => {
       const chosen = (context.choice.players ?? []).map((seat) => playerAt(context.state, seat)).filter((player) => player !== undefined);
       if (chosen.length < 2) return null;

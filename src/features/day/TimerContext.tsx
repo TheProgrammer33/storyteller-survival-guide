@@ -1,13 +1,10 @@
 // The day timer, based on clock time so a sleeping tab does not slow it (spec section 9, Timer).
-// It keeps running behind the cover and on other tabs. The screen stays awake while it runs.
+// It keeps running behind the cover and on other tabs. The screen stays awake while it runs. At zero the bell rings.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSettings } from '../../data/settingsStore';
 import { useSound } from '../sound/SoundContext';
 
-export type TimerKind = 'day' | 'talk';
-
 export interface TimerControls {
-  kind: TimerKind;
   total: number;
   remaining: number;
   running: boolean;
@@ -17,7 +14,7 @@ export interface TimerControls {
   pause(): void;
   toggle(): void;
   add(seconds: number): void;
-  reset(kind: TimerKind, seconds?: number, autoStart?: boolean): void;
+  reset(seconds?: number): void;
   ringNow(): void;
 }
 
@@ -30,7 +27,6 @@ interface WakeLockSentinelLike {
 export function TimerProvider({ children }: { children: ReactNode }) {
   const settings = useSettings();
   const sound = useSound();
-  const [kind, setKind] = useState<TimerKind>('day');
   const [total, setTotal] = useState(settings.dayTimerSeconds);
   const [endAt, setEndAt] = useState<number | null>(null);
   const [pausedRemaining, setPausedRemaining] = useState(settings.dayTimerSeconds * 1000);
@@ -60,10 +56,9 @@ export function TimerProvider({ children }: { children: ReactNode }) {
       setEndAt(null);
       setPausedRemaining(0);
       setFinished(true);
-      if (kind === 'day') sound.stopLoop('day', 3);
       void sound.ringBell();
     }
-  }, [running, remainingMs, kind, sound]);
+  }, [running, remainingMs, sound]);
 
   useEffect(() => {
     const nav = navigator as Navigator & { wakeLock?: { request(type: 'screen'): Promise<WakeLockSentinelLike> } };
@@ -84,18 +79,15 @@ export function TimerProvider({ children }: { children: ReactNode }) {
     setFinished(false);
     setNow(Date.now());
     setEndAt(Date.now() + pausedRemaining);
-    if (kind === 'day') void sound.startLoop('day');
-  }, [pausedRemaining, kind, sound]);
+  }, [pausedRemaining]);
 
   const pause = useCallback(() => {
     if (endAt === null) return;
     setPausedRemaining(Math.max(0, endAt - Date.now()));
     setEndAt(null);
-    if (kind === 'day') sound.stopLoop('day', 1);
-  }, [endAt, kind, sound]);
+  }, [endAt]);
 
   const value = useMemo<TimerControls>(() => ({
-    kind,
     total,
     remaining: Math.ceil(remainingMs / 1000),
     running,
@@ -110,30 +102,21 @@ export function TimerProvider({ children }: { children: ReactNode }) {
       if (endAt !== null) setEndAt(endAt + seconds * 1000);
       else setPausedRemaining((value) => value + seconds * 1000);
     },
-    reset: (nextKind, seconds, autoStart = false) => {
-      const length = seconds ?? (nextKind === 'day' ? settings.dayTimerSeconds : settings.talkTimerSeconds);
-      touched.current = nextKind !== 'day' || seconds !== undefined;
-      if (endAt !== null && kind === 'day') sound.stopLoop('day', 1);
-      setKind(nextKind);
+    reset: (seconds) => {
+      const length = seconds ?? settings.dayTimerSeconds;
+      touched.current = seconds !== undefined;
       setTotal(length);
       setPausedRemaining(length * 1000);
       setFinished(false);
-      if (autoStart) {
-        setNow(Date.now());
-        setEndAt(Date.now() + length * 1000);
-        if (nextKind === 'day') void sound.startLoop('day');
-      } else {
-        setEndAt(null);
-      }
+      setEndAt(null);
     },
     ringNow: () => {
-      if (kind === 'day') sound.stopLoop('day', 2);
       setEndAt(null);
       setPausedRemaining(0);
       setFinished(true);
       void sound.ringBell();
     },
-  }), [kind, total, remainingMs, running, finished, start, pause, endAt, settings.dayTimerSeconds, settings.talkTimerSeconds, sound]);
+  }), [total, remainingMs, running, finished, start, pause, endAt, settings.dayTimerSeconds, sound]);
 
   return <TimerContext.Provider value={value}>{children}</TimerContext.Provider>;
 }

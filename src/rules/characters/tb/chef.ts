@@ -18,8 +18,7 @@ export function countEvilPairs(state: GameState): number {
 export const chefModule: CharacterModule = {
   id: 'chef',
   night: {
-    instruction: () => 'Show the number of pairs of evil players sitting together.',
-    input: () => ({ kind: 'number', prompt: 'Number shown' }),
+    input: () => ({ kind: 'number', prompt: 'You show the number' }),
     trueAnswer: (context) =>
       infoAnswer(context, `${countEvilPairs(context.state)}`, [
         'Counts every pair of neighboring evil players, dead or alive. Three in a row make two pairs.',

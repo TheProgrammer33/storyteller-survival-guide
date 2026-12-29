@@ -1,7 +1,7 @@
 # The Storyteller's Survival Guide
 
 A private helper for one Storyteller running in-person games of Blood on the Clocktower. It looks like an old book:
-ribbons along the top for Setup, Night, Day, Notes, Characters, Scripts, Read aloud, Quiz and Past games, the player
+ribbons along the top for Setup, Night, Day, Notes, Characters, Scripts, Sets, Read aloud, Quiz and Past games, the player
 circle on the left page and the work on the right. It runs the night order, tracks poison, drunkenness and deaths,
 records nominations and votes, keeps notes, prints player sheets and quizzes you on the rules. It never decides for
 you: when the rules leave a choice open it says "Storyteller decides".
@@ -59,7 +59,7 @@ routing and relative paths, so it works from any Pages address.
 
 | Key | Action |
 |---|---|
-| `1` to `9` | Switch ribbon |
+| `1` to `9`, then `0` | Switch ribbon |
 | `N` | Jot it down |
 | `Enter` | Finish the current step |
 | `Backspace` | Previous step |
@@ -145,18 +145,21 @@ Other folders: `public/` (icons, bundled sounds, app icons, the community logo),
 |---|---|
 | `backup.ts` | Backups: download everything, restore (merge or replace), and automatic dated backups to a chosen folder through the File System Access API (spec section 15). |
 | `bundledContent.ts` | Seeds the bundled read-aloud texts and death stories once. |
+| `characterSets.ts` | Character sets: create, duplicate, edit and use them in a game (spec section 7, Character sets). |
 | `characterUsage.ts` | How often each character has been used in recorded games, and when last (spec section 12). |
 | `database.ts` | The IndexedDB database (Dexie). |
 | `gameNights.ts` | Game nights and new games: create, copy and update (spec section 7). |
-| `gameSession.ts` | Reading and writing one game: its record, seats and event log, turned into engine setup and events. |
+| `gameSession.ts` | One game: reading its record, seats and event log, and appending events, as engine setup and events. |
 | `history.ts` | Loads recorded games for the Past games tab: each game's final state, built by replaying its events. |
 | `migrations.ts` | Record migrations, keyed by the version they upgrade from (spec section 15: migrations from the start). |
 | `officialScripts.ts` | The three base scripts as Script records, created on first run so games can point at them. |
+| `players.ts` | The list of known player names that Setup suggests (spec section 7, step 3). |
 | `reminders.ts` | Which reminder notes are due now (spec section 10): "tonight", "next dawn", "next nominations" or "when this player dies". |
 | `repositories.ts` | One repository per record type. |
 | `repository.ts` | A generic repository over one table: the only way the app reads and writes records (spec section 3). |
 | `sampleGame.ts` | A practice game with made-up names: the spec's worked example (Bad Moon Rising, 9 players). |
 | `scriptJson.ts` | The official script tool's JSON: an array whose first item may be `_meta`, then character ids as strings or `{ id }` objects, plus full custom character objects (spec section 12). |
+| `seatWrites.ts` | Writing a game's seats, one write at a time, so quick clicks (adding players fast) never use an out-of-date list. |
 | `settingsStore.ts` | Typed app settings with defaults, stored as key-value records. |
 | `starterImport.ts` | Imports the owner's starter-data.json through Settings, Import (spec section 15). |
 | `useLive.ts` | A React hook that re-runs a repository query whenever the stored data changes. |
@@ -185,16 +188,17 @@ Other folders: `public/` (icons, bundled sounds, app icons, the community logo),
 | `DayAbilities.tsx` | Day abilities: quick actions for characters in play, such as a Slayer shot or Juggler guesses (spec section 9). |
 | `DayTab.tsx` | Day: timer, nominations, day abilities, gossip, penalties and nightfall (spec section 9). |
 | `EndOfDay.tsx` | Ending the day: confirm the execution and its effects, nightfall checks, then start the night (spec section 9). |
-| `GossipLog.tsx` | Gossip log: a statement for any player in seconds: select a seat, type, Enter (spec section 9). |
+| `GossipLog.tsx` | Gossip log: a player's public statement in seconds: choose who said it, type, Enter (spec section 9). |
 | `NominationPanel.tsx` | Nominations: nominator, nominee, warnings and special cases, then votes in clockwise order (spec section 9). |
 | `Penalties.tsx` | Penalties: the Hell's Librarian punishments from the starter data. |
-| `TimerCard.tsx` | The day timer card: Start/Pause, +1 and +2 minutes, Ring bell now, then group talk (spec section 9, Timer). |
+| `TimerCard.tsx` | The day timer card: Start/Pause, +1 and +2 minutes, Ring bell now, then nominations (spec section 9, Timer). |
 | `TimerContext.tsx` | The day timer, based on clock time so a sleeping tab does not slow it (spec section 9, Timer). |
 
 `src/features/game/`
 
 | File | Job |
 |---|---|
+| `ChosenCharacters.tsx` | The chosen characters as chips, with the live count against the target and any warnings (spec section 7). |
 | `DueReminders.tsx` | Reminder notes that are due now, shown above the night steps or the day page until marked done (spec section 10). |
 | `EndGame.tsx` | Ending a game: the winner, how it ended, and an optional reflection (spec section 14). |
 | `GameContext.tsx` | The current game, shared by Setup, Night, Day and Notes: its records, engine state and actions. |
@@ -203,6 +207,8 @@ Other folders: `public/` (icons, bundled sounds, app icons, the community logo),
 | `PlayerPanel.tsx` | A player's panel: character, status, effects and tags, with manual corrections (spec section 6 and 11). |
 | `PromptCards.tsx` | Prompts the engine raises (a death reaction, a possible win). |
 | `ReminderText.tsx` | Official reminder text with *INFO* tokens and :reminder: marks rendered properly (spec section 5). |
+| `SetupDetails.tsx` | The setup questions each chosen character needs, for a character set or a game (spec section 7, Details to ask for). |
+| `useScriptCharacters.ts` | The script a setup uses and its character ids, for character sets and games (spec section 7). |
 
 `src/features/night/`
 
@@ -246,6 +252,7 @@ Other folders: `public/` (icons, bundled sounds, app icons, the community logo),
 
 | File | Job |
 |---|---|
+| `DeathStories.tsx` | Death stories for one kind of night (nobody died, one, several, someone came back): add, edit, hide and delete (spec section 13). |
 | `ReadAloudTab.tsx` | Read aloud: speeches, themes and teaching guides in large type, a queue for tonight, blanks filled from the game, and death stories (spec section 13). |
 
 `src/features/scripts/`
@@ -254,6 +261,16 @@ Other folders: `public/` (icons, bundled sounds, app icons, the community logo),
 |---|---|
 | `PrintSheet.tsx` | The printable player sheet: icons, abilities, jinxes, house-rule text, script name and the Community Created Content logo, on Letter or A4, clean in black and white (spec sections 4 and 12). |
 | `ScriptsTab.tsx` | Scripts: the library, a builder with counts, warnings and night order, script tool JSON import/export, and a printable player sheet (spec section 12). |
+
+`src/features/sets/`
+
+| File | Job |
+|---|---|
+| `CharacterPicker.tsx` | Choose characters: a grid grouped by type with icon, name, and ability on hover or focus (spec section 7, Character sets). |
+| `SetEditor.tsx` | One character set: its name, script, player count, characters, details before dealing and notes (spec section 7). |
+| `setFacts.ts` | A short description of a character set for lists: player count, plays and flags (spec section 7). |
+| `SetsTab.tsx` | Sets: the list of character sets, with filters, and the open set's editor (spec section 7, Character sets). |
+| `SetupNumberFields.tsx` | The numbers some characters need at setup: extra Village Idiots, the Xaan's X and Legion (spec section 7). |
 
 `src/features/settings/`
 
@@ -270,10 +287,11 @@ Other folders: `public/` (icons, bundled sounds, app icons, the community logo),
 
 | File | Job |
 |---|---|
-| `CharacterPicker.tsx` | Choose characters: a grid grouped by type with icon, name, and ability on hover or focus (spec section 7, step 2). |
-| `GameSetupSections.tsx` | The seven setup steps for one game (spec section 7, New game steps), then "Start the first night". |
+| `DrawPanel.tsx` | Who drew what: pick a seat, then the token that player drew (spec section 7, step 4). |
+| `GameSetupSections.tsx` | The setup steps for one game (spec section 7, New game steps), then "Start the first night". |
 | `NightSection.tsx` | Before people arrive: the checklist, tonight's announcements and the opening theme (spec section 7). |
-| `SetsDialog.tsx` | Character sets: filter by script and player count, "never played", load, duplicate, delete (spec section 7). |
+| `SeatEditor.tsx` | Players and seats: add names, reorder by dragging or arrows, copy from the previous game (spec section 7, step 3). |
+| `SetChoice.tsx` | Setup step 1: pick the character set this game uses, and see what it holds (spec section 7, step 1). |
 | `SetupTab.tsx` | Setup: game nights and new games. |
 | `ZenomancerGoals.tsx` | Zenomancer goal picker (spec section 15, starter data). |
 
@@ -322,7 +340,7 @@ Other folders: `public/` (icons, bundled sounds, app icons, the community logo),
 | `deathPrompts.ts` | Helpers for reactions that fire after a death: find recent deaths and count who was alive then. |
 | `demonKill.ts` | The usual Demon night: choose players who die, unless something protects them. |
 | `exorcism.ts` | Whether the Exorcist stopped a Demon from waking tonight. |
-| `generic.ts` | The generic module: official reminder text, inputs guessed from the wording, and manual tags (spec section 11). |
+| `generic.ts` | The generic module: inputs guessed from the official reminder and ability wording (spec section 11). |
 | `helpers.ts` | Building blocks shared by character modules: effects, previous choices, kill findings and info answers. |
 | `registry.ts` | Every full-help character module, looked up by character id (spec section 11). |
 | `types.ts` | The contract every character module follows (spec section 11: one module per full-help character). |
@@ -365,10 +383,11 @@ Other folders: `public/` (icons, bundled sounds, app icons, the community logo),
 |---|---|
 | `bank.ts` | The quiz question bank: board questions from src/content/quiz/, each set split into easy and hard, plus board questions built from official data (spec section 13, Quiz). |
 | `board.ts` | Quiz boards: a grimoire of seats written as short strings, such as "librarian\|drunk:Is The Drunk" or "imp\|!dead" (spec section 13, Quiz). |
-| `generated.ts` | Board questions built from the official data: one for each jinx, and first-night order between two players (spec section 13, Question bank). |
+| `fitBoard.ts` | Fits a question's board to the characters being quizzed: background seats from another set are swapped for inert characters on the chosen list, so a Sects & Violets quiz never shows a Trouble Brewing seat (spec section 13). |
+| `generated.ts` | Board questions built from the official data: one hard question for each jinx (spec section 13, Question bank). |
 | `names.ts` | Puts first names on a quiz board and into its text: {0} is the player in seat 0 (spec section 13, Quiz). |
 | `schedule.ts` | A simple spaced repetition schedule (Leitner boxes): a miss comes back soon, each right answer waits longer. |
-| `validate.ts` | Checks the question bank (spec section 13): ids, boards, seat references, options, the minimums for each set and level, an easy question for every base-script character, and a question for every official jinx. |
+| `validate.ts` | Checks the question bank (spec section 13): ids, boards, seat references, options, the minimums for each set and level, base-script boards kept to their own set, an easy question for every base-script character, and a question for every official jinx. |
 
 `src/rules/reactions/`
 
@@ -387,6 +406,7 @@ Other folders: `public/` (icons, bundled sounds, app icons, the community logo),
 | `holders.ts` | The exact tokens to put in the character holders, which is not always the in-play list (spec section 7). |
 | `modifiers.ts` | Characters whose ability has square brackets: allowed changes to the counts, added together (spec section 7). |
 | `scriptWarnings.ts` | Script builder checks: counts by type against the usual shape, and warnings that never block (spec section 12). |
+| `setCharacters.ts` | Pure changes to a list of chosen characters, shared by character sets and games (spec section 7). |
 
 `src/rules/state/`
 
@@ -417,6 +437,8 @@ Other folders: `public/` (icons, bundled sounds, app icons, the community logo),
 | `Book.tsx` | The open book: two pages with a double line down the middle (spec section 6). |
 | `Button.tsx` | The one button component: main (dark), danger (red), plain (outlined) and quiet (text only). |
 | `CharacterIcon.tsx` | A character's official icon, decorative next to its name. |
+| `ComboBox.tsx` | A text box with its own suggestion list in the site's style; each suggestion can be removed from the list. |
+| `ConfirmDelete.tsx` | A Delete button that asks once more before it deletes, in place, with no dialog. |
 | `Dialog.tsx` | A modal dialog on the native <dialog> element: focus is trapped and Esc closes it. |
 | `Field.tsx` | A labelled form field. |
 | `PlayerCircle.tsx` | The player circle: seats clockwise from the top, sized to fit 5 to 20 (spec section 6, Player circle). |

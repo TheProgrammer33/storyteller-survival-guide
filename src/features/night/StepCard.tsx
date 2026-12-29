@@ -1,5 +1,4 @@
 // The current step, opened in place as a large card (spec section 8, A step card).
-import { useState } from 'react';
 import { allRoles, findRole, isGoodTeam, roleName } from '../../official/roles';
 import type { InputSpec, ShowCard } from '../../rules/characters/types';
 import type { EngineEvent } from '../../rules/events';
@@ -51,9 +50,10 @@ function WakeLine({ text, name }: { text: string; name: string | null }) {
 }
 
 export function StepCard({ state, step, guide, draft, setDraft, shown, setShown, onDone, onSkip, onShow, dispatch, large }: StepCardProps) {
-  const [reminderOpen, setReminderOpen] = useState(false);
   const wakeIsGeneric = !step.playerName;
-  const lead = guide.instruction || (step.wakes ? guide.input?.prompt ?? '' : '');
+  // A character's step leads with the official reminder; the site's own steps (Dusk, Minion info) with their own text.
+  const lead = step.actingAs ? step.reminder || guide.instruction : guide.instruction || step.reminder;
+  const situation = step.actingAs && step.reminder ? guide.instruction : '';
 
   return (
     <article className={[styles.card, large ? styles.cardLarge : ''].join(' ')} aria-labelledby={`step-title-${step.key}`}>
@@ -65,6 +65,7 @@ export function StepCard({ state, step, guide, draft, setDraft, shown, setShown,
           <ReminderText text={lead} />
         </p>
       )}
+      {situation && <p className={styles.situation}>{situation}</p>}
       <StandingReminders characterId={step.entryId} />
       {guide.stateLines.length > 0 && (
         <ul className={styles.stateLines} aria-label="State that matters now">
@@ -104,13 +105,7 @@ export function StepCard({ state, step, guide, draft, setDraft, shown, setShown,
         <Button tone="quiet" onClick={onSkip}>Skip</Button>
         <Button tone="primary" className={styles.done} onClick={onDone} aria-keyshortcuts="Enter">Done</Button>
       </div>
-      {step.reminder && (
-        <details className={styles.reminder} open={reminderOpen} onToggle={(event) => setReminderOpen((event.target as HTMLDetailsElement).open)}>
-          <summary>Official reminder</summary>
-          <p><ReminderText text={step.reminder} /></p>
-        </details>
-      )}
-      {guide.helpLevel === 'generic' && <p className={styles.small}>Basic help only for this character: the site shows its reminder text and records your choices, but does not work out results. Storyteller decides.</p>}
+      {guide.helpLevel === 'generic' && <p className={styles.small}>Basic help only for this character: the site shows the official reminder and records your choices, but does not work out results. Storyteller decides.</p>}
     </article>
   );
 }
@@ -123,8 +118,9 @@ function StepInput({ state, spec, draft, setDraft, actorSeat }: { state: GameSta
       const pickOne = spec.kind === 'players' ? spec.pickOne : undefined;
       return (
         <div className={styles.input}>
-          <p className={styles.small}>
-            {chosen.length ? `Chosen: ${joinNames(chosen.map((seat) => nameOf(state, seat)))}.` : `Select ${spec.count === 1 ? 'a player' : `${spec.count} players`} in the circle.`}
+          <p className={styles.prompt}>
+            {spec.prompt}{' '}
+            {chosen.length > 0 && <strong>Chosen: {joinNames(chosen.map((seat) => nameOf(state, seat)))}.</strong>}
             {spec.kind === 'players' && spec.hint ? ` ${spec.hint}` : ''}
             {chosen.length > 0 && <> <button type="button" className={styles.linkButton} onClick={() => setDraft({ ...draft, players: [] })}>Clear</button></>}
           </p>

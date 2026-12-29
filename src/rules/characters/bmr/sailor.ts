@@ -7,10 +7,9 @@ import type { CharacterModule } from '../types';
 export const sailorModule: CharacterModule = {
   id: 'sailor',
   night: {
-    instruction: () => 'Select the alive player they choose, then who is drunk: the Sailor or that player.',
     input: () => ({
-      kind: 'players', count: 1, allowSelf: true, livingOnly: true, prompt: 'Select the player they choose.',
-      pickOne: { prompt: 'Who is drunk until dusk? (Usually a Townsfolk target; usually the Sailor if they chose an Outsider, Minion or Demon.)', includeSelf: true },
+      kind: 'players', count: 1, allowSelf: true, livingOnly: true, prompt: 'Their choice: click the player they point to.',
+      pickOne: { prompt: 'Your choice: who is drunk until dusk? (Usually a Townsfolk target; usually the Sailor if they chose an Outsider, Minion or Demon.)', includeSelf: true },
     }),
     resolve: (context) => {
       const drunkSeat = context.choice.number;

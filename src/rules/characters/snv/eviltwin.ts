@@ -8,7 +8,6 @@ import type { CharacterModule } from '../types';
 export const eviltwinModule: CharacterModule = {
   id: 'eviltwin',
   night: {
-    instruction: () => 'Wake both twins to make eye contact. Show each the other\'s character.',
     input: () => null,
     trueAnswer: (context) => {
       const twinSeat = setupDetailsFor(context.state, 'eviltwin')?.twinSeat;

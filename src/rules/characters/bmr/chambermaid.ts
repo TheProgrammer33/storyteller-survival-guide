@@ -19,8 +19,7 @@ export function wokeForOwnAbility(state: GameState, seat: number, night: number)
 export const chambermaidModule: CharacterModule = {
   id: 'chambermaid',
   night: {
-    instruction: () => 'Select the 2 alive players they choose (not themself), then show a number.',
-    input: () => ({ kind: 'players', count: 2, allowSelf: false, livingOnly: true, prompt: 'Select the 2 players they choose.' }),
+    input: () => ({ kind: 'players', count: 2, allowSelf: false, livingOnly: true, prompt: 'Their choice: click the 2 players they point to.' }),
     trueAnswer: (context) => {
       const chosen = context.choice.players ?? [];
       if (chosen.length < 2) return null;

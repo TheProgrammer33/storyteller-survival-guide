@@ -31,8 +31,7 @@ export const jugglerModule: CharacterModule = {
   },
   night: {
     wakeCheck: (context) => (context.night === 2 ? null : { wakes: false, reason: 'The Juggler only learns on the night after their first day.' }),
-    instruction: () => 'Show how many of their day-1 guesses were correct.',
-    input: () => ({ kind: 'number', prompt: 'Number shown' }),
+    input: () => ({ kind: 'number', prompt: 'You show the number' }),
     trueAnswer: (context) => {
       const guesses = jugglerGuesses(context.state);
       if (!guesses.length) return infoAnswer(context, '0 (no guesses recorded)');

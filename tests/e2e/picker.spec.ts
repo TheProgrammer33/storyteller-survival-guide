@@ -1,20 +1,14 @@
 // The Choose characters dialog keeps every chosen card's checkmark and name inside the card (spec section 9).
 import { expect, test } from '@playwright/test';
 import roles from '../../src/content/official/roles.json' with { type: 'json' };
-import { openBook, openSection } from './helpers';
+import { openBook } from './helpers';
 
 test('chosen cards keep their checkmark and name inside the card', async ({ page }) => {
-  await openBook(page);
-  const setup = page.getByRole('region', { name: 'Setup' });
-  const startNight = setup.getByRole('button', { name: "Start tonight's game night" });
-  const newGame = setup.getByRole('button', { name: '+ New game' });
-  await expect(startNight.or(newGame)).toBeVisible();
-  if (await startNight.isVisible()) await startNight.click();
-  await newGame.click();
-  await openSection(page, /^1\. Script/);
-  await setup.getByRole('combobox', { name: 'Script' }).selectOption({ label: 'Sects & Violets' });
-  await openSection(page, /^2\. Choose characters/);
-  await setup.getByRole('button', { name: 'Choose characters', exact: true }).click();
+  await openBook(page, '#/sets');
+  await page.getByRole('region', { name: 'Character sets' }).getByRole('button', { name: 'New set' }).click();
+  const editor = page.getByRole('region', { name: 'Set', exact: true });
+  await editor.getByRole('combobox', { name: 'Script' }).selectOption({ label: 'Sects & Violets' });
+  await editor.getByRole('button', { name: 'Choose characters', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: 'Choose characters' });
   const names = ['Clockmaker', 'Mathematician', 'Town Crier', 'Seamstress', 'Philosopher', 'Snake Charmer', 'Vigormortis'];
   for (const name of names) await dialog.getByRole('button', { name, exact: true }).click();

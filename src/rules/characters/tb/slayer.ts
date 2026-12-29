@@ -8,7 +8,7 @@ export const slayerModule: CharacterModule = {
   id: 'slayer',
   dayAction: {
     label: 'Slayer shot',
-    input: { kind: 'players', count: 1, allowSelf: true, livingOnly: false, prompt: 'Select the player they shoot.' },
+    input: { kind: 'players', count: 1, allowSelf: true, livingOnly: false, prompt: 'Their choice: click the player they shoot.' },
     describe: (state, actor, choice) => {
       const target = playerAt(state, choice.players?.[0] ?? -1);
       if (!target) return { result: '', findings: [] };

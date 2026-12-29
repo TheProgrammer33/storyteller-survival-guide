@@ -45,9 +45,8 @@ export const pukkaModule: CharacterModule = {
       }
       return null;
     },
-    instruction: (context) => (context.step.wakes ? `Select the player ${context.actor?.name ?? 'they'} poisons.` : 'Do not wake the Pukka tonight.'),
     input: (context) => (context.step.wakes
-      ? { kind: 'players', count: 1, allowSelf: true, livingOnly: false, prompt: 'Select the player they poison.' }
+      ? { kind: 'players', count: 1, allowSelf: true, livingOnly: false, prompt: 'Their choice: click the player they poison.' }
       : null),
     findings: (context) => {
       const findings = victimFinding(context);

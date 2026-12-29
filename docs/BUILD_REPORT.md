@@ -8,9 +8,9 @@ committed, pushed or deployed yet: that waits for the owner's approval.
 | Phase | Built | Done-when check |
 |---|---|---|
 | 1. Foundation | Vite, React and TypeScript strict; ESLint; Dexie database with versioned, soft-deleted records; the book layout with ribbons, light and dark themes and "dark at night"; the cover; offline service worker and install manifest; backup to a folder, download and restore with merge or replace; official data from `botc-release` (181 characters, 131 jinxes, 377 icons); the `private/` check | Installs and works offline (screen test with the network off); both themes compared with the design pictures |
-| 2. Setup | Game nights with checklists and opening speech; character picker with counts and setup modifiers; setup details (Drunk, bluffs with suggestions, shown characters, red herring and others); holders list; seating with quick add and reordering; who drew what; after-seating details and Zenomancer goals; character sets | Every set in the starter data loads with the right counts (unit test) |
+| 2. Setup | Game nights with checklists and opening speech; character picker with counts and setup modifiers; setup details (Drunk, bluffs with suggestions, shown characters, red herring and others); holders list; seating with quick add, the site's own name list and reordering; removing a game that hasn't started; who drew what; after-seating details and Zenomancer goals; character sets in their own Sets tab with Save and close, picked in Setup | Every set in the starter data loads with the right counts (unit test) |
 | 3. Rules engine | Event-sourced state, effects with end times, protection, registration, deaths, the generic module and 73 full-help modules covering all three base scripts | All section 11 tests pass |
-| 4. Night and Day | Night steps in official order with true answers, false-info notes, greyed steps with reasons and show-to-player cards; Dawn with death stories; day timer, nominations and votes, day abilities, gossip, penalties, executions; sound with crossfades | The worked example passes from setup to dawn (unit test and the full-game screen tests) |
+| 4. Night and Day | Night steps in official order, led by the official reminder text, with true answers, false-info notes, greyed steps with reasons and show-to-player cards; Dawn with death stories; day timer, nominations and votes, day abilities, gossip, penalties, executions; sound with crossfades | The worked example passes from setup to dawn (unit test and the full-game screen tests) |
 | 5. Notes and history | Jot it down, note types, reminders that pop up at their moment, player stories; end of game; Past games with game nights, replay, player, character and script stats and moments; starter import | Importing twice adds nothing twice and adds no games (unit test) |
 | 6. Characters and scripts | Character library with notes, standing reminders, owned tokens, want-to-try and house versions; script builder, checks, official JSON import and export, printed player sheets (Letter and A4) with the community logo | The official JSON round trip passes (unit test) |
 | 7. Read aloud and quiz | Read-aloud texts with blanks and death stories; quiz with sources, spaced repetition and flags | The bank meets the minimums and passes the validator |
@@ -22,13 +22,18 @@ Rewritten on 2026-12-25 at the owner's request: every question is a scenario on 
 
 | Set | Easy | Hard | Total | Minimum |
 |---|---|---|---|---|
-| Trouble Brewing | 46 | 30 | 76 | 70, 25 hard |
-| Bad Moon Rising | 50 | 30 | 80 | 70, 25 hard |
-| Sects & Violets | 50 | 30 | 80 | 70, 25 hard |
+| Trouble Brewing | 42 | 33 | 75 | 70, 25 hard |
+| Bad Moon Rising | 48 | 32 | 80 | 70, 25 hard |
+| Sects & Violets | 48 | 33 | 81 | 70, 25 hard |
 | Experimental | 67 | 20 | 87 | 80, 15 hard |
-| Generated from official data | 21 | 131 | 152 | one per jinx |
+| Generated from official data | 0 | 131 | 131 | one per jinx |
 
-- 323 written questions and 152 generated (one hard question per jinx, easy first-night order questions).
+- 323 written questions and 131 generated (one hard question per jinx).
+- 2026-12-28, from the owner's flags: removed the 21 generated night-order questions and 8 written ones that only asked
+  whether a character wakes or kills on the first night; fixed the Barber and Clockmaker questions, whose boards
+  changed the answer (a Fang Gu and a Vortox); reworded the Pit-Hag question; added 8 hard scenarios.
+- 2026-12-28: a quiz shows only seats from the chosen characters (background seats are swapped or the question is
+  skipped), and five Sects & Violets questions with an unmentioned Vortox now use the Fang Gu.
 - Every Trouble Brewing, Bad Moon Rising and Sects & Violets character has at least one easy question, most have two.
 - Experimental questions cover 67 of the 68 experimental characters, plus two Fabled; every official jinx has a question.
 - Every board was checked by the validator: official reminder tokens only, a Demon or a reason for none, and every

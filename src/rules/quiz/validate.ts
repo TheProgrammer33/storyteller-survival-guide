@@ -1,5 +1,6 @@
 // Checks the question bank (spec section 13): ids, boards, seat references, options, the minimums for each set and
-// level, an easy question for every base-script character, and a question for every official jinx.
+// level, base-script boards kept to their own set, an easy question for every base-script character, and a question
+// for every official jinx.
 import { allJinxes } from '../../official/jinxes';
 import { allRoles, findRole } from '../../official/roles';
 import { allQuestions, type QuizQuestion } from './bank';
@@ -81,6 +82,10 @@ export function validateBank(questions: readonly QuizQuestion[] = allQuestions()
     for (const role of allRoles().filter((candidate) => candidate.edition === edition && candidate.team !== 'traveller')) {
       if (!taught.has(role.id)) problems.push(`No easy ${edition} question teaches the ${role.name}.`);
     }
+  }
+  for (const question of written.filter((candidate) => candidate.set === 'tb' || candidate.set === 'bmr' || candidate.set === 'snv')) {
+    const outside = question.board.map((seat) => parseSeat(seat).characterId).filter((id) => findRole(id)?.edition !== question.set);
+    if (outside.length) problems.push(`${question.id}: seats from another set (${outside.join(', ')})`);
   }
   const jinxIds = new Set(questions.filter((question) => question.kind === 'jinx').map((question) => question.characters.join('+')));
   for (const jinx of allJinxes()) if (!jinxIds.has(`${jinx.firstId}+${jinx.secondId}`)) problems.push(`No question for the jinx ${jinx.firstId} + ${jinx.secondId}`);

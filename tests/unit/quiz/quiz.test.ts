@@ -5,6 +5,8 @@ import { nextReview, orderQuestions, weakCharacters, type ProgressLike } from '.
 import { questionProblems, validateBank } from '../../../src/rules/quiz/validate';
 import { parseSeat, reminderLabel, seatProblems } from '../../../src/rules/quiz/board';
 import { fillNames, namesForBoard } from '../../../src/rules/quiz/names';
+import { fitBoard } from '../../../src/rules/quiz/fitBoard';
+import { parseSeat as seatOf } from '../../../src/rules/quiz/board';
 
 describe('quiz bank', () => {
   it('passes the validator', () => {
@@ -18,6 +20,34 @@ describe('quiz bank', () => {
     expect(pool.length).toBeGreaterThan(70);
     expect(pool.every((question) => question.characters.every((id) => tb.includes(id)))).toBe(true);
     expect(pool.some((question) => question.characters.includes('pukka'))).toBe(false);
+  });
+
+  it('has no questions on night order or on waking the first night, which the night sheet already answers', () => {
+    const trivial = /who do you wake first|do you wake .* the first night|it is the first night\. (do you wake|does .* (kill|choose))/i;
+    expect(allQuestions().filter((question) => question.id.startsWith('gen-night') || trivial.test(question.prompt)).map((question) => question.id)).toEqual([]);
+  });
+
+  it('only shows seats from the chosen characters', () => {
+    for (const edition of ['tb', 'bmr', 'snv'] as const) {
+      const allowed = baseScriptCharacters(edition);
+      const offList = questionsFor(allowed).filter((question) => question.board.some((seat) => !allowed.includes(seatOf(seat).characterId)));
+      expect(offList.map((question) => question.id)).toEqual([]);
+    }
+  });
+
+  it('swaps a generated board\'s filler seats for characters on the list, keeping the jinxed pair', () => {
+    const jinx = allQuestions().find((question) => question.kind === 'jinx');
+    if (!jinx) throw new Error('no jinx questions');
+    const allowed = [...jinx.characters, ...baseScriptCharacters('snv')];
+    const fitted = fitBoard(jinx, allowed);
+    expect(fitted?.board.every((seat) => allowed.includes(seatOf(seat).characterId))).toBe(true);
+    for (const id of jinx.characters) expect(fitted?.board.map((seat) => seatOf(seat).characterId)).toContain(id);
+  });
+
+  it('drops a written question whose off-list seat could change the answer', () => {
+    const question = allQuestions().find((candidate) => candidate.id === 'snv-e-seamstress-1');
+    if (!question) throw new Error('missing question');
+    expect(fitBoard(question, question.board.map((seat) => seatOf(seat).characterId).filter((id) => id !== 'witch'))).toBeNull();
   });
 
   it('keeps generated questions stable between runs', () => {

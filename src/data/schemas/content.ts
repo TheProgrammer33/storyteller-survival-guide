@@ -27,6 +27,8 @@ export const characterSetSchema = z.object({
   characters: z.array(setupCharacterSchema),
   demonBluffs: z.array(z.string()).default([]),
   fabled: z.array(z.string()).default([]),
+  /** Numbers some characters need at setup, such as extra Village Idiots or the Xaan's X (spec section 7). */
+  setupNumbers: z.record(z.string(), z.number()).default({}),
   notes: z.string().default(''),
   playedCount: z.number().int().default(0),
   isIdea: z.boolean().default(false),

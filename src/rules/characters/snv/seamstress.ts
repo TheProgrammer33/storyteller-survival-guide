@@ -7,8 +7,7 @@ import type { CharacterModule } from '../types';
 export const seamstressModule: CharacterModule = {
   id: 'seamstress',
   night: {
-    instruction: () => 'Ask if they use their ability. If so, select the 2 players and nod or shake.',
-    input: () => ({ kind: 'players', count: 2, minimum: 0, allowSelf: false, livingOnly: false, prompt: 'Select the 2 players (or none).' }),
+    input: () => ({ kind: 'players', count: 2, minimum: 0, allowSelf: false, livingOnly: false, prompt: "Their choice: click the 2 players they point to, or leave it empty if they don't use their ability." }),
     trueAnswer: (context) => {
       const chosen = (context.choice.players ?? []).map((seat) => playerAt(context.state, seat)).filter((player) => player !== undefined);
       if (chosen.length < 2) return null;

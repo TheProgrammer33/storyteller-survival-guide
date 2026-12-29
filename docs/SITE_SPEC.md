@@ -48,8 +48,8 @@ It should make these easier, in this order:
 - Hosts about once a month, usually 8 to 12 players and sometimes up to 15, and usually two games a night.
 - Uses a physical grimoire. In-play tokens go into custom character holders in the center of the table and **each player grabs one**. The site never assigns roles.
 - Runs Trouble Brewing, Bad Moon Rising, Sects & Violets and custom scripts, and now owns the experimental characters.
-- Days last about 6 minutes, followed by a bell, 1 to 2 minutes of group talk, then nominations.
-- Plays bird sounds by day and crickets, wolves and owls at night through a Bluetooth speaker.
+- Days last about 6 minutes, followed by a bell, then nominations.
+- Plays crickets, wolves and owls at night through a Bluetooth speaker. The day has no music: the timer and bell do that job (owner, 2026-12-28).
 
 ### Principles
 
@@ -150,7 +150,7 @@ Approved design: `night-page-light.png` and `night-page-dark.png`. The pictures 
 
 - The app is an **open book** on a dark desk, with two pages and a double line down the middle.
 - **Navigation is a row of wide cloth ribbons hanging over the top of the pages**, each with a notched end. The current ribbon is longer, red and bold.
-- Ribbons, in order: **Setup, Night, Day, Notes, Characters, Scripts, Read aloud, Quiz, Past games**. Settings is a small gear at the bottom corner of the left page.
+- Ribbons, in order: **Setup, Night, Day, Notes, Characters, Scripts, Sets, Read aloud, Quiz, Past games**. Settings is a small gear at the bottom corner of the left page.
 - On Setup, Night, Day and Notes the **left page is the player circle**. The right page is the work.
 - Other tabs use the left page for lists and filters and the right page for detail.
 
@@ -193,7 +193,7 @@ Text must meet 4.5:1 contrast in both themes. Test it.
 - Seats run clockwise in seating order, resizing to fit 5 to 20 seats.
 - Each seat shows name, character and tags such as Poisoned, Drunk, Safe or Dead. The Drunk, Lunatic and Marionette show both the real and the believed character.
 - Dead seats are dashed, with a mark while the ghost vote is unused.
-- **Selecting a seat answers the current question** ("Select the player he poisons"). With no question pending, it opens that player's panel.
+- **Selecting a seat answers the current question** ("Their choice: click the player they poison"). With no question pending, it opens that player's panel.
 - The center shows the phase and how many are alive.
 
 ### Cover
@@ -214,20 +214,15 @@ A **game night** has a date, announcements, a theme, a roster and one or more ga
 
 ### New game steps
 
-These are sections on one page, not a locked wizard. They can be done in any order and reopened.
+These are sections on one page, not a locked wizard. They can be done in any order and reopened. A game that hasn't started can be removed from the night; the games after it are renumbered.
 
-1. **Script and player count.**
-2. **Choose characters.** A grid grouped by type, with icon, name and ability on hover or focus. Click to add or remove.
-   - A live count compares the picks with the target, for example "Townsfolk 4 of 5".
-   - The target changes with setup abilities, for example the Baron adds 2 Outsiders.
-   - Show warnings for wrong counts, jinxes, missing required partners, and characters used in recent games.
-   - Search, filter, and a "random for this type" button that fills only the empty slots the owner asks for.
-   - Load or save a **character set** (below).
-3. **Settle the details.** The site asks only what the chosen characters need. See the table below.
-4. **Fill the holders.** The exact tokens to put in the character holders. This is not always the in-play list; see below.
-5. **Players and seats.** Type names or pick from earlier players, then drag to reorder. Copy from game 1 of the night.
-6. **Who drew what.** Select a seat, then the character that player has. Only unclaimed characters are offered. If a player drew the token standing in for the Drunk, Marionette or Lunatic, the site records both.
-7. **After seating.** Questions that need real players, such as the Fortune Teller's red herring.
+1. **Character set.** Pick the set this game uses (see Character sets, below). The set brings the script, player count, characters and every detail asked before dealing, such as the Demon's bluffs. Setup shows them with the live counts, warnings and anything the set leaves unanswered, with a link to edit the set. Setup does not change characters itself.
+2. **Fill the holders.** The exact tokens to put in the character holders. This is not always the in-play list; see below.
+3. **Players and seats.** Type names or pick from earlier players, then drag to reorder. Copy from the night's previous game (game 2 offers game 1, game 3 offers game 2; game 1 has none).
+   - The name list is the site's own, not the browser's: alphabetical, filtered as you type, and leaving out anyone already in this game. Each name has a × to take it off the list for players who no longer come.
+   - A name already in the game can't be added twice; the owner adds something to tell two players apart.
+4. **Who drew what.** Select a seat, then the character that player has. Only unclaimed characters are offered. If a player drew the token standing in for the Drunk, Marionette or Lunatic, the site records both. Choosing a different set in step 1 clears every draw; editing the set clears only the draws that no longer fit.
+5. **After seating.** Questions that need real players, such as the Fortune Teller's red herring.
 
 ### Player count table
 
@@ -305,7 +300,18 @@ Bluff picks default to characters not in play and not the Drunk's believed chara
 
 ### Character sets
 
-A saved set has a title, script, player count, characters with all their details, notes and a played count. The owner's existing sets arrive in `starter-data.json`. Features: filter by script and player count, "never played", duplicate, edit, and save the current game as a set.
+Sets have their own **Sets** tab: a list on the left, the open set on the right. A set has a title, script, player count, characters, the numbers some characters need (extra Village Idiots, the Xaan's X, Legion), every detail asked before dealing (bluffs, the Drunk's Townsfolk and so on), notes, an "idea" flag and a played count. The owner's existing sets arrive in `starter-data.json`.
+
+- The list filters by script and player count, and "never played". Add, edit, duplicate and delete from it.
+- Choosing characters uses a grid grouped by type, with icon, name and ability on hover or focus. Click to add or remove.
+  - A live count compares the picks with the target, for example "Townsfolk 4 of 5".
+  - The target changes with setup abilities, for example the Baron adds 2 Outsiders.
+  - Show warnings for wrong counts, jinxes, missing required partners, and characters used in recent games.
+  - Search, filter, and a "random for this type" button that fills only the empty slots the owner asks for.
+- The details asked before dealing come from the table above. Details asked after seating stay in Setup.
+- The open set has a **Save and close** button that returns to the list.
+- Changes save at once and pass on to any game still in setup that uses the set. A game that has started keeps what it began with.
+- A set's played count goes up when a game that uses it starts.
 
 ---
 
@@ -326,13 +332,12 @@ A switch at the top changes to **one at a time**: only the current step in large
 ### A step card
 
 1. Character name, player, and "Wake Jon" or "Do not wake".
-2. What to do, in plain words, with any info tokens to show.
+2. What to do: the **official reminder text** for this night, with info tokens and reminder marks shown properly. Under it, a line from the site only when tonight's situation needs one (for example, the Po charged up).
 3. State that matters now: poisoned, drunk, protected, already used.
 4. What the site worked out, with reasons: "Last night's target, Dot, dies now. The Innkeeper and Tea Lady don't protect her."
-5. Input: select players in the circle, choose a character, or enter a number or yes/no.
+5. Input: select players in the circle, choose a character, or enter a number or yes/no. Each input says whose choice it records: "Their choice: click the player they point to" when the owner records what the player chose, "Your choice:" when the owner decides.
 6. For information characters: the **true answer**, and what the owner **actually showed**. If the player is drunk or poisoned, or a Vortox is in play, say that false information is allowed or required.
 7. Buttons, with Done as the main one.
-8. The official reminder text in a small expandable line.
 
 ### Show to player
 
@@ -357,8 +362,8 @@ Night sound on/off and volume, Jot it down (section 10), Undo, and Close the boo
 
 - Defaults to 6:00; the default can be changed in Settings.
 - Buttons: Start/Pause, +1 minute, +2 minutes, Ring bell now.
-- Bird sounds loop for the timer's length, whatever the length of the file. At zero, the sound fades and the bell rings.
-- After the bell, offer a second timer for group talk (default 2:00), then nominations.
+- No day music: the timer is the day's clock. At zero the bell rings.
+- After the bell, go to nominations.
 - Base the timer on clock time so that a sleeping tab does not slow it. Keep the screen awake with the Wake Lock API while a timer runs.
 
 ### Nominations
@@ -376,13 +381,14 @@ Quick actions for characters in play: Slayer shot, Gossip statement, Juggler gue
 
 ### Gossip log
 
-- Record a statement for any player, whether or not they are really the Gossip, because players bluff it. Entry must take seconds: select a seat, type, Enter.
+- Explain on the page what it is for. Record a statement for any player, whether or not they are really the Gossip, because players bluff it. Entry must take seconds: choose who said it, type, Enter.
+- Selecting a seat in the circle always opens the player's panel (or answers the nomination question); the Gossip log has its own "Who said it" list.
 - The real Gossip's statement appears at night, marked True or False by the owner.
 - Statements are grouped by day and kept with the game.
 
 ### Penalties
 
-The Hell's Librarian punishments from the starter data appear as a list. Choosing one records it on the player and adds a reminder until it ends.
+The Hell's Librarian punishments from the starter data appear as a list, with a line explaining the Fabled. Choosing one records it on the player and adds a reminder until it ends.
 
 ### Nightfall
 
@@ -467,7 +473,8 @@ Write a test for each. Confirm each against the official ability text and wiki f
 
 - No Dashii poisons the nearest Townsfolk on each side.
 - Vigormortis: Minions it kills keep their ability and poison a Townsfolk neighbor.
-- Fang Gu: the first Outsider it kills becomes an evil Fang Gu, and the old one dies.
+- Fang Gu: the first Outsider it kills becomes an evil Fang Gu, and the old one dies. The new Fang Gu is woken to learn it and does not choose until the next night.
+- A player who becomes the Demon during the night (the Imp's star-pass, the Fang Gu's jump) does not choose that night. If a second Demon chooses on the same night, warn and say why it may be right (a Pit-Hag).
 - Vortox: Townsfolk information must be false, and evil wins on a day with no execution.
 - Snake Charmer choosing the Demon swaps character and alignment and poisons the new Snake Charmer.
 - Philosopher makes the in-play copy of the chosen character drunk.
@@ -516,8 +523,8 @@ On the Pukka step the site must say that Dot dies now, that the Innkeeper did no
 - A session can queue what to read tonight.
 - Blanks such as `[dead]`, `[alive]`, `[dead list]`, `[revived]` and `[partner]` are filled from the game, or asked for.
 - Death stories are matched to the night: nobody died, one died, several died, or someone came back. Prefer ones not used recently and show when each was last used.
-- Everything can be edited, added, hidden and favorited.
-- Ship a small set of **original** generic texts so that the app is useful before import. The owner's own texts come only through import.
+- Everything can be edited, added, hidden, favorited and deleted (with a confirm step).
+- Ship a small set of **original** generic texts so that the app is useful before import. The owner's own texts come only through import. The empty page explains what the tab is for and which texts are examples.
 
 ### Quiz
 
@@ -532,7 +539,9 @@ asked on a grimoire, like the official quiz.)*
   asks "what does this character do?".
 - **Character text, like on the tokens:** under the question, list every character on the board with its ability.
   Resting the pointer on a seat shows that character's ability too.
-- **A question is used only if every character it needs is on the chosen script.**
+- **A question is used only if every character it needs is on the chosen script,** and the whole board comes from the
+  chosen characters too. Background seats from another set are swapped for harmless characters on the script, or the
+  question is left out if a swap could change the answer (owner, 2026-12-28).
 - Multiple choice with 2 to 4 options. After answering, show the correct answer, the seats the question is about
   highlighted on the board, a plain explanation and a source link.
 - **Player names** on the boards come from `src/content/quiz/names.json`: the owner's group, first names only (owner
@@ -551,7 +560,7 @@ Stored as JSON files in `src/content/quiz/`, written during the build. Each file
 | Bad Moon Rising | 70, with an easy question for every character | 25 |
 | Sects & Violets | 70, with an easy question for every character | 25 |
 | Experimental characters | 80, covering most characters | 15 |
-| Built automatically from data (jinxes, first night order) | One hard question for each of the 131 jinxes | |
+| Built automatically from data (jinxes) | One hard question for each of the 131 jinxes | |
 
 Each question has: `id`, `about` (the characters it needs), `board` (the seats), `q` (the question), `options`,
 `answer`, `show` (the seats to highlight), `why` (the explanation), and optionally `sources` (URLs; the wiki pages of
@@ -562,6 +571,9 @@ Rules for writing them:
 - Read the wiki page for each character first. Write questions and explanations in your own words; do not copy passages.
 - No question without a source. If the sources leave it open, either skip it or make "The Storyteller decides" the right answer.
 - Wrong options must be believable and clearly wrong.
+- Boards for Trouble Brewing, Bad Moon Rising and Sects & Violets use only that script's characters. Check that nothing
+  else on the board changes the answer, such as a Vortox making Townsfolk information false.
+- **Easy** teaches how one character works; **hard** is a scenario that takes some thought. No questions on night order or on whether a character wakes or kills the first night, which the night sheet already answers (owner, 2026-12-28).
 - Every reminder token on a board must be one of that character's official reminders. Every board needs a Demon unless
   a character on it explains why not (the Atheist, the Summoner, Lil' Monsta).
 - Write a validator that checks ids, sources, boards, seat references, levels and coverage. Then do a second pass that
@@ -646,11 +658,10 @@ Past games are **not imported**. History, replays and all stats begin with the f
 
 ### Sound
 
-- Three slots: day, night, bell. The owner loads files in Settings, and they are kept in the browser's storage. They are never uploaded or committed.
+- Two slots: night and bell (the day has no music). The owner loads files in Settings, and they are kept in the browser's storage. They are never uploaded or committed.
 - Until files are added, ship simple bundled sounds that are generated or clearly licensed for reuse, with the license recorded in `docs/CREDITS.md`.
 - Loop with a short crossfade so the join can't be heard. Separate volumes, fade in and fade out, and a test button for each.
 - Browsers block sound until the first click. If sound is blocked, show a clear "Turn on sound" button.
-- Only one of day or night plays at a time.
 
 ---
 
@@ -659,7 +670,7 @@ Past games are **not imported**. History, replays and all stats begin with the f
 | Phase | Build | Done when |
 |---|---|---|
 | 1. Foundation | Repo, rules, `private/` protection, tooling, book layout, themes, ribbons, storage, backup, official data | App installs, works offline, both themes match the pictures |
-| 2. Setup | Game nights, checklists, character picker, details, holders, seating, character sets | Every set in the starter data loads and shows the right counts |
+| 2. Setup | Game nights, checklists, character sets with their picker and details, holders, seating | Every set in the starter data loads and shows the right counts |
 | 3. Rules engine | Events, effects, generic module, all characters in the three main scripts | All section 11 tests pass |
 | 4. Night and Day | Both tabs, show-to-player cards, timer, sound, nominations, gossip, dawn and dusk | The worked example passes from setup to dawn |
 | 5. Notes and history | Notes, reminders, end of game, replay, stats, moments, starter import | Import works twice without duplicates and adds no games |
@@ -700,7 +711,7 @@ Past games are **not imported**. History, replays and all stats begin with the f
 
 | Key | Action |
 |---|---|
-| `1` to `9` | Switch ribbon |
+| `1` to `9`, then `0` | Switch ribbon |
 | `N` | Jot it down |
 | `Enter` | Finish the current step |
 | `Backspace` | Previous step |
@@ -733,9 +744,10 @@ Shortcuts are off while typing. Show the list with `?`.
 | Role | Always the Storyteller |
 | Grimoire | Helper beside the physical one |
 | Picking characters | The owner picks by eye; the site handles the details |
+| Character sets | Their own tab; Setup only picks a set, and the set holds the bluffs and other details (owner, 2026-12-26) |
 | Dealing | Players grab holders; the site only records it |
 | Night view | Checklist and one at a time, with a switch |
-| Sound | Own audio files, not YouTube |
+| Sound | Own audio files, not YouTube; night music and the bell only (owner, 2026-12-28) |
 | Look | Parchment book, hanging ribbon tabs, player circle, checklist that opens in place, plus dark mode |
 | Smart help | Three main scripts in full; the rest get reminders and manual tags |
 | Quiz | Prebuilt bank, explained answers, scenarios, spaced repetition, flags |

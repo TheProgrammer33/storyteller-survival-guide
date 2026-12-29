@@ -6,8 +6,7 @@ import type { CharacterModule } from '../types';
 export const pithagModule: CharacterModule = {
   id: 'pithag',
   night: {
-    instruction: () => 'Select the player and the character they become.',
-    input: () => ({ kind: 'players-and-character', count: 1, allowSelf: true, livingOnly: false, prompt: 'Select the player, then the new character.', notInPlay: true }),
+    input: () => ({ kind: 'players-and-character', count: 1, allowSelf: true, livingOnly: false, prompt: 'Their choice: click the player they point to, then the character that player becomes.', notInPlay: true }),
     findings: (context) => {
       const target = playerAt(context.state, context.choice.players?.[0] ?? -1);
       const characterId = context.choice.characterId;

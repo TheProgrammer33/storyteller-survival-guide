@@ -8,8 +8,7 @@ import type { CharacterModule } from '../types';
 export const clockmakerModule: CharacterModule = {
   id: 'clockmaker',
   night: {
-    instruction: () => 'Show the number of steps from the Demon to its nearest Minion.',
-    input: () => ({ kind: 'number', prompt: 'Number shown' }),
+    input: () => ({ kind: 'number', prompt: 'You show the number' }),
     trueAnswer: (context) => {
       const demon = demons(context.state)[0];
       const minionSeats = minions(context.state).map((player) => player.seat);

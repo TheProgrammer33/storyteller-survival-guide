@@ -5,8 +5,7 @@ import type { CharacterModule } from '../types';
 export const poisonerModule: CharacterModule = {
   id: 'poisoner',
   night: {
-    instruction: () => 'Select the player they poison.',
-    input: () => ({ kind: 'players', count: 1, allowSelf: true, livingOnly: false, prompt: 'Select the player they poison.' }),
+    input: () => ({ kind: 'players', count: 1, allowSelf: true, livingOnly: false, prompt: 'Their choice: click the player they poison.' }),
     resolve: (context) => {
       const target = context.choice.players?.[0];
       if (target === undefined) return [];

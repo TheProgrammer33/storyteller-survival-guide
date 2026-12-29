@@ -16,8 +16,7 @@ export const undertakerModule: CharacterModule = {
       }
       return null;
     },
-    instruction: () => 'Show the character token of the player executed today.',
-    input: () => ({ kind: 'character', prompt: 'Character shown' }),
+    input: () => ({ kind: 'character', prompt: 'You show' }),
     trueAnswer: (context) => {
       const execution = executionOn(context.state, context.night - 1);
       if (!execution || execution.seat === null) return null;

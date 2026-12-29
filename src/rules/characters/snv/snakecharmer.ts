@@ -6,8 +6,7 @@ import type { CharacterModule } from '../types';
 export const snakecharmerModule: CharacterModule = {
   id: 'snakecharmer',
   night: {
-    instruction: () => 'Select the alive player they choose.',
-    input: () => ({ kind: 'players', count: 1, allowSelf: false, livingOnly: true, prompt: 'Select the player they choose.' }),
+    input: () => ({ kind: 'players', count: 1, allowSelf: false, livingOnly: true, prompt: 'Their choice: click the player they point to.' }),
     findings: (context) => {
       const target = playerAt(context.state, context.choice.players?.[0] ?? -1);
       const charmer = context.actor;

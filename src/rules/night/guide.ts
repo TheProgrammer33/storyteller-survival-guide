@@ -3,7 +3,7 @@ import { findRole, roleName } from '../../official/roles';
 import { isBaseEdition } from '../../official/editions';
 import type { EngineEvent } from '../events';
 import { getModule } from '../characters/registry';
-import { genericInstruction, guessInput } from '../characters/generic';
+import { guessInput } from '../characters/generic';
 import type { Finding, InfoAnswer, InputSpec, ShowCard, StepContext } from '../characters/types';
 import { effectFrom, recordsForNight } from '../characters/helpers';
 import { activeEffectsOn } from '../status/effects';
@@ -16,6 +16,7 @@ import { demonInfo, minionInfo } from '../characters/special/infoSteps';
 
 export interface StepGuide {
   wakeLine: string;
+  /** The site's extra line for tonight's situation, shown under the official reminder. Empty when there is none. */
   instruction: string;
   stateLines: string[];
   findings: Finding[];
@@ -89,7 +90,7 @@ export function guideStep(state: GameState, step: NightStep, draft: Choice = {})
   const behaviour = step.entryId === 'minioninfo' ? minionInfo : step.entryId === 'demoninfo' ? demonInfo
     : step.actingAs ? getModule(step.actingAs)?.night : getModule(step.entryId)?.night;
   const goon = goonConsequences(context);
-  const instruction = behaviour?.instruction?.(context) ?? genericInstruction(context);
+  const instruction = behaviour?.instruction?.(context) ?? '';
   const input = behaviour?.input ? behaviour.input(context) : step.seat !== null ? guessInput(context) : null;
   const findings = [...(behaviour?.findings?.(context) ?? []), ...goon.findings];
   const info = behaviour?.trueAnswer?.(context) ?? null;

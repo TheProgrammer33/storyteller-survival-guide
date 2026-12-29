@@ -244,14 +244,14 @@
   margin-left: auto;
 }
 
-.reminder {
-  font-size: var(--text-small);
-  color: var(--ink-soft);
+.prompt {
+  font-size: var(--text-body);
 }
 
-.reminder summary {
-  cursor: pointer;
-  min-height: 28px;
+.situation {
+  border-left: 3px solid var(--highlight);
+  padding-left: var(--space-3);
+  font-weight: 700;
 }
 
 .small {

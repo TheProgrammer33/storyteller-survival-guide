@@ -5,7 +5,7 @@ export interface GamePlan {
   script: 'Trouble Brewing' | 'Bad Moon Rising' | 'Sects & Violets';
   /** Seat order, clockwise: [player name, character name]. */
   seats: [string, string][];
-  /** Answers in "3. Settle the details": question label to option label. */
+  /** Answers in the set's "Before dealing" questions: question label to option label. */
   details?: Record<string, string>;
 }
 
@@ -22,38 +22,50 @@ export async function openBook(page: Page, hash = '#/setup'): Promise<void> {
   await expect(page.getByRole('navigation', { name: 'Sections' })).toBeVisible();
 }
 
+/** Makes a character set in the Sets tab: script, player count, characters and the details before dealing. */
+export async function createSet(page: Page, plan: GamePlan, title: string): Promise<void> {
+  await page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Sets' }).click();
+  const list = page.getByRole('region', { name: 'Character sets' });
+  await list.getByRole('button', { name: 'New set' }).click();
+  const editor = page.getByRole('region', { name: 'Set', exact: true });
+  await editor.getByRole('textbox', { name: 'Set name' }).fill(title);
+  await editor.getByRole('combobox', { name: 'Script' }).selectOption({ label: plan.script });
+  await editor.getByRole('spinbutton', { name: 'Players (not counting Travellers)' }).fill(String(plan.seats.length));
+  await editor.getByRole('button', { name: 'Choose characters', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Choose characters' });
+  for (const [, character] of plan.seats) await dialog.getByRole('button', { name: character, exact: true }).click();
+  await dialog.getByRole('button', { name: 'Close' }).click();
+  for (const [question, answer] of Object.entries(plan.details ?? {})) await editor.getByRole('combobox', { name: question, exact: true }).selectOption({ label: answer });
+  await expect(list.getByRole('button', { name: new RegExp(`^${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`) })).toBeVisible();
+  await editor.getByRole('button', { name: 'Save and close' }).first().click();
+  await expect(editor.getByRole('heading', { name: 'Choose a set' })).toBeVisible();
+}
+
 export async function setUpGame(page: Page, plan: GamePlan): Promise<void> {
   await openBook(page);
+  const title = `${plan.script} for ${plan.seats.length}`;
+  await createSet(page, plan, title);
+  await page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Setup' }).click();
   const setup = page.getByRole('region', { name: 'Setup' });
   const startNight = setup.getByRole('button', { name: "Start tonight's game night" });
   const newGame = setup.getByRole('button', { name: '+ New game' });
   await expect(startNight.or(newGame)).toBeVisible();
   if (await startNight.isVisible()) await startNight.click();
   await newGame.click();
-  const scriptBox = setup.getByRole('combobox', { name: 'Script' });
-  await openSection(page, /^1\. Script/);
-  await scriptBox.selectOption({ label: plan.script });
-  await setup.getByRole('spinbutton', { name: 'Players (not counting Travellers)' }).fill(String(plan.seats.length));
+  await openSection(page, /^1\. Character set/);
+  const setBox = setup.getByRole('combobox', { name: 'Character set' });
+  const setId = await setBox.locator('option', { hasText: title }).first().getAttribute('value');
+  await setBox.selectOption(setId ?? '');
+  await expect(setup.getByRole('button', { name: /^1\. Character set .* players/ })).toBeVisible();
 
-  await openSection(page, /^2\. Choose characters/);
-  await setup.getByRole('button', { name: 'Choose characters', exact: true }).click();
-  const dialog = page.getByRole('dialog', { name: 'Choose characters' });
-  for (const [, character] of plan.seats) await dialog.getByRole('button', { name: character, exact: true }).click();
-  await dialog.getByRole('button', { name: 'Close' }).click();
-
-  if (plan.details) {
-    await openSection(page, /^3\. Settle/);
-    for (const [question, answer] of Object.entries(plan.details)) await setup.getByRole('combobox', { name: question, exact: true }).selectOption({ label: answer });
-  }
-
-  await openSection(page, /^5\. Players/);
+  await openSection(page, /^3\. Players/);
   for (const [name] of plan.seats) {
     await setup.getByRole('combobox', { name: 'New player name' }).fill(name);
     await setup.getByRole('button', { name: 'Add player' }).click();
   }
-  await expect(setup.getByRole('button', { name: new RegExp(`^5\\. Players and seats ${plan.seats.length} seated`) })).toBeVisible();
+  await expect(setup.getByRole('button', { name: new RegExp(`^3\\. Players and seats ${plan.seats.length} seated`) })).toBeVisible();
 
-  await openSection(page, /^6\. Who drew/);
+  await openSection(page, /^4\. Who drew/);
   const seatsGroup = setup.getByRole('group', { name: 'Seats' });
   await seatsGroup.getByRole('button').first().click();
   for (const [name, character] of plan.seats) {
@@ -61,7 +73,7 @@ export async function setUpGame(page: Page, plan: GamePlan): Promise<void> {
     // A Drunk or Lunatic draws another character's token, shown as "Zombuul (is the Lunatic)".
     await setup.getByRole('button', { name: new RegExp(`^${character}$|\\(is the ${character}\\)$`) }).first().click();
   }
-  await expect(setup.getByRole('button', { name: /^6\. Who drew what All recorded/ })).toBeVisible();
+  await expect(setup.getByRole('button', { name: /^4\. Who drew what All recorded/ })).toBeVisible();
 }
 
 /** Opens a setup section if it is closed. */

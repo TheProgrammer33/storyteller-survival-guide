@@ -26,6 +26,7 @@ const DayTab = lazy(() => import('../features/day/DayTab'));
 const NotesTab = lazy(() => import('../features/notes/NotesTab'));
 const CharactersTab = lazy(() => import('../features/characters/CharactersTab'));
 const ScriptsTab = lazy(() => import('../features/scripts/ScriptsTab'));
+const SetsTab = lazy(() => import('../features/sets/SetsTab'));
 const ReadAloudTab = lazy(() => import('../features/readAloud/ReadAloudTab'));
 const QuizTab = lazy(() => import('../features/quiz/QuizTab'));
 const PastGamesTab = lazy(() => import('../features/past/PastGamesTab'));
@@ -38,6 +39,7 @@ const tabComponents: Record<TabId, React.ComponentType<{ detail: string[] }>> = 
   notes: NotesTab,
   characters: CharactersTab,
   scripts: ScriptsTab,
+  sets: SetsTab,
   read: ReadAloudTab,
   quiz: QuizTab,
   past: PastGamesTab,

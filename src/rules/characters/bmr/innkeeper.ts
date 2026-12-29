@@ -7,10 +7,9 @@ import { joinNames } from '../../../utils/text';
 export const innkeeperModule: CharacterModule = {
   id: 'innkeeper',
   night: {
-    instruction: () => 'Select the 2 players they protect, then which one is drunk.',
     input: () => ({
-      kind: 'players', count: 2, allowSelf: true, livingOnly: false, prompt: 'Select the 2 players they protect.',
-      pickOne: { prompt: 'Which one is drunk until dusk?' },
+      kind: 'players', count: 2, allowSelf: true, livingOnly: false, prompt: 'Their choice: click the 2 players they protect.',
+      pickOne: { prompt: 'Your choice: which one is drunk until dusk?' },
     }),
     resolve: (context) => {
       const chosen = context.choice.players ?? [];

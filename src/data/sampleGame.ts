@@ -3,7 +3,8 @@
 import { todayDate } from '../utils/time';
 import { repositories } from './repositories';
 import { ensureOfficialScripts } from './officialScripts';
-import { saveSeats, setCurrentGame } from './gameSession';
+import { setCurrentGame } from './gameSession';
+import { saveSeats } from './seatWrites';
 import { writeSetting } from './settingsStore';
 
 export const sampleSeats = [

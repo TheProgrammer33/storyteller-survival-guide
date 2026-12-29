@@ -5,8 +5,7 @@ import type { CharacterModule } from '../types';
 export const butlerModule: CharacterModule = {
   id: 'butler',
   night: {
-    instruction: () => 'Select the player they choose as their master.',
-    input: () => ({ kind: 'players', count: 1, allowSelf: false, livingOnly: false, prompt: 'Select their master.' }),
+    input: () => ({ kind: 'players', count: 1, allowSelf: false, livingOnly: false, prompt: 'Their choice: click the player they choose as their master.' }),
     resolve: (context) => {
       const master = context.choice.players?.[0];
       if (master === undefined || !context.actor) return [];

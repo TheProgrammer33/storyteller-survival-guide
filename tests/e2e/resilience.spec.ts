@@ -2,7 +2,7 @@
 import { expect, test } from '@playwright/test';
 import { setUpGame, watchConsole } from './helpers';
 
-const tabs = ['Setup', 'Night', 'Day', 'Notes', 'Characters', 'Scripts', 'Read aloud', 'Quiz', 'Past games'];
+const tabs = ['Setup', 'Night', 'Day', 'Notes', 'Characters', 'Scripts', 'Sets', 'Read aloud', 'Quiz', 'Past games'];
 
 test('a reload mid-step keeps the choice, the shown text and finished steps', async ({ page }) => {
   await setUpGame(page, { script: 'Trouble Brewing', seats: [['Ann', 'Chef'], ['Ben', 'Empath'], ['Cat', 'Washerwoman'], ['Dan', 'Monk'], ['Eve', 'Undertaker'], ['Fin', 'Saint'], ['Gus', 'Poisoner'], ['Hal', 'Imp']] });

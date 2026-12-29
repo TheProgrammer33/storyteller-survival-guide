@@ -7,8 +7,7 @@ import type { CharacterModule } from '../types';
 export const dreamerModule: CharacterModule = {
   id: 'dreamer',
   night: {
-    instruction: () => 'Select the player they choose, then show 1 good and 1 evil character token.',
-    input: () => ({ kind: 'players', count: 1, allowSelf: false, livingOnly: false, prompt: 'Select the player they choose.' }),
+    input: () => ({ kind: 'players', count: 1, allowSelf: false, livingOnly: false, prompt: 'Their choice: click the player they point to.' }),
     trueAnswer: (context) => {
       const target = playerAt(context.state, context.choice.players?.[0] ?? -1);
       if (!target?.characterId) return null;

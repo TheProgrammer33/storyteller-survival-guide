@@ -7,8 +7,7 @@ import type { CharacterModule } from '../types';
 export const mathematicianModule: CharacterModule = {
   id: 'mathematician',
   night: {
-    instruction: () => 'Show a number: how many abilities worked abnormally since dawn because of another character.',
-    input: () => ({ kind: 'number', prompt: 'Number shown' }),
+    input: () => ({ kind: 'number', prompt: 'You show the number' }),
     trueAnswer: (context) => {
       const reasons: string[] = [];
       for (const record of recordsForNight(context.state, context.night)) {

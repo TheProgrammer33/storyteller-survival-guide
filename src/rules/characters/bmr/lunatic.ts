@@ -16,7 +16,7 @@ export const lunaticModule: CharacterModule = {
         : `Let them act as ${believed}. Then wake the real Demon and show who the Lunatic chose.`;
     },
     input: (context) =>
-      context.isFirstNight ? null : { kind: 'players', count: context.actor?.believedId === 'shabaloth' ? 2 : 1, minimum: 0, allowSelf: true, livingOnly: false, prompt: 'Select who they "attack".' },
+      context.isFirstNight ? null : { kind: 'players', count: context.actor?.believedId === 'shabaloth' ? 2 : 1, minimum: 0, allowSelf: true, livingOnly: false, prompt: 'Their choice: click who they "attack".' },
     findings: (context) => {
       const details = setupDetailsFor(context.state, 'lunatic');
       const realDemon = demons(context.state).map((player) => player.name);

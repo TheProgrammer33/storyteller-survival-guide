@@ -1,4 +1,4 @@
-// The ribbons, in order (spec section 6). Keys 1 to 9 switch between them.
+// The ribbons, in order (spec section 6). Keys 1 to 9, then 0, switch between them.
 
 export const tabs = [
   { id: 'setup', label: 'Setup' },
@@ -7,6 +7,7 @@ export const tabs = [
   { id: 'notes', label: 'Notes' },
   { id: 'characters', label: 'Characters' },
   { id: 'scripts', label: 'Scripts' },
+  { id: 'sets', label: 'Sets' },
   { id: 'read', label: 'Read aloud' },
   { id: 'quiz', label: 'Quiz' },
   { id: 'past', label: 'Past games' },

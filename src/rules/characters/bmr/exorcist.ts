@@ -6,8 +6,7 @@ import type { CharacterModule } from '../types';
 export const exorcistModule: CharacterModule = {
   id: 'exorcist',
   night: {
-    instruction: () => 'Select the player they choose. If it is the Demon, wake the Demon to show who the Exorcist is.',
-    input: () => ({ kind: 'players', count: 1, allowSelf: true, livingOnly: false, prompt: 'Select the player they choose.' }),
+    input: () => ({ kind: 'players', count: 1, allowSelf: true, livingOnly: false, prompt: 'Their choice: click the player they point to.' }),
     findings: (context) => {
       const target = context.choice.players?.[0];
       if (target === undefined || !context.actor) return [];

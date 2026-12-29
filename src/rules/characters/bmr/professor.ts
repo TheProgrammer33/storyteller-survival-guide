@@ -6,8 +6,7 @@ import type { CharacterModule } from '../types';
 export const professorModule: CharacterModule = {
   id: 'professor',
   night: {
-    instruction: () => 'Ask if they use their ability. If so, select the dead player they choose.',
-    input: () => ({ kind: 'players', count: 1, minimum: 0, allowSelf: false, livingOnly: false, prompt: 'Select the dead player (or none).' }),
+    input: () => ({ kind: 'players', count: 1, minimum: 0, allowSelf: false, livingOnly: false, prompt: "Their choice: click the dead player they point to, or leave it empty if they don't use their ability." }),
     findings: (context) => {
       const target = playerAt(context.state, context.choice.players?.[0] ?? -1);
       if (!target) return [];

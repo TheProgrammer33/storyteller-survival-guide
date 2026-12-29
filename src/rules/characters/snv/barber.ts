@@ -12,8 +12,7 @@ export const barberModule: CharacterModule = {
       const died = diedDuring(context.state, context.actor.seat, 'day', context.night - 1) ?? diedDuring(context.state, context.actor.seat, 'night', context.night);
       return died ? { wakes: false, reason: '' } : { wakes: false, reason: 'The Barber did not die today or tonight.' };
     },
-    instruction: () => 'The Barber died. Wake the Demon: they may choose 2 players (not another Demon) to swap characters.',
-    input: () => ({ kind: 'players', count: 2, minimum: 0, allowSelf: true, livingOnly: false, prompt: 'Select the 2 players to swap (or none).' }),
+    input: () => ({ kind: 'players', count: 2, minimum: 0, allowSelf: true, livingOnly: false, prompt: "The Demon's choice: click the 2 players they swap, or leave it empty if they shake their head." }),
     findings: (context) => {
       const [firstSeat, secondSeat] = context.choice.players ?? [];
       const first = playerAt(context.state, firstSeat ?? -1);

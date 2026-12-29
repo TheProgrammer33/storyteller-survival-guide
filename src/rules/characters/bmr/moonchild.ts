@@ -22,7 +22,7 @@ export const moonchildModule: CharacterModule = {
       })),
   dayAction: {
     label: 'Moonchild choice',
-    input: { kind: 'players', count: 1, allowSelf: false, livingOnly: true, prompt: 'Select the player the Moonchild chooses.' },
+    input: { kind: 'players', count: 1, allowSelf: false, livingOnly: true, prompt: 'Their choice: click the player the Moonchild chooses.' },
     describe: (state, actor, choice) => {
       const target = playerAt(state, choice.players?.[0] ?? -1);
       if (!target) return { result: '', findings: [] };
@@ -34,7 +34,6 @@ export const moonchildModule: CharacterModule = {
       const choice = context.state.dayActions.filter((action) => action.kind === 'moonchild' && action.day === context.night - 1).pop();
       return choice ? { wakes: false, reason: '' } : { wakes: false, reason: 'No Moonchild choice today.' };
     },
-    instruction: () => 'If the Moonchild chose a good player today, that player dies now. Do not wake the Moonchild.',
     input: () => null,
     findings: (context) => {
       const choice = context.state.dayActions.filter((action) => action.kind === 'moonchild' && action.day === context.night - 1).pop();

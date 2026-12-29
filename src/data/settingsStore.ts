@@ -8,7 +8,6 @@ import { stableId } from '../utils/ids';
 export const settingsSchema = z.object({
   theme: z.enum(['light', 'dark', 'follow-game']).default('light'),
   dayTimerSeconds: z.number().int().positive().default(tuning.dayTimerSeconds),
-  talkTimerSeconds: z.number().int().positive().default(tuning.talkTimerSeconds),
   nightView: z.enum(['list', 'single']).default('list'),
   dayVolume: z.number().min(0).max(1).default(0.6),
   nightVolume: z.number().min(0).max(1).default(0.6),

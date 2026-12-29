@@ -7,8 +7,7 @@ import type { CharacterModule } from '../types';
 export const gamblerModule: CharacterModule = {
   id: 'gambler',
   night: {
-    instruction: () => 'Select the player they choose, then the character they guess.',
-    input: () => ({ kind: 'players-and-character', count: 1, allowSelf: true, livingOnly: false, prompt: 'Select the player, then the guessed character.' }),
+    input: () => ({ kind: 'players-and-character', count: 1, allowSelf: true, livingOnly: false, prompt: 'Their choice: click the player they point to, then the character they guess.' }),
     findings: (context) => {
       const target = playerAt(context.state, context.choice.players?.[0] ?? -1);
       const guess = context.choice.characterId;

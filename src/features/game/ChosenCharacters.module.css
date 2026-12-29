@@ -1,0 +1,39 @@
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-weight: 700;
+}
+
+.ok::before {
+  content: '✓ ';
+}
+
+.off {
+  color: var(--accent-text);
+}
+
+.off::before {
+  content: '✗ ';
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 2px 10px 2px 4px;
+  font-size: 16px;
+}
+
+.evilChip {
+  border: 2px solid var(--accent-text);
+}

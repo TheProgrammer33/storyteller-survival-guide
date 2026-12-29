@@ -3,6 +3,8 @@
   flex-direction: column;
   gap: 10px;
   min-height: 100%;
+  /* Grow with the content rather than spill past the page, so the page's bottom padding applies. */
+  flex-shrink: 0;
 }
 
 .toolbar {
@@ -11,28 +13,6 @@
   align-items: center;
   justify-content: flex-end;
   margin-top: -12px;
-}
-
-.modeSwitch {
-  display: inline-flex;
-  margin-right: auto;
-  border: 1px solid var(--field-border);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.modeSwitch button {
-  min-height: 36px;
-  padding: 0 10px;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  font-size: var(--text-small);
-}
-
-.modeSwitch button[aria-checked='true'] {
-  background: var(--button);
-  color: var(--on-button);
 }
 
 .timer {
@@ -165,5 +145,6 @@
 .jot {
   margin-top: auto;
   padding-top: 12px;
+  padding-bottom: var(--space-3);
   width: 100%;
 }

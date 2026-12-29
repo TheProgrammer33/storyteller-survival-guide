@@ -18,8 +18,7 @@ export const godfatherModule: CharacterModule = {
       if (context.actor && !context.actor.alive) return { wakes: false, reason: `${context.actor.name} is dead.` };
       return outsiderDiedToday(context.state, context.night - 1) ? null : { wakes: false, reason: 'No Outsider died today, so the Godfather does not kill tonight.' };
     },
-    instruction: (context) => (context.isFirstNight ? 'Show the character tokens of all in-play Outsiders.' : 'An Outsider died today. Select the player they kill.'),
-    input: (context) => (context.isFirstNight ? null : { kind: 'players', count: 1, allowSelf: true, livingOnly: false, prompt: 'Select the player they kill.' }),
+    input: (context) => (context.isFirstNight ? null : { kind: 'players', count: 1, allowSelf: true, livingOnly: false, prompt: 'Their choice: click the player they kill.' }),
     trueAnswer: (context) => {
       if (!context.isFirstNight) return null;
       const outsiders = context.state.players.filter((player) => teamOf(player) === 'outsider');

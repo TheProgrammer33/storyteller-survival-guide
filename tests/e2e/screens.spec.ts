@@ -8,7 +8,7 @@ const sizes = [
   { width: 1280, height: 720 },
   { width: 1920, height: 1080 },
 ];
-const pages = ['setup', 'night', 'day', 'notes', 'characters', 'characters/fortuneteller', 'scripts', 'scripts/tb', 'read', 'quiz', 'past', 'past/players', 'settings'];
+const pages = ['setup', 'night', 'day', 'notes', 'characters', 'characters/fortuneteller', 'scripts', 'scripts/tb', 'sets', 'sets/first', 'read', 'quiz', 'past', 'past/players', 'settings'];
 
 /** Text whose contrast against its background is below WCAG AA (4.5:1, or 3:1 for large text). */
 async function contrastProblems(page: Page): Promise<string[]> {
@@ -94,7 +94,9 @@ test('every tab in both themes at three sizes', async ({ page }) => {
     for (const size of sizes) {
       await page.setViewportSize(size);
       for (const path of pages) {
-        await page.goto(`./#/${path}`);
+        await page.goto(`./#/${path === 'sets/first' ? 'sets' : path}`);
+        // The set made by setUpGame has a generated id, so open it from the list.
+        if (path === 'sets/first') await page.getByRole('region', { name: 'Character sets' }).getByRole('listitem').first().getByRole('button').click();
         await expect(page.getByRole('main').or(page.getByRole('heading', { name: 'Settings' })).first()).toBeVisible();
         await page.waitForTimeout(250);
         await page.screenshot({ path: `screenshots/${theme.toLowerCase()}-${size.width}x${size.height}-${path.replace(/\//g, '-')}.png` });
@@ -118,7 +120,11 @@ test('the ribbons, cover and main buttons work by keyboard', async ({ page }) =>
   await expect(page.getByRole('navigation', { name: 'Sections' })).toBeVisible();
   await page.keyboard.press('4');
   await expect(page).toHaveURL(/#\/notes/);
-  await page.keyboard.press('8');
+  await page.keyboard.press('7');
+  await expect(page).toHaveURL(/#\/sets/);
+  await page.keyboard.press('0');
+  await expect(page).toHaveURL(/#\/past/);
+  await page.keyboard.press('9');
   await expect(page).toHaveURL(/#\/quiz/);
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button', { name: 'Open the book' })).toBeFocused();

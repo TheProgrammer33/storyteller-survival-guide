@@ -61,7 +61,6 @@ function Timers() {
     <Card title="Timers">
       <div className={styles.row}>
         <Field label="Day timer (minutes)" inline><input type="number" min={1} max={30} step={0.5} value={minutes(settings.dayTimerSeconds)} onChange={(event) => { const value = Number(event.target.value); if (value > 0) void writeSetting('dayTimerSeconds', Math.round(value * 60)); }} /></Field>
-        <Field label="Group talk (minutes)" inline><input type="number" min={0.5} max={15} step={0.5} value={minutes(settings.talkTimerSeconds)} onChange={(event) => { const value = Number(event.target.value); if (value > 0) void writeSetting('talkTimerSeconds', Math.round(value * 60)); }} /></Field>
       </div>
     </Card>
   );
@@ -84,7 +83,7 @@ function Sounds() {
   return (
     <Card title="Sound">
       <p className={styles.small}>Your files stay in this browser. They are never uploaded or committed. Until you add your own, simple bundled sounds play.</p>
-      {(['day', 'night', 'bell'] as const).map((slot) => {
+      {(['night', 'bell'] as const).map((slot) => {
         const track = tracks.find((candidate) => candidate.slot === slot);
         return (
           <div key={slot} className={styles.soundRow}>
