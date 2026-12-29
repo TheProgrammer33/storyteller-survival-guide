@@ -70,7 +70,10 @@ The left page is the player circle. The right page is tonight's steps in the off
 - Inputs say whose choice they record. **Their choice:** click who the player pointed to. **Your choice:** you decide,
   such as who dies to the Gossip or which player is drunk.
 - Information steps show the **true answer**. If false information is allowed (poisoned, drunk, Vortox), the card
-  says so and why. Type what you actually showed in **What you showed**, so it's on the record.
+  says so and why. Enter what you showed in the step's own input (the number, yes or no, or for the Dreamer the good
+  and evil character). **I showed false information** ticks itself when the site can tell, and you can change it; the
+  Mathematician counts these.
+- On the Day page, **Savant statements** has a box for each statement with a **True** tick.
 - **Show to player** opens a big card to turn towards the player.
 - **Done** (or Enter) finishes the step. **Skip** skips it. Backspace goes back. Click a finished step to redo it.
 - Greyed steps don't wake anyone, with the reason (dead, already used, not tonight). A player the Demon chose earlier

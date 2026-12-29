@@ -373,6 +373,7 @@ Other folders: `public/` (icons, bundled sounds, app icons, the community logo),
 | `buildSteps.ts` | Builds tonight's list from the official night order for the characters in play (spec section 8). |
 | `completeStep.ts` | Turns a finished step into events: the step record plus the effects its ability causes. |
 | `dawn.ts` | The dawn summary: who died tonight, deaths still to confirm, and the events for starting the day (spec section 8). |
+| `falseInfo.ts` | Works out whether the information the owner entered on a step differs from the truth, so the "I showed false information" tick fills itself in (spec section 8, information characters; the Mathematician counts these). |
 | `guide.ts` | Everything the Night page shows for one step: wake line, instruction, state, findings, input, true answer. |
 | `nightStep.ts` | The shape of one entry in tonight's list. |
 | `stepContext.ts` | Builds the context a character module sees for one step. |

@@ -50,7 +50,7 @@ by the rules engine. Event payloads are the engine's event types in `src/rules/e
 
 | Where | What |
 |---|---|
-| `localStorage`, `storyteller-site:drafts:<gameId>` | Half-made choices on night steps, so a reload mid-step keeps them |
+| `localStorage`, `storyteller-site:drafts:<gameId>` | Half-made choices on night steps and the false-information tick, so a reload mid-step keeps them |
 | The browser's file system access store | The chosen backup folder's handle |
 | The service worker cache | The site's own files, for offline use |
 

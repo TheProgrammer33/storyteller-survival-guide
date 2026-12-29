@@ -12,6 +12,7 @@ import { playerAt } from '../status/players';
 import type { Choice, GameState } from '../types';
 import type { NightStep } from './nightStep';
 import { buildStepContext } from './stepContext';
+import { enteredIsFalse } from './falseInfo';
 import { demonInfo, minionInfo } from '../characters/special/infoSteps';
 
 export interface StepGuide {
@@ -93,7 +94,8 @@ export function guideStep(state: GameState, step: NightStep, draft: Choice = {})
   const instruction = behaviour?.instruction?.(context) ?? '';
   const input = behaviour?.input ? behaviour.input(context) : step.seat !== null ? guessInput(context) : null;
   const findings = [...(behaviour?.findings?.(context) ?? []), ...goon.findings];
-  const info = behaviour?.trueAnswer?.(context) ?? null;
+  const answer = behaviour?.trueAnswer?.(context) ?? null;
+  const info = answer ? { ...answer, enteredIsFalse: enteredIsFalse(answer, input, draft) } : null;
   const moduleEvents = context.impaired ? [] : (behaviour?.resolve?.(context) ?? []);
   const result = behaviour?.result?.(context) ?? defaultResult(context);
   return {

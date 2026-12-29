@@ -37,7 +37,7 @@ export default function NightTab(_props: { detail: string[] }) {
   const [openKey, setOpenKey] = useState<string | null>(null);
   const stepDrafts = useStepDrafts(game.gameId);
   const drafts = stepDrafts.choices;
-  const shownTexts = stepDrafts.shown;
+  const falseTicks = stepDrafts.falseInfo;
   const [showing, setShowing] = useState<ShowCard[] | null>(null);
 
   const steps = useMemo(() => (state && state.phase.kind === 'night' ? buildNightSteps(state) : []), [state]);
@@ -68,7 +68,7 @@ export default function NightTab(_props: { detail: string[] }) {
     if (step.entryId === 'dawn') return;
     busy.current = true;
     try {
-      await game.dispatch(completeStep(state, step, drafts[step.key] ?? {}, shownTexts[step.key] || undefined));
+      await game.dispatch(completeStep(state, step, drafts[step.key] ?? {}, falseTicks[step.key]));
       setOpenKey(null);
     } finally {
       // Wait for the saved event to come back through the live query before taking another Enter.
@@ -150,8 +150,8 @@ export default function NightTab(_props: { detail: string[] }) {
         guide={guide}
         draft={draft}
         setDraft={(choice) => stepDrafts.setChoice(current.key, choice)}
-        shown={shownTexts[current.key] ?? ''}
-        setShown={(text) => stepDrafts.setShown(current.key, text)}
+        falseTick={falseTicks[current.key]}
+        setFalseTick={(isFalse) => stepDrafts.setFalseInfo(current.key, isFalse)}
         onDone={() => void finish(current)}
         onSkip={() => void game.dispatch(skipStep(current))}
         onShow={setShowing}

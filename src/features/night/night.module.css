@@ -222,15 +222,11 @@
   color: var(--accent-text);
 }
 
-.shownField {
+.falseTick {
   display: flex;
   gap: 8px;
   align-items: center;
   font-size: 16px;
-}
-
-.shownField input {
-  flex: 1;
 }
 
 .buttons {

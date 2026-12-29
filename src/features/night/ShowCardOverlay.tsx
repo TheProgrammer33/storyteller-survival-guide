@@ -15,6 +15,8 @@ function cardContent(card: ShowCard, state: GameState) {
       return { heading: 'You are', body: <><CharacterIcon characterId={card.characterId} size={160} /><p className={styles.big}>{roleName(card.characterId)}</p></> };
     case 'this-player-is':
       return { heading: 'This player is', body: <><CharacterIcon characterId={card.characterId} size={160} /><p className={styles.big}>{roleName(card.characterId)}</p></> };
+    case 'one-of':
+      return { heading: 'This player is one of these', body: <div className={styles.row}>{card.characterIds.map((id) => <div key={id} className={styles.bluff}><CharacterIcon characterId={id} size={150} /><p>{roleName(id)}</p></div>)}</div> };
     case 'selected-you':
       return { heading: 'This character selected you', body: <><CharacterIcon characterId={card.characterId} size={160} /><p className={styles.big}>{roleName(card.characterId)}</p></> };
     case 'minions':

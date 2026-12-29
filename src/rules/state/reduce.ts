@@ -41,7 +41,7 @@ const handlers: { [Type in EngineEvent['type']]: (state: GameState, event: Extra
     ...state,
     steps: {
       ...state.steps,
-      [event.stepKey]: { stepKey: event.stepKey, status: event.status, choice: event.choice, result: event.result, trueAnswer: event.trueAnswer, shown: event.shown },
+      [event.stepKey]: { stepKey: event.stepKey, status: event.status, choice: event.choice, result: event.result, trueAnswer: event.trueAnswer, shown: event.shown, falseInfo: event.falseInfo },
     },
   }),
   'step-reopen': (state, event) => {

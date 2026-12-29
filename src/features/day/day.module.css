@@ -148,3 +148,11 @@
   padding-bottom: var(--space-3);
   width: 100%;
 }
+
+.statements {
+  align-self: stretch;
+}
+
+.statements input[type='text'] {
+  flex: 1;
+}

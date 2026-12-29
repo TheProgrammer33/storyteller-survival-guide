@@ -17,12 +17,15 @@ export type InputSpec =
       yesNoPrompt?: string;
       /** Exclude players who are not Townsfolk etc. — a hint shown to the owner, not enforced. */
       hint?: string;
+      /** After choosing, the characters you show, one select each (stored as choice.characterIds). */
+      shownCharacters?: { label: string; teams: string[] }[];
     }
   | { kind: 'character'; prompt: string; teams?: string[]; notInPlay?: boolean; goodOnly?: boolean }
   | { kind: 'players-and-character'; count: number; allowSelf: boolean; livingOnly: boolean; prompt: string; goodOnly?: boolean; notInPlay?: boolean }
   | { kind: 'number'; prompt: string }
   | { kind: 'yes-no'; prompt: string }
-  | { kind: 'text'; prompt: string };
+  | { kind: 'text'; prompt: string }
+  | { kind: 'statements'; count: number; prompt: string };
 
 export interface PromptAction {
   label: string;
@@ -46,11 +49,14 @@ export interface InfoAnswer {
   falseAllowed: boolean;
   falseRequired: boolean;
   falseReasons: string[];
+  /** Whether what the owner entered differs from the truth, when the site can tell; null when it can't. */
+  enteredIsFalse?: boolean | null;
 }
 
 export type ShowCard =
   | { kind: 'you-are'; characterId: string }
   | { kind: 'this-player-is'; characterId: string }
+  | { kind: 'one-of'; characterIds: string[] }
   | { kind: 'minions'; seats: number[] }
   | { kind: 'demon'; seats: number[] }
   | { kind: 'bluffs'; characterIds: string[] }

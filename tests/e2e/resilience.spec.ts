@@ -4,7 +4,7 @@ import { setUpGame, watchConsole } from './helpers';
 
 const tabs = ['Setup', 'Night', 'Day', 'Notes', 'Characters', 'Scripts', 'Sets', 'Read aloud', 'Quiz', 'Past games'];
 
-test('a reload mid-step keeps the choice, the shown text and finished steps', async ({ page }) => {
+test('a reload mid-step keeps the choice, the false-information tick and finished steps', async ({ page }) => {
   await setUpGame(page, { script: 'Trouble Brewing', seats: [['Ann', 'Chef'], ['Ben', 'Empath'], ['Cat', 'Washerwoman'], ['Dan', 'Monk'], ['Eve', 'Undertaker'], ['Fin', 'Saint'], ['Gus', 'Poisoner'], ['Hal', 'Imp']] });
   await page.getByRole('button', { name: 'Start the first night' }).click();
   const steps = page.getByRole('region', { name: "Tonight's steps" });
@@ -17,7 +17,7 @@ test('a reload mid-step keeps the choice, the shown text and finished steps', as
   await steps.getByRole('article', { name: 'Poisoner' }).getByRole('button', { name: 'Done', exact: true }).click();
   const washerwoman = steps.getByRole('article', { name: 'Washerwoman' });
   await page.getByRole('region', { name: 'Player circle' }).getByRole('button', { name: /: Ann,/ }).click();
-  await washerwoman.getByRole('textbox', { name: 'What you showed' }).fill('Chef: Ann or Dan');
+  await washerwoman.getByRole('checkbox', { name: 'I showed false information' }).check();
   await page.waitForTimeout(400);
 
   await page.reload();
@@ -25,7 +25,7 @@ test('a reload mid-step keeps the choice, the shown text and finished steps', as
   await page.keyboard.press('Escape');
   const after = page.getByRole('region', { name: "Tonight's steps" }).getByRole('article', { name: 'Washerwoman' });
   await expect(after).toBeVisible();
-  await expect(after.getByRole('textbox', { name: 'What you showed' })).toHaveValue('Chef: Ann or Dan');
+  await expect(after.getByRole('checkbox', { name: 'I showed false information' })).toBeChecked();
   await expect(page.getByRole('region', { name: 'Player circle' }).getByRole('button', { name: /: Ann,.*selected/ })).toBeVisible();
   await expect(page.getByRole('button', { name: /^Poisoner, Gus\. Done: Ben/ })).toBeVisible();
 });

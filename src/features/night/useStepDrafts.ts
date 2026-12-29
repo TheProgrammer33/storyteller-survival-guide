@@ -4,7 +4,8 @@ import type { Choice } from '../../rules/types';
 
 interface Drafts {
   choices: Record<string, Choice>;
-  shown: Record<string, string>;
+  /** The owner's own tick for "I showed false information", when they changed it. */
+  falseInfo: Record<string, boolean>;
 }
 
 function storageKey(gameId: string): string {
@@ -12,13 +13,13 @@ function storageKey(gameId: string): string {
 }
 
 function load(gameId: string | null): Drafts {
-  if (!gameId) return { choices: {}, shown: {} };
+  if (!gameId) return { choices: {}, falseInfo: {} };
   try {
     const raw = localStorage.getItem(storageKey(gameId));
     const parsed = raw ? (JSON.parse(raw) as Partial<Drafts>) : {};
-    return { choices: parsed.choices ?? {}, shown: parsed.shown ?? {} };
+    return { choices: parsed.choices ?? {}, falseInfo: parsed.falseInfo ?? {} };
   } catch {
-    return { choices: {}, shown: {} };
+    return { choices: {}, falseInfo: {} };
   }
 }
 
@@ -39,8 +40,8 @@ export function useStepDrafts(gameId: string | null) {
   }, [gameId]);
   return {
     choices: drafts.choices,
-    shown: drafts.shown,
+    falseInfo: drafts.falseInfo,
     setChoice: (key: string, choice: Choice) => save({ ...drafts, choices: { ...drafts.choices, [key]: choice } }),
-    setShown: (key: string, text: string) => save({ ...drafts, shown: { ...drafts.shown, [key]: text } }),
+    setFalseInfo: (key: string, isFalse: boolean) => save({ ...drafts, falseInfo: { ...drafts.falseInfo, [key]: isFalse } }),
   };
 }

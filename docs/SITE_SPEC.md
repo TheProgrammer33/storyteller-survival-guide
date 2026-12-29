@@ -336,12 +336,12 @@ A switch at the top changes to **one at a time**: only the current step in large
 3. State that matters now: poisoned, drunk, protected, already used.
 4. What the site worked out, with reasons: "Last night's target, Dot, dies now. The Innkeeper and Tea Lady don't protect her."
 5. Input: select players in the circle, choose a character, or enter a number or yes/no. Each input says whose choice it records: "Their choice: click the player they point to" when the owner records what the player chose, "Your choice:" when the owner decides.
-6. For information characters: the **true answer**, and what the owner **actually showed**. If the player is drunk or poisoned, or a Vortox is in play, say that false information is allowed or required.
+6. For information characters: the **true answer**, and an **"I showed false information"** tick. The input in step 5 records what was shown (the number, yes or no, or the characters); the tick fills itself in when the site can compare that with the truth, and the owner can change it. The Mathematician counts these ticks. If the player is drunk or poisoned, or a Vortox is in play, say that false information is allowed or required. The Dreamer's input has a good and an evil character to show. *(Owner decision 2026-12-29: replaces the free-text "What you showed" box.)*
 7. Buttons, with Done as the main one.
 
 ### Show to player
 
-Full-screen cards the owner can turn the laptop around to show: "These are your Minions", "These characters are not in play" with 3 bluffs, "You are", "This player is", "This character selected you", a number, yes or no, and free text. They cover everything else on screen. This is optional, since the owner has physical tokens.
+Full-screen cards the owner can turn the laptop around to show: "These are your Minions", "These characters are not in play" with 3 bluffs, "You are", "This player is", "This player is one of these" (the Dreamer's two characters), "This character selected you", a number, yes or no, and free text. They cover everything else on screen. This is optional, since the owner has physical tokens.
 
 ### Dawn
 
@@ -377,7 +377,7 @@ Night sound on/off and volume, Jot it down (section 10), Undo, and Close the boo
 
 ### Day abilities
 
-Quick actions for characters in play: Slayer shot, Gossip statement, Juggler guesses, Savant's two statements, Artist question, Moonchild and Klutz choices, madness checks.
+Quick actions for characters in play: Slayer shot, Gossip statement, Juggler guesses, Savant's two statements (two boxes, each with a "True" tick; any mix of ticks is allowed, with a note when it isn't one of each), Artist question, Moonchild and Klutz choices, madness checks.
 
 ### Gossip log
 

@@ -29,8 +29,9 @@ export interface StepCardProps {
   guide: StepGuide;
   draft: Choice;
   setDraft(choice: Choice): void;
-  shown: string;
-  setShown(text: string): void;
+  /** The owner's own "false information" tick; undefined until they change it. */
+  falseTick: boolean | undefined;
+  setFalseTick(isFalse: boolean): void;
   onDone(): void;
   onSkip(): void;
   onShow(cards: ShowCard[]): void;
@@ -49,7 +50,7 @@ function WakeLine({ text, name }: { text: string; name: string | null }) {
   return <>{before}<strong>{name}</strong>{after.join(name)}</>;
 }
 
-export function StepCard({ state, step, guide, draft, setDraft, shown, setShown, onDone, onSkip, onShow, dispatch, large }: StepCardProps) {
+export function StepCard({ state, step, guide, draft, setDraft, falseTick, setFalseTick, onDone, onSkip, onShow, dispatch, large }: StepCardProps) {
   const wakeIsGeneric = !step.playerName;
   // A character's step leads with the official reminder; the site's own steps (Dusk, Minion info) with their own text.
   const lead = step.actingAs ? step.reminder || guide.instruction : guide.instruction || step.reminder;
@@ -94,9 +95,10 @@ export function StepCard({ state, step, guide, draft, setDraft, shown, setShown,
           {guide.info.reasons.length > 0 && <ul className={styles.reasons}>{guide.info.reasons.map((reason) => <li key={reason}>{reason}</li>)}</ul>}
           {guide.info.falseRequired && <p className={styles.falseNote}>False information is required: {guide.info.falseReasons.join(' ')}</p>}
           {!guide.info.falseRequired && guide.info.falseAllowed && <p className={styles.falseNote}>False information is allowed: {guide.info.falseReasons.join(' ')}</p>}
-          <label className={styles.shownField}>
-            What you showed
-            <input type="text" value={shown} placeholder={guide.info.trueAnswer} onChange={(event) => setShown(event.target.value)} />
+          <label className={styles.falseTick}>
+            <input type="checkbox" checked={falseTick ?? guide.info.enteredIsFalse ?? false} onChange={(event) => setFalseTick(event.target.checked)} />
+            {' '}I showed false information
+            {falseTick === undefined && guide.info.enteredIsFalse !== null && guide.info.enteredIsFalse !== undefined && <span className={styles.small}> (worked out from what you entered)</span>}
           </label>
         </div>
       )}
@@ -134,12 +136,20 @@ function StepInput({ state, spec, draft, setDraft, actorSeat }: { state: GameSta
             </label>
           )}
           {spec.kind === 'players' && spec.yesNoPrompt && <YesNo prompt={spec.yesNoPrompt} value={draft.yesNo} onChange={(yesNo) => setDraft({ ...draft, yesNo })} />}
-          {spec.kind === 'players-and-character' && <CharacterSelect state={state} draft={draft} setDraft={setDraft} goodOnly={spec.goodOnly} notInPlay={spec.notInPlay} prompt="Character" />}
+          {spec.kind === 'players' && chosen.length > 0 && spec.shownCharacters?.map((shownSpec, index) => (
+            <CharacterSelect key={shownSpec.label} state={state} teams={shownSpec.teams} prompt={shownSpec.label}
+              value={draft.characterIds?.[index]} onChange={(characterId) => {
+                const characterIds = [...(draft.characterIds ?? [])];
+                characterIds[index] = characterId ?? '';
+                setDraft({ ...draft, characterIds });
+              }} />
+          ))}
+          {spec.kind === 'players-and-character' && <CharacterSelect state={state} value={draft.characterId} onChange={(characterId) => setDraft({ ...draft, characterId })} goodOnly={spec.goodOnly} notInPlay={spec.notInPlay} prompt="Character" />}
         </div>
       );
     }
     case 'character':
-      return <div className={styles.input}><CharacterSelect state={state} draft={draft} setDraft={setDraft} teams={spec.teams} goodOnly={spec.goodOnly} notInPlay={spec.notInPlay} prompt={spec.prompt} /></div>;
+      return <div className={styles.input}><CharacterSelect state={state} value={draft.characterId} onChange={(characterId) => setDraft({ ...draft, characterId })} teams={spec.teams} goodOnly={spec.goodOnly} notInPlay={spec.notInPlay} prompt={spec.prompt} /></div>;
     case 'number':
       return (
         <label className={[styles.input, styles.inline].join(' ')}>
@@ -149,6 +159,8 @@ function StepInput({ state, spec, draft, setDraft, actorSeat }: { state: GameSta
       );
     case 'yes-no':
       return <div className={styles.input}><YesNo prompt={spec.prompt} value={draft.yesNo} onChange={(yesNo) => setDraft({ ...draft, yesNo })} /></div>;
+    case 'statements':
+      return null;
     case 'text':
       return (
         <label className={styles.input}>
@@ -169,7 +181,17 @@ function YesNo({ prompt, value, onChange }: { prompt: string; value: boolean | u
   );
 }
 
-function CharacterSelect({ state, draft, setDraft, teams, goodOnly, notInPlay, prompt }: { state: GameState; draft: Choice; setDraft(choice: Choice): void; teams?: string[]; goodOnly?: boolean; notInPlay?: boolean; prompt: string }) {
+interface CharacterSelectProps {
+  state: GameState;
+  value: string | undefined;
+  onChange(characterId: string | undefined): void;
+  teams?: string[];
+  goodOnly?: boolean;
+  notInPlay?: boolean;
+  prompt: string;
+}
+
+function CharacterSelect({ state, value, onChange, teams, goodOnly, notInPlay, prompt }: CharacterSelectProps) {
   const inPlay = new Set(state.players.map((player) => player.characterId));
   const scriptIds = allRoles().filter((role) => role.edition === state.scriptEdition || state.setupCharacters.some((character) => character.characterId === role.id));
   const pool = (scriptIds.length ? scriptIds : allRoles())
@@ -180,11 +202,11 @@ function CharacterSelect({ state, draft, setDraft, teams, goodOnly, notInPlay, p
   return (
     <label className={styles.inline}>
       {prompt}{' '}
-      <select value={draft.characterId ?? ''} onChange={(event) => setDraft({ ...draft, characterId: event.target.value || undefined })}>
+      <select value={value ?? ''} onChange={(event) => onChange(event.target.value || undefined)}>
         <option value="">Choose</option>
         {pool.map((role) => <option key={role.id} value={role.id}>{role.name}{findRole(role.id) && inPlay.has(role.id) ? ' (in play)' : ''}</option>)}
       </select>
-      {draft.characterId && <span className={styles.small}> {roleName(draft.characterId)}</span>}
+      {value && <span className={styles.small}> {roleName(value)}</span>}
     </label>
   );
 }

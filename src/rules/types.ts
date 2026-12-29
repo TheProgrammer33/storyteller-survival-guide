@@ -60,9 +60,13 @@ export interface PlayerState {
 export interface Choice {
   players?: number[];
   characterId?: string;
+  /** Several characters shown at once, such as the Dreamer's good and evil character. */
+  characterIds?: string[];
   number?: number;
   yesNo?: boolean;
   text?: string;
+  /** Statements told to a player, each marked true or not, such as the Savant's two. */
+  statements?: { text: string; isTrue: boolean }[];
 }
 
 export interface StepRecord {
@@ -71,7 +75,10 @@ export interface StepRecord {
   choice: Choice;
   result: string;
   trueAnswer?: string;
+  /** Free text from older logs, before the false-information tick replaced it. */
   shown?: string;
+  /** The owner ticked that the information shown was false (Mathematician). */
+  falseInfo?: boolean;
 }
 
 export interface Nomination {

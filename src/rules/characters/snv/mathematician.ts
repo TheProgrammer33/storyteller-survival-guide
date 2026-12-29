@@ -13,7 +13,7 @@ export const mathematicianModule: CharacterModule = {
       for (const record of recordsForNight(context.state, context.night)) {
         const seat = Number(record.stepKey.split(':')[2]);
         if (Number.isNaN(seat) || seat === context.actor?.seat) continue;
-        if (record.shown && record.trueAnswer && record.shown !== record.trueAnswer) {
+        if (record.falseInfo ?? (record.shown !== undefined && record.trueAnswer !== undefined && record.shown !== record.trueAnswer)) {
           reasons.push(`${nameAt(context.state, seat)} was shown false information tonight.`);
         } else if (record.status === 'done' && abilityFails(context.state, seat) && record.choice.players?.length) {
           reasons.push(`${nameAt(context.state, seat)} acted while drunk or poisoned; count it if their ability should have worked.`);

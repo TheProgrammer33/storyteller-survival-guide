@@ -90,6 +90,7 @@ function hasAnswer(spec: InputSpec, choice: Choice): boolean {
     case 'number': return choice.number !== undefined;
     case 'yes-no': return choice.yesNo !== undefined;
     case 'text': return Boolean(choice.text);
+    case 'statements': return (choice.statements ?? []).some((statement) => statement.text.trim());
   }
 }
 
@@ -133,5 +134,24 @@ function ChoiceInputs({ spec, state, choice, setChoice }: { spec: InputSpec; sta
       );
     case 'text':
       return <label className={styles.column}>{spec.prompt}<input type="text" value={choice.text ?? ''} onChange={(event) => setChoice({ ...choice, text: event.target.value })} /></label>;
+    case 'statements':
+      return <StatementInputs count={spec.count} prompt={spec.prompt} choice={choice} setChoice={setChoice} />;
   }
+}
+
+/** Separate boxes for statements told to a player, each with a "True" tick. Any mix of ticks is allowed. */
+function StatementInputs({ count, prompt, choice, setChoice }: { count: number; prompt: string; choice: Choice; setChoice(choice: Choice): void }) {
+  const statements = Array.from({ length: count }, (_, index) => choice.statements?.[index] ?? { text: '', isTrue: false });
+  const change = (index: number, statement: { text: string; isTrue: boolean }) => setChoice({ ...choice, statements: statements.map((old, other) => (other === index ? statement : old)) });
+  return (
+    <fieldset className={[styles.column, styles.statements].join(' ')}>
+      <legend className={styles.small}>{prompt}</legend>
+      {statements.map((statement, index) => (
+        <div key={index} className={styles.row}>
+          <input type="text" aria-label={`Statement ${index + 1}`} value={statement.text} onChange={(event) => change(index, { ...statement, text: event.target.value })}/>
+          <label><input type="checkbox" checked={statement.isTrue} onChange={(event) => change(index, { ...statement, isTrue: event.target.checked })} /> True</label>
+        </div>
+      ))}
+    </fieldset>
+  );
 }

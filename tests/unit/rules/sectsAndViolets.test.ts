@@ -133,6 +133,26 @@ describe('Sects & Violets', () => {
     expect(guide.input?.kind).toBe('number');
   });
 
+  it('Dreamer: records both characters shown and works out whether that was false', () => {
+    const game = new TestGame('snv', withDemon('fanggu')).nextPhase();
+    const step = game.step('dreamer');
+    const right = guideStep(game.state, step, { players: [5], characterIds: ['oracle', 'witch'] });
+    expect(right.info?.enteredIsFalse).toBe(false);
+    expect(right.showCards).toEqual([{ kind: 'one-of', characterIds: ['oracle', 'witch'] }]);
+    expect(right.result).toBe('Chose Flo; shown Oracle and Witch');
+    expect(guideStep(game.state, step, { players: [5], characterIds: ['oracle', 'cerenovus'] }).info?.enteredIsFalse).toBe(true);
+    expect(guideStep(game.state, step, { players: [5], characterIds: ['oracle'] }).info?.enteredIsFalse).toBeNull();
+  });
+
+  it('Mathematician counts steps ticked as false information, not ones shown as true', () => {
+    const game = new TestGame('snv', withDemon('fanggu')).nextPhase();
+    game.act('dreamer', ['Flo'], { characterIds: ['oracle', 'witch'] });
+    game.act('clockmaker', [], { number: 1 });
+    const reasons = guideStep(game.state, game.step('mathematician')).info?.reasons.join(' ') ?? '';
+    expect(reasons).toContain('Ann was shown false information');
+    expect(reasons).not.toContain('Ben was shown');
+  });
+
   it('Cerenovus: a madness reminder lasts until dusk', () => {
     const game = new TestGame('snv', seats.map((seat) => (seat.name === 'Flo' ? { ...seat, characterId: 'cerenovus' } : seat))).nextPhase();
     game.act('cerenovus', ['Ann'], { characterId: 'oracle' });

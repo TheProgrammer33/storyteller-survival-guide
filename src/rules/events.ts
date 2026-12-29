@@ -3,7 +3,7 @@ import type { Alignment, Choice, DeathCause, Effect, Phase } from './types';
 
 export type EngineEvent =
   | { type: 'phase'; phase: Phase }
-  | { type: 'step'; stepKey: string; status: 'done' | 'skipped'; choice: Choice; result: string; trueAnswer?: string; shown?: string }
+  | { type: 'step'; stepKey: string; status: 'done' | 'skipped'; choice: Choice; result: string; trueAnswer?: string; shown?: string; falseInfo?: boolean }
   | { type: 'step-reopen'; stepKey: string }
   | { type: 'step-added'; stepKey: string; label: string; afterKey: string | null; night: number }
   | { type: 'step-moved'; stepKey: string; afterKey: string | null }
