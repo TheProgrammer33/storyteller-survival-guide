@@ -542,6 +542,8 @@ asked on a grimoire, like the official quiz.)*
 - **A question is used only if every character it needs is on the chosen script,** and the whole board comes from the
   chosen characters too. Background seats from another set are swapped for harmless characters on the script, or the
   question is left out if a swap could change the answer (owner, 2026-12-28).
+- **Specific characters** works differently: any question about at least one picked character is used, on its original
+  board (owner, 2026-12-28).
 - Multiple choice with 2 to 4 options. After answering, show the correct answer, the seats the question is about
   highlighted on the board, a plain explanation and a source link.
 - **Player names** on the boards come from `src/content/quiz/names.json`: the owner's group, first names only (owner

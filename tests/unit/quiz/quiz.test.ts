@@ -50,6 +50,14 @@ describe('quiz bank', () => {
     expect(fitBoard(question, question.board.map((seat) => seatOf(seat).characterId).filter((id) => id !== 'witch'))).toBeNull();
   });
 
+  it('asks about picked characters using the original boards, even with other sets on them', () => {
+    const picked = ['monk', 'imp', 'dreamer', 'vortox'];
+    const pool = questionsFor(picked, ['easy', 'hard'], 'about');
+    expect(pool.length).toBeGreaterThan(10);
+    expect(pool.every((question) => question.characters.some((id) => picked.includes(id)))).toBe(true);
+    expect(pool.find((question) => question.id === 'tb-h-monk-poisoned')?.board).toEqual(allQuestions().find((question) => question.id === 'tb-h-monk-poisoned')?.board);
+  });
+
   it('keeps generated questions stable between runs', () => {
     const first = allQuestions().find((question) => question.id.startsWith('gen-jinx-'));
     expect(first?.options[first.correct]).toContain(first?.explanation.replace('The official jinx: ', '').slice(0, 20) ?? 'x');

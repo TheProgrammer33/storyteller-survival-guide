@@ -90,13 +90,18 @@ export function allQuestions(): QuizQuestion[] {
 }
 
 /**
- * Questions at the chosen levels whose characters are all on the chosen list, with every board seat from the list too
- * (spec section 13).
+ * How a question matches the chosen characters: a script needs every character the question is about, with the board
+ * fitted to the script; picked characters need the question to be about at least one of them, on its own board.
  */
-export function questionsFor(characterIds: readonly string[], levels: readonly QuizLevel[] = ['easy', 'hard']): QuizQuestion[] {
+export type QuizMatch = 'script' | 'about';
+
+/** Questions at the chosen levels that match the chosen characters (spec section 13). */
+export function questionsFor(characterIds: readonly string[], levels: readonly QuizLevel[] = ['easy', 'hard'], match: QuizMatch = 'script'): QuizQuestion[] {
   const allowed = new Set(characterIds);
-  return allQuestions()
-    .filter((question) => levels.includes(question.level) && question.characters.every((id) => allowed.has(id)))
+  const atLevel = allQuestions().filter((question) => levels.includes(question.level));
+  if (match === 'about') return atLevel.filter((question) => question.characters.some((id) => allowed.has(id)));
+  return atLevel
+    .filter((question) => question.characters.every((id) => allowed.has(id)))
     .map((question) => fitBoard(question, characterIds))
     .filter((question): question is QuizQuestion => question !== null);
 }

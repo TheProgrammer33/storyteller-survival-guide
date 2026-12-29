@@ -46,3 +46,19 @@ test('the quiz board in the dark theme', async ({ page }) => {
   await page.waitForTimeout(400);
   await page.screenshot({ path: 'screenshots/dark-quiz-board-answered.png' });
 });
+
+test('a quiz on four picked characters starts and asks about them', async ({ page }) => {
+  const errors = watchConsole(page);
+  await openBook(page, '#/quiz');
+  await page.getByRole('combobox', { name: 'Questions about' }).selectOption('characters');
+  for (const name of ['Monk', 'Imp', 'Dreamer', 'Vortox']) {
+    await page.getByRole('searchbox', { name: 'Find a character' }).fill(name);
+    await page.getByRole('button', { name, exact: true }).click();
+  }
+  const start = page.getByRole('button', { name: 'Start the quiz' });
+  await expect(start).toBeEnabled();
+  await start.click();
+  await expect(page.getByRole('group', { name: 'The grimoire for this question' }).getByText(/Question 1 of/)).toBeVisible();
+  await expect(page.getByText(/Monk|Imp|Dreamer|Vortox/).first()).toBeVisible();
+  expect(errors).toEqual([]);
+});

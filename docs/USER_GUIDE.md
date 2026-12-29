@@ -126,7 +126,8 @@ is written to your backup folder. The game then appears in **Past games**, with 
   **Queue for tonight** lines texts up at the top. Texts marked "included with the site" are examples; your own come
   from your starter data. **Delete** asks once more before it removes a text or story.
 - **Quiz:** scenarios on a grimoire, about the characters on your next script, a saved script, chosen characters or
-  everything. **Easy** teaches what each character does; **Hard** asks about tricky situations. Every character on the
+  everything. A script only shows its own characters; picking specific characters asks every question about any of
+  them. **Easy** teaches what each character does; **Hard** asks about tricky situations. Every character on the
   board is listed under the question with its ability, and resting the pointer on a seat shows it too. After you answer, the
   players the question is about light up on the board. Questions you miss come back sooner. **Flag** a question to
   hide it or save your own answer.

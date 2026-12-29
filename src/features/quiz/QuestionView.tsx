@@ -43,7 +43,7 @@ export function QuestionView({ session, setSession, progress, flags, seatNames }
     if (session.chosen === null) return;
     const atEnd = session.index + 1 >= session.queue.length;
     if (atEnd && session.length === 'endless') {
-      const pool = questionsFor(session.characterIds, session.levels);
+      const pool = questionsFor(session.characterIds, session.levels, session.match);
       setSession({ ...session, queue: orderQuestions(pool, progress, new Date(), Date.now() % 997), index: 0, chosen: null });
     } else setSession({ ...session, index: session.index + 1, chosen: null });
     setFlagging(false);

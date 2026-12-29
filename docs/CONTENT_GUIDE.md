@@ -24,7 +24,7 @@ Every question is a scenario on a grimoire.
 | Field | Rule |
 |---|---|
 | `id` | Unique, starting with the set and level (`tb-e-`, `tb-h-`, `bmr-`, `snv-`, `exp-`) |
-| `about` | Every character the question needs. It is only asked when all of them are in the chosen source, and each must be on the board (Fabled excepted). Other seats from outside the chosen source are swapped for harmless characters at quiz time (`src/rules/quiz/fitBoard.ts`), or the question is skipped |
+| `about` | Every character the question needs. It is only asked when all of them are in the chosen source, and each must be on the board (Fabled excepted). Other seats from outside the chosen script are swapped for harmless characters at quiz time (`src/rules/quiz/fitBoard.ts`), or the question is skipped. A quiz on picked characters uses every question about at least one of them, on its original board |
 | `board` | 5 to 15 seats, clockwise, written as `character` then any of: `!dead`, `!novote` (dead, ghost vote used), `!evil` or `!good` (alignment other than usual), `owner:Reminder` (a reminder token from that character) |
 | `q`, `options`, `why` | `{0}`, `{1}`… stand for the player in that seat. Names come from `names.json` |
 | `options` | 2 to 4, all different |

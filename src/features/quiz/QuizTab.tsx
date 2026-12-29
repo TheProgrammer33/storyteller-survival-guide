@@ -48,11 +48,12 @@ export default function QuizTab(_props: { detail: string[] }) {
   const { ids: chosenIds, label: chosenLabel } = sourceCharacters();
   const levels: QuizLevel[] = levelChoice === 'both' ? ['easy', 'hard'] : [levelChoice];
   const levelKey = levels.join();
-  const pool = useMemo(() => questionsFor(chosenIds, levelKey.split(',') as QuizLevel[]).filter((question) => !hidden.has(question.id)), [chosenIds, levelKey, hidden]);
+  const match = source === 'characters' ? 'about' : 'script';
+  const pool = useMemo(() => questionsFor(chosenIds, levelKey.split(',') as QuizLevel[], match).filter((question) => !hidden.has(question.id)), [chosenIds, levelKey, hidden, match]);
 
   const start = () => {
     const queue = orderQuestions(pool, progress, new Date(), Date.now() % 997);
-    setSession({ characterIds: chosenIds, levels, label: chosenLabel, length, queue: length === 'endless' ? queue : queue.slice(0, length), index: 0, answered: 0, right: 0, chosen: null });
+    setSession({ characterIds: chosenIds, match, levels, label: chosenLabel, length, queue: length === 'endless' ? queue : queue.slice(0, length), index: 0, answered: 0, right: 0, chosen: null });
   };
 
   const question = session?.queue[session.index];
