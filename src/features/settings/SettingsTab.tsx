@@ -82,17 +82,17 @@ function Sounds() {
   };
   return (
     <Card title="Sound">
-      <p className={styles.small}>Your files stay in this browser. They are never uploaded or committed. Until you add your own, simple bundled sounds play.</p>
+      <p className={styles.small}>Your files stay in this browser. They are never uploaded or committed. A slot with no file stays silent.</p>
       {(['night', 'bell'] as const).map((slot) => {
         const track = tracks.find((candidate) => candidate.slot === slot);
         return (
           <div key={slot} className={styles.soundRow}>
             <strong>{slotLabels[slot]}</strong>
-            <span className={`${styles.small} ${styles.soundName}`}>{track ? track.fileName : 'Bundled sound'}</span>
+            <span className={`${styles.small} ${styles.soundName}`}>{track ? track.fileName : 'No sound'}</span>
             <label className={styles.volume}>Volume <input type="range" min={0} max={1} step={0.05} value={settings[volumeKeys[slot]]} onChange={(event) => void writeSetting(volumeKeys[slot], Number(event.target.value))} /></label>
-            <Button size="small" onClick={() => void sound.unlock().then(() => sound.test(slot))}>Test</Button>
+            {track && <Button size="small" onClick={() => void sound.unlock().then(() => sound.test(slot))}>Test</Button>}
             <label className={styles.fileButton}>Choose file<input type="file" accept="audio/*" onChange={(event) => { const file = event.target.files?.[0]; if (file) void upload(slot, file); event.target.value = ''; }} /></label>
-            {track && <Button size="small" tone="quiet" onClick={() => void repositories.audioTracks.purge(track.id)}>Use bundled</Button>}
+            {track && <Button size="small" tone="quiet" onClick={() => void repositories.audioTracks.purge(track.id)}>Remove</Button>}
           </div>
         );
       })}

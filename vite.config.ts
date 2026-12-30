@@ -27,7 +27,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: null,
-      includeAssets: ['icons/**/*.webp', 'community/*.png', 'app-icon.svg', 'sounds/*.wav'],
+      includeAssets: ['icons/**/*.webp', 'community/*.png', 'app-icon.svg'],
       manifest: {
         name: siteInfo.name,
         short_name: siteInfo.shortName,

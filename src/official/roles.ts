@@ -27,6 +27,21 @@ export function roleName(characterId: string): string {
   return rolesById.get(characterId)?.name ?? characterId;
 }
 
+/** Compares two names A to Z, ignoring case and accents (spec section 12). */
+export function compareNames(firstName: string, secondName: string): number {
+  return firstName.localeCompare(secondName, undefined, { sensitivity: 'base' });
+}
+
+/** Characters sorted A to Z by name (spec section 12). */
+export function sortRolesByName(roles: readonly Role[]): Role[] {
+  return [...roles].sort((first, second) => compareNames(first.name, second.name));
+}
+
+/** Character ids sorted A to Z by their display name (spec section 12). */
+export function sortIdsByName(characterIds: readonly string[]): string[] {
+  return [...characterIds].sort((first, second) => compareNames(roleName(first), roleName(second)));
+}
+
 export const characterTypes: readonly Team[] = ['townsfolk', 'outsider', 'minion', 'demon'];
 export const allTeams: readonly Team[] = ['townsfolk', 'outsider', 'minion', 'demon', 'traveller', 'fabled', 'loric'];
 

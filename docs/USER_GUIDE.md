@@ -11,7 +11,8 @@ How to run a game night with the Storyteller's Survival Guide. This guide is als
    Importing twice adds nothing twice. Past games are not imported: history starts with the first game you record.
 4. Under **Backup**, choose **Choose backup folder** and pick a folder (for example in Google Drive on a Chromebook).
    A dated backup is then written at the end of every game and once on each day you use the site.
-5. Under **Sound**, press **Test** next to each sound. Choose your own files for the night and the bell if you like.
+5. Under **Sound**, choose your own files for the night and the bell if you want sound, then press **Test**. Without a
+   file, that sound stays silent.
 
 To try everything without real players, press **Start a practice game** in Settings. It sets up a 9-player Bad Moon
 Rising game with made-up names, ready on the first night.
@@ -118,9 +119,9 @@ is written to your backup folder. The game then appears in **Past games**, with 
 
 ## Other tabs
 
-- **Characters:** every character with its ability, night reminders, jinxes and a wiki link. Write your own notes,
-  standing reminders (shown on that character's night step), mark tokens you own and characters you want to try, and
-  make house versions.
+- **Characters:** every character, A to Z (or **By type**), with its ability, night reminders, jinxes and a wiki link.
+  Write your own notes, standing reminders (shown on that character's night step), mark tokens you own and characters
+  you want to try, and make house versions.
 - **Scripts:** the three base scripts and your own. Build a script, import or export the official script JSON, check
   it against the usual shape, and **Print player sheet** (Letter or A4).
 - **Sets:** your character sets. See "Character sets" above.
@@ -139,7 +140,8 @@ is written to your backup folder. The game then appears in **Past games**, with 
 
 ## Sound
 
-Settings, Sound has two slots: night and the bell. Choose a file for each, set its volume and press **Test**.
+Settings, Sound has two slots: night and the bell. No sounds come with the site: a slot is silent until you choose a
+file for it. Then set its volume and press **Test**; **Remove** takes the file away again.
 Your files stay in this browser and are never uploaded. Browsers block sound until you click something; if sound is
 blocked, a **Turn on sound** button appears. The night sound fades out when the day starts.
 

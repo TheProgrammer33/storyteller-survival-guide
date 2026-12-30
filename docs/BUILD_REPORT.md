@@ -86,7 +86,7 @@ all 181 character links exist.
 | Item | Why |
 |---|---|
 | A real Chromebook | Tested with Chrome on Windows and a slowed-down profile |
-| The owner's own sound files | `private/audio/` is empty; the bundled generated sounds were tested |
+| The owner's own sound files | `private/audio/` is empty; no sounds are bundled, so sound plays only once the owner chooses files in Settings |
 | Printing on paper | Print layouts were checked in print preview only |
 | The backup folder permission prompt | Chrome's folder picker can't be driven by the tests; the code paths around it are unit-tested |
 | The live Pages deploy | Needs the push and the Pages setting above |

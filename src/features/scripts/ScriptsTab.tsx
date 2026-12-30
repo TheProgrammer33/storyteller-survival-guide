@@ -8,7 +8,7 @@ import type { Script } from '../../data/schemas/content';
 import { parseScriptJson, scriptToJson } from '../../data/scriptJson';
 import { useLive } from '../../data/useLive';
 import { editionLabels } from '../../official/editions';
-import { allRoles, characterTypes, findRole, roleName, teamLabels } from '../../official/roles';
+import { allRoles, characterTypes, findRole, roleName, sortIdsByName, sortRolesByName, teamLabels } from '../../official/roles';
 import { orderForNight } from '../../official/nightOrder';
 import type { Team } from '../../official/schemas';
 import { checkScript, standardShape } from '../../rules/setup/scriptWarnings';
@@ -156,7 +156,7 @@ function ScriptDetail({ script }: { script: Script }) {
       {editing ? <Builder script={script} onChange={(characterIds) => save({ characterIds })} /> : (
         <>
           {characterTypes.concat(['traveller', 'fabled'] as Team[]).map((team) => {
-            const ids = script.characterIds.filter((id) => findRole(id)?.team === team);
+            const ids = sortIdsByName(script.characterIds.filter((id) => findRole(id)?.team === team));
             if (!ids.length) return null;
             return (
               <section key={team}>
@@ -191,7 +191,7 @@ function Builder({ script, onChange }: { script: Script; onChange(ids: string[])
   const [team, setTeam] = useState<Team>('townsfolk');
   const [edition, setEdition] = useState('');
   const search = searchable(query);
-  const roles = allRoles().filter((role) => role.team === team && (!edition || role.edition === edition) && (!search || searchable(`${role.name} ${role.ability}`).includes(search)));
+  const roles = sortRolesByName(allRoles()).filter((role) => role.team === team && (!edition || role.edition === edition) && (!search || searchable(`${role.name} ${role.ability}`).includes(search)));
   const toggle = (id: string) => onChange(script.characterIds.includes(id) ? script.characterIds.filter((other) => other !== id) : [...script.characterIds, id]);
   return (
     <section className={styles.builder} aria-label="Choose characters">

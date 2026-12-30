@@ -105,6 +105,8 @@ each section.
 | Corner buttons | The settings and close-the-book buttons sit on a page-coloured background, and list pages end with space for them, so lists never run underneath. |
 | Seat names | Long character names break with a hyphen in small seats (15 players) instead of spilling out. |
 | Backup reminder | Shown when data has changed and there has never been a backup, or the last one is 30 or more days old. |
+| No bundled sounds | The owner asked to remove the default night and bell sounds (2026-12-29). A slot with no file stays silent; Settings says "No sound" and hides Test until a file is chosen. The unused day sound went too. |
+| Character order | The owner asked for characters A to Z (2026-12-29). The Characters tab sorts A to Z with a "By type" option for the old order; Scripts sorts A to Z within each type. Names compare ignoring case and accents. Night order lists are unchanged. |
 | User guide in the app | Settings, Help shows `docs/USER_GUIDE.md`, bundled into the site and drawn by a small Markdown renderer, so there is one guide to keep up to date. |
 
 ## Checks and tooling

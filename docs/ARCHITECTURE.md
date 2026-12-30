@@ -83,8 +83,8 @@ See `DATA_MODEL.md` for the records.
 ## Sound and timers
 
 `features/sound/audioEngine.ts` plays three slots (day, night, bell) with Web Audio: looping with a short crossfade,
-separate volumes, fades, and only one of day or night at a time. The owner's files are stored in IndexedDB; until then
-bundled generated sounds play. `features/day/TimerContext.tsx` runs the day and group-talk timers, shared by the Day
+separate volumes, fades, and only one of day or night at a time. The owner's files are stored in IndexedDB; a slot with
+no file stays silent. `features/day/TimerContext.tsx` runs the day and group-talk timers, shared by the Day
 tab and the cover.
 
 ## Tests

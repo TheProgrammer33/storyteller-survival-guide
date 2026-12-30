@@ -19,8 +19,10 @@ export class AudioEngine {
   private loaders = new Map<SoundSlot, () => Promise<ArrayBuffer>>();
   onStateChange: (() => void) | undefined;
 
-  setLoader(slot: SoundSlot, loader: () => Promise<ArrayBuffer>): void {
-    this.loaders.set(slot, loader);
+  /** Sets where a slot's sound comes from; undefined leaves the slot silent. */
+  setLoader(slot: SoundSlot, loader: (() => Promise<ArrayBuffer>) | undefined): void {
+    if (loader) this.loaders.set(slot, loader);
+    else this.loaders.delete(slot);
     this.buffers.delete(slot);
   }
 

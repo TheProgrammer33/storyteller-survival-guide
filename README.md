@@ -92,7 +92,7 @@ One line per file. Folders depend downwards only: `app` → `features` → `ui` 
 `data/schemas`, so it runs and is tested without a database. Components never touch the database: they go through
 the repositories in `src/data/`.
 
-Other folders: `public/` (icons, bundled sounds, app icons, the community logo), `tests/unit/` (Vitest),
+Other folders: `public/` (icons, app icons, the community logo), `tests/unit/` (Vitest),
 `tests/e2e/` (Playwright), `docs/`, `.github/workflows/`. The tables below are printed by
 `npx tsx scripts/print-map.ts` from each file's top comment.
 
@@ -102,7 +102,7 @@ Other folders: `public/` (icons, bundled sounds, app icons, the community logo),
 |---|---|
 | `check-private.ts` | Fails if anything from private/ appears in files git would commit or in the built site. |
 | `check-wiki-links.ts` | Checks the wiki links the site shows: one per character, and every quiz source. |
-| `generate-assets.ts` | Generates the bundled sounds and app icons from code, so their license is simply this project's (recorded in docs/CREDITS.md). |
+| `generate-assets.ts` | Generates the app icons from code, so their license is simply this project's (recorded in docs/CREDITS.md). |
 | `print-map.ts` | Prints the "Project structure" file tables for the README from each file's top comment. |
 | `update-official-data.ts` | Downloads the official botc-release data, validates it, copies it into the project and prints what changed. |
 | `validate-quiz.ts` | Validates the quiz bank. |
@@ -300,7 +300,7 @@ Other folders: `public/` (icons, bundled sounds, app icons, the community logo),
 | File | Job |
 |---|---|
 | `audioEngine.ts` | Web Audio playback: seamless loops with a short crossfade, separate volumes, fades, and a bell (spec section 15). |
-| `SoundContext.tsx` | Sound for the whole app: owner files from Settings, or the bundled generated sounds. |
+| `SoundContext.tsx` | Sound for the whole app: the owner's files from Settings; with no file, a slot stays silent. |
 | `TurnOnSound.tsx` | Browsers block sound until the first click. |
 
 `src/official/`

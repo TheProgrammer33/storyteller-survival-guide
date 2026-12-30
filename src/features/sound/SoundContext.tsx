@@ -1,4 +1,4 @@
-// Sound for the whole app: owner files from Settings, or the bundled generated sounds.
+// Sound for the whole app: the owner's files from Settings; with no file, a slot stays silent.
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { repositories } from '../../data/repositories';
 import { useSettings } from '../../data/settingsStore';
@@ -31,7 +31,7 @@ export function SoundProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     for (const slot of ['day', 'night', 'bell'] as const) {
       const track = tracks?.find((candidate) => candidate.slot === slot);
-      engine.setLoader(slot, track ? () => track.bytes.arrayBuffer() : () => fetch(`./sounds/${slot}.wav`).then((response) => response.arrayBuffer()));
+      engine.setLoader(slot, track ? () => track.bytes.arrayBuffer() : undefined);
     }
   }, [engine, tracks]);
 

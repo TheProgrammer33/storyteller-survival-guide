@@ -500,6 +500,7 @@ On the Pukka step the site must say that Dot dies now, that the Innkeeper did no
 
 - All official characters with icon, type, edition, ability, night reminders, setup effects, jinxes and wiki link.
 - Search by name or ability words. Filter by type, edition, "wakes first night", "wakes other nights", "changes setup" and "owned tokens".
+- Characters are listed A to Z by default, with a "By type" option. *(Owner, 2026-12-29)*
 - The owner's notes on each character, times used, and last used.
 - A "want to try" list, seeded from the starter data.
 - **House characters:** copy an official character and change its ability text, clearly marked as a house rule. The starter data has two Butler versions.
@@ -507,6 +508,7 @@ On the Pukka step the site must say that Dot dies now, that the Innkeeper did no
 ### Scripts
 
 - Library: the three main scripts, the owner's scripts, and imports.
+- A script's characters are listed A to Z within each type, and so is the builder. *(Owner, 2026-12-29)*
 - Builder: pick characters by type with the same search and filters. Show counts by type, jinxes, and the first and other night order.
 - Warnings, never blocking: too few of a type for the chosen player range, no Demon, missing partners such as Huntsman without Damsel, no source of false information, no information characters, and jinxes.
 - Standard shape for a full script: 13 Townsfolk, 4 Outsiders, 4 Minions, 4 Demons. Show it as guidance.
@@ -661,7 +663,7 @@ Past games are **not imported**. History, replays and all stats begin with the f
 ### Sound
 
 - Two slots: night and bell (the day has no music). The owner loads files in Settings, and they are kept in the browser's storage. They are never uploaded or committed.
-- Until files are added, ship simple bundled sounds that are generated or clearly licensed for reuse, with the license recorded in `docs/CREDITS.md`.
+- No sounds are bundled. Until the owner adds a file, that slot stays silent. *(Owner, 2026-12-29)*
 - Loop with a short crossfade so the join can't be heard. Separate volumes, fade in and fade out, and a test button for each.
 - Browsers block sound until the first click. If sound is blocked, show a clear "Turn on sound" button.
 

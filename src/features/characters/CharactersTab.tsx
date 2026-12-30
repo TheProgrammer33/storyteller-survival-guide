@@ -7,7 +7,7 @@ import type { HouseCharacter } from '../../data/schemas/content';
 import { useLive } from '../../data/useLive';
 import { editionLabels } from '../../official/editions';
 import { jinxesFor } from '../../official/jinxes';
-import { allRoles, allTeams, findRole, roleName, teamLabels } from '../../official/roles';
+import { allRoles, allTeams, findRole, roleName, sortRolesByName, teamLabels } from '../../official/roles';
 import type { Role, Team } from '../../official/schemas';
 import { wikiUrl } from '../../official/wiki';
 import { setupModifiers } from '../../rules/setup/modifiers';
@@ -22,12 +22,14 @@ import { ReminderText } from '../game/ReminderText';
 import styles from './characters.module.css';
 
 type Filter = '' | 'first-night' | 'other-nights' | 'setup' | 'owned' | 'want' | 'house';
+type SortOrder = 'name' | 'type';
 
 export default function CharactersTab({ detail }: { detail: string[] }) {
   const [query, setQuery] = useState('');
   const [team, setTeam] = useState<Team | ''>('');
   const [edition, setEdition] = useState('');
   const [filter, setFilter] = useState<Filter>('');
+  const [sortOrder, setSortOrder] = useState<SortOrder>('name');
   const selectedId = detail[0] ?? null;
   const notes = useLive(() => repositories.characterNotes.list(), []) ?? [];
   const house = useLive(() => repositories.houseCharacters.list(), []) ?? [];
@@ -35,7 +37,7 @@ export default function CharactersTab({ detail }: { detail: string[] }) {
   const noteFor = (id: string) => notes.find((note) => note.characterId === id);
 
   const search = searchable(query);
-  const roles = useMemo(() => allRoles().filter((role) => {
+  const roles = useMemo(() => (sortOrder === 'name' ? sortRolesByName(allRoles()) : allRoles()).filter((role) => {
     if (team && role.team !== team) return false;
     if (edition && role.edition !== edition) return false;
     if (search && !searchable(`${role.name} ${role.ability}`).includes(search)) return false;
@@ -49,7 +51,7 @@ export default function CharactersTab({ detail }: { detail: string[] }) {
       default: return true;
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), [team, edition, search, filter, notes, house]);
+  }), [sortOrder, team, edition, search, filter, notes, house]);
 
   const open = (id: string | null) => { window.location.hash = id ? routeHash('characters', id) : routeHash('characters'); };
 
@@ -74,6 +76,10 @@ export default function CharactersTab({ detail }: { detail: string[] }) {
           <option value="owned">Owned tokens</option>
           <option value="want">Want to try</option>
           <option value="house">Has a house version</option>
+        </select>
+        <select value={sortOrder} onChange={(event) => setSortOrder(event.target.value as SortOrder)} aria-label="Sort">
+          <option value="name">A to Z</option>
+          <option value="type">By type</option>
         </select>
       </div>
       <p className={styles.count}>{roles.length} characters</p>
